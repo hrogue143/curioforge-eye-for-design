@@ -1,0 +1,2014 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#19191e">
+<title>Eye for Design · CurioForge</title><meta name="description" content="Choose a 100-card review set, then swipe to match each artwork to its strongest design concept.">
+<style>:root{color-scheme:dark;--base:#19191e;--panel:#242429;--edge:#414148;--muted:#bab9c4;--lime:#d2f58c;--purple:#c4b0ff;--white:#faf8f4;--sans:"DM Sans",Inter,Arial,sans-serif;--mono:"IBM Plex Mono","Courier New",monospace;font-family:var(--sans);background:var(--base);color:var(--white);font-size:16px}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 48%,#24232b 0%,transparent 58%),var(--base)}
+button,a{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,figure:focus-visible{outline:3px solid #ffdd72;outline-offset:4px}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+.top{border-bottom:1px solid #35353b}
+.bar{display:flex;justify-content:space-between;align-items:center;max-width:1450px;margin:auto;padding:19px clamp(24px,5vw,86px)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.32rem;letter-spacing:-.075em}
+.brand svg{width:32px;height:32px}
+.ghost{background:transparent;border:1px solid #52515a;border-radius:24px;padding:9px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:.88rem}
+.ghost:hover,.close:hover{background:#34343c}
+.question{font-family:var(--sans);border:1.5px solid currentColor;font-size:12px;border-radius:50%;width:16px;height:16px;display:inline-grid;place-items:center}
+.wrap{display:grid;grid-template-columns:minmax(230px,.74fr) minmax(0,1.65fr);align-items:start;gap:clamp(34px,6vw,96px);width:min(1180px,90%);margin:clamp(24px,5.5vh,65px) auto 40px}
+.rail{padding-top:20px}
+.eyebrow,.level,.caption-label,#outcome{font-size:.75rem;font-weight:700;letter-spacing:.11em;font-family:var(--mono);text-transform:uppercase}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--purple)}
+.led{height:8px;width:8px;background:var(--purple);transform:rotate(45deg)}
+h1{font-size:clamp(52px,5.5vw,88px);line-height:1;margin:20px 0 16px;letter-spacing:-.073em}
+h1 em{display:block;color:var(--lime);font-family:"Instrument Serif",Georgia,serif;font-size:1.12em;font-weight:normal;letter-spacing:-.08em;line-height:.99}
+.intro p{font-size:1.04rem;line-height:1.55;color:#c8c7cf;max-width:272px;margin:0}
+.deckinfo{margin-top:clamp(22px,4vh,40px);padding-top:22px;border-top:1px solid var(--edge)}
+.deckinfo h2{font-size:1.05rem;letter-spacing:-.03em;margin:0 0 12px}
+#groups{margin:0;padding:0;list-style:none}
+#groups li{display:grid;grid-template-columns:35px 1fr auto;align-items:center;gap:12px;min-height:48px;color:#c1bfca}
+#groups li.active{color:var(--white)}
+.group-title{font-size:.94rem;font-weight:550}
+.gicon{display:grid;place-items:center;width:33px;height:33px;border:1px solid #4b4a53;border-radius:9px}
+.gicon svg{width:19px;height:19px}
+.active .gicon{color:var(--purple);background:#302b3b;border-color:#645674}
+.gcount{font: .78rem var(--mono);color:#aeabb7}
+.overall{margin-top:19px}.overall>div:first-child{display:flex;gap:5px;font-size:.85rem;color:#c1bfcb}
+.overall strong{color:var(--white)}
+.meter{height:5px;overflow:hidden;background:#414047;border-radius:6px;margin-top:9px}.meter div{height:100%;background:var(--lime);transition:width .25s}
+.console{padding:clamp(14px,2.15vw,31px);border:1px solid #414049;border-radius:24px;position:relative;background-color:#25252b;background-image:radial-gradient(#39383f .9px,transparent 1px);background-size:11px 11px;box-shadow:0 16px 50px #0002}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.level,.score{display:inline-flex;align-items:center;gap:9px}
+.level{color:#e8e6ed;font-size:.81rem}
+.stackicon{display:inline-block;width:15px;height:12px;border:1.6px solid #b8b3c5;box-shadow:-3px 3px 0 -1px #25252b,-3px 3px 0 0 #b8b3c5;border-radius:2px;transform:rotate(-6deg);margin:0 2px 2px 3px}
+.score{background:#232328;border:1px solid #49474e;padding:5px 10px;border-radius:16px;font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}.score:before{content:'✧';font-size:1.05rem;color:var(--lime)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choice{border:1px solid transparent;border-radius:13px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;min-height:53px;color:#201a25;font-size:clamp(18px,1.6vw,26px);font-weight:750;letter-spacing:-.04em;line-height:1.1;text-align:center;transition:filter .12s,transform .12s}
+.choice .dir{font-size:19px;font-weight:400;border:1px solid #30283355;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;flex:none;line-height:1}
+.choice.left{background:var(--purple)}.choice.right{background:var(--lime)}
+.choice:hover:enabled{filter:brightness(1.06);transform:translateY(-2px)}
+.choice.unchosen{filter:saturate(.35);opacity:.65}
+.pocket{position:relative;margin:18px 4px 0}
+.pocket:before,.pocket:after{content:'';position:absolute;border:1px solid #64606e;background:#37343e;border-radius:13px;inset:7px 5px -5px;transform:rotate(1deg)}
+.pocket:after{background:#46414e;inset:4px 2px -2px;transform:rotate(-.8deg)}
+figure{background:#f7f3e7;color:#202026;margin:0;padding:9px 9px 0;position:relative;z-index:1;box-shadow:0 6px 16px #0003;border-radius:12px;overflow:hidden;touch-action:pan-y;user-select:none;cursor:grab;transform-origin:center 80%}
+figure.dragging{cursor:grabbing}figure.return{transition:transform .18s ease-out}
+#art{aspect-ratio:720/440;background:#f5efd9;border-radius:5px;overflow:hidden}
+#art svg{display:block;width:100%;height:100%;overflow:hidden}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 9px 14px}
+.caption-label{color:#514d49;font-size:.64rem;letter-spacing:.12em;display:block;margin-bottom:3px}
+figcaption strong{font-family:"Instrument Serif",Georgia,serif;font-weight:500;letter-spacing:-.04em;font-size:clamp(20px,2vw,31px);line-height:1.1}
+.swatch{display:flex}.swatch i{width:12px;height:19px;background:#f5efd9;border:1px solid #25252526}.swatch i:nth-child(2){background:#ed6747}.swatch i:nth-child(3){background:#304fd5}.swatch i:nth-child(4){background:#172c34}
+.gestures{min-height:30px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:.85rem;color:#d5d2dc}.hand{font-size:1.3rem;color:var(--purple)}kbd{background:#302e36;color:#d7d4df;border:1px solid #5b5962;border-radius:4px;font:12px var(--mono);padding:0 4px}
+.answer{margin-top:20px;padding:16px 18px;background:#222228;border:1px solid #4a4652;border-radius:12px;display:grid;grid-template-columns:1fr auto;column-gap:16px;align-items:center}
+#outcome{color:var(--lime);font-size:.72rem}.answer.missed #outcome{color:#ffc2a2}
+.answer h3{margin:3px 0 0;font-size:1.35rem}.answer p{grid-column:1 / -1;grid-row:2;margin:10px 0 0;line-height:1.5;color:#d8d5df;font-size:.95rem}
+.primary{border:0;border-radius:12px;background:var(--lime);color:#22251d;padding:12px 18px;font-weight:700}.primary:hover{background:#e2ffae}
+#advance{grid-column:2;grid-row:1;white-space:nowrap}
+#results{text-align:center;padding:18px 10px 24px}#results h2{font-size:2.25rem;letter-spacing:-.055em;margin:12px 0}.finish-mark{font-size:3.4rem;color:var(--purple)}.bigscore{font:italic 3.8rem Georgia,serif;color:var(--lime)}#results p{line-height:1.5;color:#dedbe4}.endactions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}.endactions .ghost{border-radius:12px}
+#breakdown{max-width:390px;margin:22px auto;background:#232329;border:1px solid #49474e;border-radius:12px;padding:4px 14px}#breakdown div{display:flex;justify-content:space-between;padding:10px 0;color:#e6e2ed}#breakdown div+div{border-top:1px solid #403d47}
+dialog{color:var(--white);background:#28272e;border:1px solid #54515d;border-radius:20px;padding:28px;width:min(460px,calc(100vw - 28px));max-height:88dvh;box-shadow:0 30px 90px #0008}dialog::backdrop{background:#101016cc}dialog h2{font-size:2rem;letter-spacing:-.055em;margin:12px 0}dialog p,.how{line-height:1.5;color:#dfdbe6}dialog .muted{font-size:.88rem;color:#c8c1cf}.how{padding-left:22px}.how li{margin:10px 0;padding-left:4px}.how strong{color:var(--white)}.close{position:absolute;right:18px;top:16px;border:1px solid #57545f;background:transparent;border-radius:50%;height:32px;width:32px;font-size:1.4rem;line-height:1}.utilities{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--edge);margin-top:22px;padding-top:16px}.utilities a,.utilities button{color:#d7c8ff;background:none;border:0;text-decoration:underline;font-size:.85rem;padding:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(min-width:1450px){.wrap{margin-top:7vh}}
+@media(max-width:850px){.wrap{width:min(94%,760px);grid-template-columns:minmax(160px,.59fr) minmax(0,1.44fr);gap:20px}.rail{padding-top:9px}h1{font-size:54px}.gcount{display:none}#groups li{grid-template-columns:25px 1fr;gap:8px}.gicon{width:25px;height:25px}.group-title{font-size:.82rem}.intro p{font-size:.94rem}.choice{padding:11px 10px}.console{padding:15px}.hud{margin-bottom:14px}}
+@media(max-width:660px){.bar{padding:11px 16px}.brand{font-size:1.16rem}.brand svg{width:27px}.ghost{padding:8px 11px}.wrap{display:flex;flex-direction:column;width:min(100% - 24px,530px);gap:13px;margin:17px auto 26px}.rail{display:contents}.intro{padding:0 3px}.intro .eyebrow{font-size:.65rem}.intro p{max-width:none;font-size:.91rem}.intro h1{font-size:2.4rem;margin:6px 0;line-height:1;letter-spacing:-.06em}.intro h1 em{display:inline}.arena,.deckinfo{width:100%}.deckinfo{order:3;margin:8px 0 0;padding:14px 4px 0}.deckinfo h2{margin-bottom:8px}.deckinfo ol{display:grid;grid-template-columns:1fr 1fr;gap:4px}.gcount{display:inline}.deckinfo #groups li{grid-template-columns:24px 1fr auto;gap:6px;min-height:33px}.deckinfo ol li:nth-child(odd){margin-right:8px}.group-title{font-size:.78rem}.gcount{font-size:.66rem}.overall{margin-top:12px}.console{border-radius:18px;padding:12px}.hud{margin-bottom:10px}.choice{min-height:48px;font-size:1.09rem;gap:5px}.choice .dir{width:22px;height:22px;font-size:16px}.choices{gap:8px}.pocket{margin:12px 3px 0}.gestures{font-size:.77rem;margin-top:13px}.answer{padding:13px 12px}.eyebrow{gap:7px}figcaption{padding:8px 5px 10px}}
+@media(orientation:landscape) and (max-height:540px) and (min-width:600px){.bar{padding:5px 3vw}.wrap{width:94%;margin:8px auto;display:grid;grid-template-columns:1fr 1.65fr;gap:16px;max-width:1000px}.rail{display:block}.intro h1{font-size:2.7rem;margin:10px 0}.intro h1 em{display:inline}.deckinfo{padding-top:10px;margin-top:10px}.deckinfo h2{margin:0}.deckinfo #groups li{min-height:31px}.arena{width:100%}.console{padding:9px 12px}.hud{margin-bottom:6px}.choice{min-height:37px;padding:6px 12px;font-size:1rem}.pocket{width:min(100%,max(290px,calc((100dvh - 164px) * 1.636)));margin:8px auto 0}figure{padding:4px 4px 0}figcaption{padding:5px 6px}.caption-label{display:none}figcaption strong{font-size:1.1rem}.gestures{margin:7px 0 0;min-height:18px}.overall{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+.choice span:not(.dir){flex:1;text-align:center;min-width:0}
+
+.game-nav {display:flex;align-items:center;gap:8px}
+#chooseSet .stackicon {width:13px;height:10px}
+#picker {
+  width:min(860px,calc(100% - 32px));
+  max-height:calc(100dvh - 40px);
+  padding:clamp(20px,3.1vw,42px);
+  border:1px solid #5b5665;
+  background:#29282e;
+  box-shadow:0 26px 110px #0009;
+  scrollbar-width:thin;
+  overscroll-behavior:contain;
+}
+#picker::backdrop {background:#100f16d6;backdrop-filter:blur(4px)}
+.picker-heading {margin-bottom:25px}
+.picker-brand {
+  display:flex;align-items:center;gap:9px;color:#d0bfff;
+  font:700 .85rem/1 var(--mono);letter-spacing:.025em;
+}
+.eye-mark {
+  display:inline-grid;place-items:center;width:24px;height:16px;border:2px solid currentColor;
+  border-radius:82% 14% 82% 14%;transform:rotate(28deg);
+}
+.eye-mark::after {content:'';width:7px;height:7px;border-radius:50%;background:currentColor}
+#pickerTitle {margin:16px 0 9px;font-size:clamp(1.9rem,3.3vw,3rem);line-height:1.03;letter-spacing:-.064em;outline:0}
+#pickerTitle em {color:var(--lime);font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.055em}
+#pickerHint {margin:0;color:#d0cbd5;font-size:.96rem}
+#setOptions {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:12px}
+.set-option {
+  --paper:#f5efd9;
+  display:flex;flex-direction:column;align-items:stretch;gap:0;
+  text-align:left;padding:5px;border-radius:11px;border:1px solid #f1e8cf;
+  background:var(--paper);color:#27272c;
+  box-shadow:0 4px 0 -1px #444049;
+  transition:transform .16s ease-out,box-shadow .16s ease-out;
+}
+.set-option:enabled:hover {transform:translateY(-3px);box-shadow:0 7px 0 -1px #514858}
+.set-option:focus-visible {outline-color:var(--lime)}
+.set-art {
+  display:block;aspect-ratio:1.73;width:100%;flex:none;overflow:hidden;border-radius:6px;
+  background-position:center;background-size:cover;background-repeat:no-repeat;
+}
+.set-name {display:block;padding:12px 6px 4px;font-size:clamp(1rem,1.7vw,1.23rem);font-weight:750;line-height:1.13;letter-spacing:-.035em}
+.set-detail {display:block;margin-top:auto;padding:0 6px 8px;color:#504944;font:600 .77rem/1.38 var(--mono);overflow-wrap:anywhere}
+@media(max-width:750px) {
+  #picker {width:min(530px,calc(100% - 26px));padding:22px}
+  #setOptions {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .set-art {aspect-ratio:2.5}
+  .set-name {padding-top:9px;font-size:1.08rem}
+}
+@media(max-width:460px) {
+  #picker {padding:18px;border-radius:17px}
+  #pickerTitle {max-width:340px;margin-top:14px}
+  #pickerHint {font-size:.87rem}
+  .picker-heading {margin-bottom:16px}
+  #setOptions {gap:10px}
+  .set-detail {font-size:.73rem}
+  .game-nav {gap:5px}
+  .bar {padding-inline:10px}
+  .game-nav .ghost {padding:8px 9px;font-size:.79rem;gap:5px}
+  .game-nav .stackicon {display:none}
+}
+@media(max-width:360px) {
+  .brand {gap:3px}.brand svg {width:21px}
+  #picker {padding:14px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:575px) {
+  #picker {width:min(830px,calc(100% - 30px));padding:16px 22px;max-height:calc(100dvh - 18px)}
+  .picker-heading {margin-bottom:12px}
+  #pickerTitle {font-size:1.85rem;margin:8px 0 4px}
+  #pickerHint {font-size:.86rem}
+  #setOptions {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+  .set-art {aspect-ratio:2.7}
+  .set-name {font-size:1rem;padding:6px 4px 4px}
+  .set-detail {padding:0 4px 5px}
+}
+
+/* The four set covers are embedded so they work in the offline edition. */
+.set-option[data-set="elements"] .set-art {background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 140%22%3E%3Cpath fill=%22%23cfbaf7%22 d=%22M0 0h240v140H0z%22/%3E%3Ccircle cx=%22167%22 cy=%2253%22 r=%2235%22 fill=%22%23f5eacd%22/%3E%3Cpath d=%22M-14 24C36 24 46 -33 84 -16S121 47 156 24S197 -6 253 6%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 31C36 31 46 -26 84 -9S121 54 156 31S197 1 253 13%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 38C36 38 46 -19 84 -2S121 61 156 38S197 8 253 20%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 45C36 45 46 -12 84 5S121 68 156 45S197 15 253 27%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 52C36 52 46 -5 84 12S121 75 156 52S197 22 253 34%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 59C36 59 46 2 84 19S121 82 156 59S197 29 253 41%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 66C36 66 46 9 84 26S121 89 156 66S197 36 253 48%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 73C36 73 46 16 84 33S121 96 156 73S197 43 253 55%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 80C36 80 46 23 84 40S121 103 156 80S197 50 253 62%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 87C36 87 46 30 84 47S121 110 156 87S197 57 253 69%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 94C36 94 46 37 84 54S121 117 156 94S197 64 253 76%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 101C36 101 46 44 84 61S121 124 156 101S197 71 253 83%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 108C36 108 46 51 84 68S121 131 156 108S197 78 253 90%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3Cpath d=%22M-14 115C36 115 46 58 84 75S121 138 156 115S197 85 253 97%22 fill=%22none%22 stroke=%22%23373258%22 stroke-width=%222.8%22/%3E%3C/svg%3E")}
+.set-option[data-set="principles"] .set-art {background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 140%22%3E%3Cpath fill=%22%23d5ed9d%22 d=%22M0 0h240v140H0z%22/%3E%3Cpath d=%22M0 112h240v28H0z%22 fill=%22%23b6d78b%22/%3E%3Cg stroke=%22%23263b3b%22 stroke-linejoin=%22round%22 stroke-width=%222%22 fill=%22none%22%3E%3Cpath d=%22M112 0v31m-72 8 145-17M70 36v32m89-43v33%22/%3E%3C/g%3E%3Cpath d=%22M39 68h63a31.5 31.5 0 0 1-63 0Z%22 fill=%22%23f26a49%22/%3E%3Ccircle cx=%22146%22 cy=%2265%22 r=%2214%22 fill=%22%23273657%22/%3E%3Ccircle cx=%22174%22 cy=%2265%22 r=%2214%22 fill=%22%23273657%22/%3E%3Cpath d=%22M111 122V91h28v31Z%22 fill=%22%238166ab%22/%3E%3C/svg%3E")}
+.set-option[data-set="gestalt"] .set-art {background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 140%22%3E%3Cpath fill=%22%23fe9973%22 d=%22M0 0h240v140H0z%22/%3E%3Cpath d=%22M0 0h71c0 14 15 15 15 26 0 9 13 11 13 19 0 5-8 9-7 13 1 3 5 4 4 7-2 3-6 3-6 6 2 3 5 4 3 6-1 3-7 2-7 6 0 6-7 10-14 10-15 0-20 8-19 19l8 28H0Z%22 fill=%22%2326333f%22/%3E%3Cpath d=%22M240 0h-71c0 14-15 15-15 26 0 9-13 11-13 19 0 5 8 9 7 13-1 3-5 4-4 7 2 3 6 3 6 6-2 3-5 4-3 6 1 3 7 2 7 6 0 6 7 10 14 10 15 0 20 8 19 19l-8 28h61Z%22 fill=%22%2326333f%22/%3E%3C/svg%3E")}
+.set-option[data-set="mixed"] .set-art {background-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 140%22%3E%3Cpath fill=%22%23f2dca5%22 d=%22M0 0h240v140H0z%22/%3E%3Cg transform=%22translate(0 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23617980%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23443764%22/%3E%3C/g%3E%3Cg transform=%22translate(40 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23a995c4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23ef875f%22/%3E%3C/g%3E%3Cg transform=%22translate(80 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23f0da95%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23617980%22/%3E%3C/g%3E%3Cg transform=%22translate(120 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23d2ed94%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23a995c4%22/%3E%3C/g%3E%3Cg transform=%22translate(160 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23443764%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23f0da95%22/%3E%3C/g%3E%3Cg transform=%22translate(200 -10)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23ef875f%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23d2ed94%22/%3E%3C/g%3E%3Cg transform=%22translate(0 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23d2ed94%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23a995c4%22/%3E%3C/g%3E%3Cg transform=%22translate(40 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23443764%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23f0da95%22/%3E%3C/g%3E%3Cg transform=%22translate(80 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23ef875f%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23d2ed94%22/%3E%3C/g%3E%3Cg transform=%22translate(120 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23617980%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23443764%22/%3E%3C/g%3E%3Cg transform=%22translate(160 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23a995c4%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23ef875f%22/%3E%3C/g%3E%3Cg transform=%22translate(200 30)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23f0da95%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23617980%22/%3E%3C/g%3E%3Cg transform=%22translate(0 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23617980%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23443764%22/%3E%3C/g%3E%3Cg transform=%22translate(40 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23a995c4%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23ef875f%22/%3E%3C/g%3E%3Cg transform=%22translate(80 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23f0da95%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23617980%22/%3E%3C/g%3E%3Cg transform=%22translate(120 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23d2ed94%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23a995c4%22/%3E%3C/g%3E%3Cg transform=%22translate(160 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23443764%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23f0da95%22/%3E%3C/g%3E%3Cg transform=%22translate(200 70)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23ef875f%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23d2ed94%22/%3E%3C/g%3E%3Cg transform=%22translate(0 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23d2ed94%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23a995c4%22/%3E%3C/g%3E%3Cg transform=%22translate(40 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23443764%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23f0da95%22/%3E%3C/g%3E%3Cg transform=%22translate(80 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23ef875f%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23d2ed94%22/%3E%3C/g%3E%3Cg transform=%22translate(120 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23617980%22/%3E%3Cpath d=%22M0 40V0a40 40 0 0 1 40 40Z%22 fill=%22%23443764%22/%3E%3C/g%3E%3Cg transform=%22translate(160 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23a995c4%22/%3E%3Ccircle cx=%2220%22 cy=%2220%22 r=%2215%22 fill=%22%23ef875f%22/%3E%3C/g%3E%3Cg transform=%22translate(200 110)%22%3E%3Crect width=%2240%22 height=%2240%22 fill=%22%23f0da95%22/%3E%3Cpath d=%22m0 40 40-40v40Z%22 fill=%22%23617980%22/%3E%3C/g%3E%3C/svg%3E")}
+
+.card-status {display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0}
+#activeSet {font-size:.94rem;color:var(--purple);font-weight:650;line-height:1.2}
+@media(max-width:460px),(orientation:landscape) and (max-height:540px) {
+  .card-status {gap:3px}
+  #activeSet {font-size:.83rem}
+  .card-status .level {font-size:.71rem}
+}
+</style></head>
+<body>
+<header class="top"><div class="bar"><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20 14 4h11L14 20l11 16H14z" fill="#c8f579"/><path d="m17 20 8-11h11l-8 11 8 11H25z" fill="#bfa8ff"/></svg><span>CurioForge</span></div><nav class="game-nav" aria-label="Game controls"><button class="ghost" id="chooseSet" aria-haspopup="dialog" aria-controls="picker"><i class="stackicon" aria-hidden="true"></i>Choose set</button><button class="ghost" id="help" aria-haspopup="dialog" aria-controls="guide"><span class="question" aria-hidden="true">?</span>How to play</button></nav></div></header>
+<main><div class="wrap">
+<aside class="rail">
+<div class="intro"><div class="eyebrow"><i class="led"></i> VISUAL REVIEW GAME</div><h1>Eye for <em>Design</em></h1><p>Swipe the artwork toward the term it shows best.</p></div>
+<section class="deckinfo"><h2>Your review sets</h2><ol id="groups"></ol><div class="overall"><div><strong id="pct">0%</strong><span>of this set complete</span></div><div class="meter"><div id="fill"></div></div></div></section>
+</aside>
+<section class="arena" aria-label="Game">
+<div class="console" id="console"><div class="hud"><div class="card-status"><span id="activeSet"></span><span class="level"><i class="stackicon" aria-hidden="true"></i><span id="level"></span></span></div><span id="score" class="score"></span></div>
+<div id="play">
+<h2 class="sr" id="instruction">Choose the term that the artwork shows best.</h2>
+<div class="choices"><button class="choice left" id="left"><span class="dir" aria-hidden="true">←</span><span id="leftTerm"></span></button><button class="choice right" id="right"><span id="rightTerm"></span><span class="dir" aria-hidden="true">→</span></button></div>
+<div class="pocket"><figure id="card" tabindex="0" aria-describedby="instruction"><div id="art"></div><figcaption><div><span class="caption-label">ARTWORK</span><strong id="artTitle"></strong></div><div class="swatch" aria-hidden="true"><i></i><i></i><i></i><i></i></div></figcaption></figure></div>
+<div id="answer" class="answer" hidden><div><span id="outcome"></span><h3 id="solution"></h3></div><p id="explanation"></p><button id="advance" class="primary"></button></div>
+<div id="gestures" class="gestures"><span aria-hidden="true" class="hand">↔</span><span>Swipe the card, tap a term, or use <kbd>←</kbd> <kbd>→</kbd></span></div>
+</div>
+<div id="results" hidden><div class="finish-mark" aria-hidden="true">✳</div><h2 id="finishTitle"></h2><div class="bigscore" id="bigscore"></div><p id="finishText"></p><div id="breakdown"></div><div class="endactions"><button id="retry" class="primary">Retry missed cards</button><button class="ghost" id="again">Play again</button></div></div>
+</div>
+</section>
+</div></main>
+<dialog id="picker" aria-labelledby="pickerTitle" aria-describedby="pickerHint">
+  <button id="closePicker" class="close" type="button" aria-label="Return to current set" hidden>×</button>
+  <div class="picker-heading">
+    <div class="picker-brand"><span class="eye-mark" aria-hidden="true"></span>Eye for Design</div>
+    <h2 id="pickerTitle" tabindex="-1" autofocus>Which Set would you like to <em>review?</em></h2>
+    <p id="pickerHint">Start a shuffled set of 100 cards or resume a saved set.</p>
+  </div>
+  <div id="setOptions"></div>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+  <span class="eyebrow">CURIOFORGE</span><h2 id="guideTitle">How to play</h2>
+  <ol class="how">
+    <li><strong>Pick a set.</strong> Each set has 100 cards. Starting a new run shuffles their order.</li>
+    <li><strong>Choose the term.</strong> Drag or swipe the artwork toward the term it shows best. You can also tap the term or use the left and right arrow keys.</li>
+    <li><strong>Look again.</strong> Read the feedback, find the clue in the artwork, and select Next card when you’re ready.</li>
+    <li><strong>Review your results.</strong> Each first-try match earns one point. After the last card, you can practice the ones you missed.</li>
+  </ol>
+  <p class="muted">Take your time. This browser saves your place in each set when local storage is available.</p>
+  <button id="back" class="primary">Back to game</button>
+  <div class="utilities"><span>Offline edition</span><button id="restart">Restart this set</button></div>
+</dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Restart this set?</h2><p>Your progress and score for this set will reset, and the cards will shuffle again.</p><div class="endactions"><button id="keep" class="ghost">Keep playing</button><button id="reset" class="primary">Restart set</button></div></dialog>
+<div id="announcer" class="sr" aria-live="polite"></div>
+<script>window.elements = (() => {
+  const paper = '#f5efd9', ink = '#172c34', blue = '#304fd5', coral = '#ed6747', teal = '#27877e';
+  const ground = (color = paper) => '<rect width="720" height="440" fill="' + color + '"/>';
+  const lines = (n, fn) => Array.from({length: n}, (_, i) => fn(i)).join('');
+  const wave = lines(47, i => {
+    const v = i * 7.8 - 72;
+    const color = i < 16 ? ink : i < 32 ? blue : coral;
+    return '<path d="M -22 ' + (v + 148) + ' C 68 ' + (v + 164) + ' 118 ' + (v + 17 - i * .5) + ' 236 ' + (v + 46) + ' S 359 ' + (v + 221 + i * .9) + ' 484 ' + (v + 103) + ' S 627 ' + (v - 17 + i * .5) + ' 742 ' + (v + 28) + '" fill="none" stroke="' + color + '" stroke-width="' + (i % 8 === 0 ? 3.4 : 2.4) + '"/>';
+  });
+  const shapeBird = `
+    <ellipse cx="380" cy="366" rx="227" ry="14" fill="#dad9c4"/>
+    <path d="M67 315L153 204 137 311Z" fill="#d9ba56"/>
+    <path d="M92 317L49 246 129 293Z" fill="${teal}"/>
+    <path d="M127 315L183 261 170 315Z" fill="${blue}"/>
+    <path d="M307 274L322 274 319 354 279 366 307 348Z M367 269L383 266 388 350 427 358 377 358Z" fill="${ink}"/>
+    <path d="M124 192L229 199 276 253Z" fill="${coral}"/>
+    <path d="M175 174L319 200 300 259Z" fill="#dfb64c"/>
+    <path d="M196 207L459 182 366 293 280 280Z" fill="${blue}"/>
+    <path d="M215 205L418 192 309 253Z" fill="${teal}"/>
+    <path d="M368 291L430 154 480 192Z" fill="${ink}"/>
+    <path d="M428 156L486 93 510 117 479 193Z" fill="${coral}"/>
+    <circle cx="505" cy="99" r="35" fill="#dfb64c"/>
+    <path d="M532 83L631 95 535 108Z" fill="${ink}"/>
+    <circle cx="519" cy="91" r="4" fill="${ink}"/>
+  `;
+  const fruit = (x, y, angle, dark, light, flesh) => `<g transform="translate(${x} ${y}) rotate(${angle})"><path d="M-77 5C-86-35-56-74-7-76C44-77 81-43 81 4C84 49 44 78-3 77C-44 78-75 54-77 5Z" fill="${dark}"/><ellipse rx="66" ry="64" fill="${light}"/>${lines(8, i => '<path transform="rotate(' + (i * 45 + 5) + ')" d="M5 -8 Q12 -31 19 -54 Q43 -44 51 -24 L12 -6Z" fill="' + flesh + '"/>')}<circle r="7" fill="${light}"/></g>`;
+  const valueCuts = lines(7, i => {
+    const gray = ['#e5e4e0','#c9cac6','#aeafac','#90918f','#707270','#4f514f','#30312f'][i];
+    return '<path d="M-30 ' + (172 + i * 38) + ' Q 105 ' + (82 + i * 36) + ' 224 ' + (157 + i * 37) + ' T 453 ' + (157 + i * 33) + ' T 744 ' + (76 + i * 36) + ' L744 446 H-30Z" fill="' + gray + '"/>';
+  });
+  const textured = lines(48, i => {
+    const x = i * 15 - 5, delta = Math.sin(i*3.7)*17;
+    return '<path d="M ' + x + ' 5 q -18 43 ' + delta.toFixed(1) + ' 75 t -3 68 t 4 65 t -6 82 t 6 78 l -3 39" fill="none" stroke="' + (i%4===0?'#e4bd77':'#854c3e') + '" stroke-width="' + (2+i%4) + '"/>';
+  });
+  const rings = lines(28, i => {
+    const r = 9 + 6.7*i;
+    const coords = Array.from({length: 100}, (_, k) => {
+      const a = (k/100)*Math.PI*2, wiggle = 1 + .031*Math.cos(a*7+i/12) + .048*Math.sin(a*3+.3);
+      return [(r*wiggle*Math.cos(a)+6*Math.sin(i/9)).toFixed(1),(r*wiggle*Math.sin(a)*.91).toFixed(1)].join(' ');
+    }).join(' L');
+    return '<path d="M' + coords + 'Z" fill="none" stroke="' + (i%5===0?'#633e32':'#ad6249') + '" stroke-width="' + (i%5===0?3.1:1.5) + '"/>';
+  });
+  const boat = (x,y,s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-39 4L44 0 25 16-22 19Z" fill="${ink}"/><path d="M2 -65L1 0-31 2Z" fill="${coral}"/><path d="M7 -55L8 0 31 -1Z" fill="${paper}"/></g>`;
+  return [
+    {
+      term: 'Line', other: 'Form', title: 'Tidal Signal',
+      clue: 'Trace one mark with your eyes from edge to edge.',
+      why: 'Each long stroke leaves a path your eye can follow. The bends and changes of direction build the rolling ridges.',
+      otherWhy: 'Form describes three-dimensional volume, often shown with distinct planes or modeled light and shadow.',
+      alt: 'Dozens of thin ink, cobalt, and orange strokes rise, dip, and bend across cream paper.', svg: ground() + wave
+    },
+    {
+      term: 'Shape', other: 'Texture', title: 'Marsh Visitor',
+      clue: 'Look at how the artist assembled the bird.',
+      why: 'Flat triangles, a circle, and other enclosed pieces fit together to make the heron. You can trace the boundary of each piece.',
+      otherWhy: 'Texture describes a surface quality such as roughness or softness. The pieces here have smooth, solid fills.',
+      alt: 'A wading bird built from crisp, flat colored pieces, with a round head and a long triangular beak.', svg: ground() + shapeBird
+    },
+    {
+      term: 'Color', other: 'Movement', title: 'Citrus Press',
+      clue: 'Compare the three prints of the same slice.',
+      why: 'The citrus outline stays the same while the hues change from orange to teal to violet. Hue is the part of color we name with words like orange and violet.',
+      otherWhy: 'Movement directs the eye along a path. Here the three equally spaced slices invite a side-by-side comparison of their hues.',
+      alt: 'Three identical citrus cross sections printed side by side in orange, teal, and violet on cream.', svg: ground() + fruit(130,220,0,'#ae422c','#ffdda3','#ec7239') + fruit(360,220,0,'#185c5b','#cce1bc','#339486') + fruit(590,220,0,'#483e82','#e7d8ec','#8874ba')
+    },
+    {
+      term: 'Value', other: 'Closure', title: 'After Sundown',
+      clue: 'Compare the nearest ridge with the most distant one.',
+      why: 'The ridges progress from pale gray in the distance to charcoal in front. Value is how light or dark a color appears.',
+      otherWhy: 'Closure happens when your eye completes a shape across missing parts. The ridges already have continuous edges.',
+      alt: 'A pale sun hangs over layered ridgelines that grow steadily darker gray toward the bottom.', svg: ground('#f4f3ef') + '<circle cx="517" cy="77" r="37" fill="#d8d9d6"/>' + valueCuts
+    },
+    {
+      term: 'Form', other: 'Pattern', title: 'Studio Solids',
+      clue: 'Imagine picking up each object.',
+      why: 'A highlight rolls across the sphere, and the cube shows three differently lit faces. Those light changes give a flat illustration the appearance of solid volume.',
+      otherWhy: 'Pattern organizes a repeating visual unit. Each solid in this still life has a different structure.',
+      alt: 'A shaded coral sphere and a blue cube with three differently lit faces sit beside a green cylinder and cast shadows.',
+      svg: ground() + `<defs><radialGradient id="el-sphere" cx=".32" cy=".23" r=".86"><stop stop-color="#ffe6ae"/><stop offset=".31" stop-color="#f29b64"/><stop offset=".66" stop-color="#d75d44"/><stop offset=".88" stop-color="#813f3b"/><stop offset="1" stop-color="#a85349"/></radialGradient><linearGradient id="el-tube"><stop stop-color="#276e68"/><stop offset=".26" stop-color="#63a99a"/><stop offset=".68" stop-color="#367f75"/><stop offset="1" stop-color="#204d4b"/></linearGradient></defs><path d="M0 281L720 236V440H0Z" fill="#e7d9ba"/><g fill="#c4b599"><ellipse cx="251" cy="335" rx="112" ry="19"/><ellipse cx="529" cy="276" rx="102" ry="15"/><path d="M329 333L438 370 565 332 442 300Z"/></g><path d="M454 135H560V254C560 284 454 284 454 254Z" fill="url(#el-tube)"/><ellipse cx="507" cy="135" rx="53" ry="17" fill="#91c0aa"/><path d="M300 238L376 197 458 232 381 278Z" fill="#8a9fe6"/><path d="M300 238L381 278V359L300 318Z" fill="#405ebc"/><path d="M381 278L458 232V312L381 359Z" fill="#25396f"/><circle cx="210" cy="249" r="85" fill="url(#el-sphere)"/>`
+    },
+    {
+      term: 'Texture', other: 'Proportion', title: 'Tree Diary',
+      clue: 'Imagine running your fingertip across the wood.',
+      why: 'Uneven grain lines, narrow splits, and a jagged bark edge suggest a ridged wood surface. These marks create implied texture on a smooth screen.',
+      otherWhy: 'Proportion compares the sizes of related parts. Here the marks describe what the material might feel like.',
+      alt: 'A large cut branch cross section with many irregular rings and cracks lies over ridged brown wood grain.',
+      svg: ground('#a7664b') + textured + '<g transform="translate(370 222) rotate(-10)"><path d="M-192 -44Q-166-169-62-179Q14-207 91-164Q178-137 193-51Q224 31 179 111Q130 175 42 182Q-69 201-146 132Q-218 73-192-44Z" fill="#694633" stroke="#493d33" stroke-width="7"/><path d="M-184-43Q-160-151-71-173Q24-192 94-155Q171-121 183-48Q205 36 166 103Q124 164 40 172Q-61 185-136 122Q-203 65-184-43Z" fill="#e3b278"/>' + rings + '<path d="M-177-72L-112-57-76-22-115-48Z M177 64L131 49 105 51 135 45Z M-49 173L-44 122-37 102-39 145Z" fill="#6d4837"/></g>'
+    },
+    {
+      term: 'Space', other: 'Texture', title: 'The Far Shore',
+      clue: 'Which sailboat feels closest to you?',
+      why: 'The large sailboat sits low in the picture, while the tiny boats sit nearer the horizon. Their changing size and placement suggest distance across the bay.',
+      otherWhy: 'Texture describes a surface. These smooth, flat silhouettes give us distance cues through placement and scale.',
+      alt: 'A large sailboat fills the foreground of a bay. Two progressively smaller sailboats float higher in the image near the far shore.',
+      svg: ground() + '<circle cx="554" cy="72" r="31" fill="#e5b76a"/><path d="M0 151Q95 124 177 134Q221 135 272 119Q339 93 431 120Q499 135 536 115Q628 84 720 103V192H0Z" fill="#a5bdb2"/><path d="M0 154Q125 143 202 163T437 154Q562 128 720 147V212H0Z" fill="#648f87"/><path d="M0 178H720V440H0Z" fill="#99c3b5"/><path d="M0 277Q171 251 314 272T720 229V440H0Z" fill="#77ab9e"/><path d="M0 372Q260 321 479 349T720 296V440H0Z" fill="#57968d"/>' + boat(580,188,.37) + boat(413,241,.85) + boat(204,349,2.08)
+    }
+  ];
+})();
+
+// Self-contained original illustrations for the Elements of Art review.
+window.elements = (() => {
+  'use strict';
+  const paper = '#f3ecd8', ink = '#182e39', blue = '#354fc6', jade = '#26897f', coral = '#e96b4c', gold = '#e6b449', plum = '#745281';
+  const palette = [blue, coral, jade, gold, plum, ink];
+  const repeat = (n, draw) => Array.from({length:n}, (_,i) => draw(i)).join('');
+  const rect = (x,y,w,h,c,r=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>';
+  const bg = c => rect(0,0,720,440,c);
+  const circle = (x,y,r,c) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>';
+  const ellipse = (x,y,rx,ry,c) => '<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+c+'"/>';
+  const path = (d,c,stroke='none',w=0) => '<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const line = (d,c,w) => path(d,'none',c,w);
+  const group = (x,y,scale,art) => '<g transform="translate('+x+' '+y+') scale('+scale+')">'+art+'</g>';
+  const rotate = (a,x,y,art) => '<g transform="rotate('+a+' '+x+' '+y+')">'+art+'</g>';
+  const cards=[];
+  const distinction = {
+    Texture:'Texture describes how a surface feels or appears to feel.',
+    Form:'Form gives an object three-dimensional volume.',
+    Space:'Space concerns depth, distance, or the areas around and between objects.',
+    Color:'Color includes the hues found in a work, such as red, yellow, and blue.',
+    Value:'Value describes the lightness or darkness of a color.',
+    Shape:'A shape is a flat area bounded by an edge.',
+    Line:'A line is a mark with length and direction.'
+  };
+  function add(term, other, title, why, alt, svg){cards.push({term,other,title,why,otherWhy:distinction[other],alt,svg});}
+  // Each trajectory uses a different drawing, along with smaller offset echoes.
+  const tracks=[
+    ['Switchback Pass','Sharp turns send the ink stroke back and forth across the page. Follow its bends to trace the switchback.','M-25 290 L144 176 230 256 333 91 432 200 556 107 748 184'],
+    ['Ribbon in a Draft','The sweeping stroke loops over itself twice. Your eye follows its direction through each crossing.','M-30 259 C54 256 113 94 224 114 C330 135 206 283 167 229 C117 159 372 125 454 222 C534 329 338 309 411 164 C478 44 607 238 753 166'],
+    ['River Meander','The stroke twists from bank to bank in long rounded bends. Those changes of direction describe the river’s route.','M-30 143 C88 70 237 68 246 145 C254 219 75 204 91 266 C123 350 371 272 389 183 C406 91 514 71 562 121 C611 176 495 258 563 282 Q633 316 752 233']
+  ];
+  tracks.forEach(([title,why,d],j)=>{
+    const art=bg(paper)+repeat(13,i=>group(0,(i-6)*7,1,line(d,i===6?coral:i>6?blue:ink,i===6?4:1.8)));
+    add('Line','Texture',title,why,'A family of thin strokes echoes the path of a highlighted stroke with multiple bends.',art);
+  });
+  const arcs=[
+    ['Echo Fan','The fine marks spread outward from a small starting area. Follow one mark to see its change of direction.',i=>'M94 352 Q'+(120+i*10)+' '+(344-i*7)+' '+(185+i*13)+' '+(44+i*3)],
+    ['Harp Strings','Separate slanting strokes stretch between two edges. Each one has its own clear direction and length.',i=>'M'+(115+i*12)+' '+(63+i*1.8)+' L'+(186+i*8)+' '+(340-2*i)],
+    ['Turning Pages','Each fine stroke bends before it reaches the opposite margin. The bundle describes the curl of a page.',i=>'M'+(70+i*4)+' 367 C'+(70+i*4)+' '+(237-i*4)+' '+(365+i*3)+' '+(390-i*2)+' '+(287+i*8)+' '+(53+i*2)]
+  ];
+  arcs.forEach(([t,why,d],j)=>add('Line','Form',t,why,'Fine separate directional strokes in cream and amber on a dark field.',bg(ink)+repeat(38,i=>line(d(i),i%7===0?gold:paper,i%7===0?3:1.6))));
+  const contours=[
+    ['Ridgeline Survey','Nested curving strokes trace the edges of an imagined hill. Each contour records a separate path across the map.',3,5,0],
+    ['Island Soundings','Successive loops trace the imagined coastline. The narrow gaps let you see each separate contour.',5,3,37],
+    ['Fingerprint Study','The long curving ridges bend around a shared center. The direction of each mark gives the print its character.',2,4,79]
+  ];
+  contours.forEach(([t,why,k,m,offset],j)=>{
+    const contours=repeat(27,i=>{
+      const r=8+i*7;
+      const coords=Array.from({length:139},(_,h)=>{
+        const a=h/138*Math.PI*2, v=r*(1+.11*Math.sin(k*a+offset)+.07*Math.cos(m*a+i*.023));
+        return (350+1.64*v*Math.cos(a)).toFixed(1)+' '+(222+v*Math.sin(a)).toFixed(1);
+      });
+      return line('M'+coords.join('L')+'Z',i%5===0?coral:j%2?blue:ink,i%5===0?3.2:1.4);
+    });
+    add('Line','Color',t,why,'Many separately drawn loops follow a complex central outline, like contour marks on a map.',bg(paper)+contours);
+  });
+  const notes=[
+    ['Wind Notation','The short strokes tilt in a changing direction across the field. Each mark records the local direction of the imaginary wind.',0],
+    ['Magnetic Field','Straight dashes turn as they surround an invisible center. Their changing orientations describe the field.',1],
+    ['Crosscurrent Study','The little strokes form waves of direction. Compare the tilt of a dash on one side with a dash on the other.',2]
+  ];
+  notes.forEach(([t,why,j])=>{
+    const print=repeat(180,i=>{
+      const x=36+(i%20)*34,y=48+Math.floor(i/20)*43, a=j===0?34*Math.sin(x*.009+y*.006):j===1?90+Math.atan2(y-220,x-360)*180/Math.PI:60*Math.sin((x+y)*.012);
+      return rotate(a,x,y,line('M'+(x-12)+' '+y+'h24',j===1?paper:(i%20<10?blue:ink),i%4===0?4:2));
+    });
+    add('Line','Form',t,why,'Rows of small straight strokes tilt in varying directions across the print.',bg(j===1?ink:paper)+print);
+  });
+  const gestures=[
+    ['Reed Pen','One swelling ink stroke tapers back to a point. The change in its width suggests the pressure of a moving pen.','M70 332Q161 263 190 162C238 11 390 62 352 154C296 284 531 239 648 97C590 250 344 316 311 186Q303 95 261 113Q220 130 204 192Q170 296 70 332Z'],
+    ['Skater’s Signature','The thin trail circles through broad loops. Trace the continuous mark to follow the skater’s route.','M37 282C135 201 124 92 224 86C360 64 271 297 173 255C100 224 269 144 380 168C558 193 544 341 444 328C327 310 485 148 690 148'],
+    ['Seismograph','A straight trace erupts into narrow peaks, then settles again. The jumps in the line record changing intensity.','M18 228H121l10-12 9 23 10-11h36l11-53 12 96 12-201 11 281 14-242 11 175 15-114 14 63 15-28 12 27h78l13-26 14 51 12-77 12 70 16-28h171']
+  ];
+  gestures.forEach(([t,why,d],j)=>{
+    let art=bg(j===0?gold:paper);
+    if(j===2)art+=repeat(22,i=>line('M'+(i*35)+' 0v440','#dad2bd',1))+repeat(14,i=>line('M0 '+i*34+'h720','#dad2bd',1));
+    art+=j===0?path(d,ink):line(d,j===1?blue:ink,j===1?6:4);
+    if(j===1)art+=group(4,12,1,line(d,jade,1.4));
+    add('Line',j===0?'Space':'Texture',t,why,'A bold ink trail travels across the picture in a distinctive gesture.',art);
+  });
+  // Flat paper-cut icons use independent silhouettes and enclosed pieces.
+  const icons={
+    fox:path('M-94 -71L-25 -45Q0 -53 25 -45L94 -71L70 24L0 82L-69 27Z',coral)+path('M-90 -65L-27 -29L-73 -8Z M89 -65L71 -9L25 -31Z',ink)+path('M-69 16L-7 40L0 72Z M66 15L8 40L0 72Z',paper)+path('M-11 49H11L0 62Z',ink),
+    heron:path('M-92 8L47 -6L-8 57Z',blue)+path('M0 34L39 -64L68 -40Z',jade)+circle(56,-60,18,gold)+path('M69 -65L113 -59L72 -55Z',ink)+path('M-39 45h5v47h-5zM-16 47h5v45h-5z',ink),
+    fish:path('M-88 -52L-31 -8L-88 47Z',coral)+path('M-48 0Q19 -84 89 -1Q20 80 -48 0Z',jade)+path('M-7 -29L28 -63L30 -32Z',blue)+circle(55,-7,7,ink),
+    camera:rect(-86,-41,172,99,ink,10)+path('M-42 -40L-27 -61H17L31 -41Z',blue)+circle(0,8,40,jade)+circle(0,8,23,paper)+rect(49,-28,20,11,gold,2),
+    sailboat:path('M-90 39H96L63 66H-55Z',ink)+path('M-4 -85V29H-77Z',coral)+path('M6 -64L68 29H6Z',blue),
+    train:rect(-73,-14,143,61,coral,3)+rect(-56,-60,54,56,blue,4)+rect(-43,-48,29,24,paper)+rect(38,-42,15,29,ink)+path('M44 46L104 46L65 9Z',jade)+circle(-38,49,18,ink)+circle(39,49,18,ink),
+    fern:repeat(7,i=>path('M0 '+(62-i*17)+' Q'+(-71+i*8)+' '+(60-i*19)+' '+(-68+i*8)+' '+(26-i*14)+' Q-8 '+(29-i*13)+' 0 '+(62-i*17)+'Z',i%2?jade:ink)+path('M0 '+(51-i*16)+' Q'+(63-i*7)+' '+(51-i*17)+' '+(66-i*8)+' '+(13-i*12)+' Q7 '+(22-i*14)+' 0 '+(51-i*16)+'Z',jade))+rect(-2,-75,4,169,ink),
+    maple:path('M-6 45L-64 52L-52 28L-98 -4L-66 -8L-76 -42L-39 -28L-34 -62L-13 -34L0 -88L18 -35L40 -65L44 -29L75 -45L68 -14L96 -4L52 30L62 54L5 43L5 78H-5Z',coral),
+    clover:circle(-33,-12,39,jade)+circle(29,-12,39,jade)+circle(0,-48,40,jade)+path('M-5 0Q9 58 -48 78Q5 81 11 12Z',ink),
+    sunrise:path('M-92 22 A92 92 0 0 1 92 22Z',coral)+rect(-98,31,196,12,jade)+rect(-74,54,148,9,blue)+rect(-41,75,82,6,ink),
+    cloud:path('M-72 41C-120 31-106-22-70-22C-65-62-20-77 11-51C47-66 73-48 79-21C122-7 113 41 72 41Z',blue)+circle(45,-42,32,gold),
+    crescent:path('M46 -77A84 84 0 1 0 68 64C-11 66-35-27 46-77Z',gold)+path('M50 -17l6 13 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2Z',blue),
+    tower:path('M-49 71L-28 -40H28L49 71Z',paper)+path('M-43 35L34 3L40 33L-48 64Z',coral)+rect(-31,-63,62,22,blue)+path('M-45 -63L0 -86L45 -63Z',coral)+rect(-63,71,126,11,ink),
+    terrace:rect(-89,-17,63,86,coral)+rect(-23,-47,64,116,jade)+rect(44,-4,50,73,gold)+path('M-98 -17L-58 -52L-17 -17Z M-33 -47L9 -79L50 -47Z M36 -4L69 -35L101 -4Z',ink)+rect(-68,37,19,32,ink)+rect(-4,37,18,32,ink)+rect(62,37,16,32,ink),
+    mill:path('M-47 74L-24 -33H24L47 74Z',gold)+repeat(4,i=>rotate(i*90,0,-25,path('M0 -25L15 -94L37 -83L11 -28Z',paper)))+circle(0,-25,9,coral)+path('M-11 74V47Q0 33 11 47V74Z',ink)
+  };
+  const cutouts=[
+    ['fox','Folded Fox','The face is an enclosed pointed shape. Two triangular ears and two cream cheek pieces finish the fox.'],
+    ['heron','Wetland Cutout','Separate flat triangles build the wing, beak, and neck. A small circle completes the head.'],
+    ['fish','Minnow Stamp','A pointed oval makes the fish’s body, and separate triangles form its fins.'],
+    ['camera','Pocket Camera','Nested circles form the lens inside the camera’s rectangular body. Each part has a clear enclosed boundary.'],
+    ['sailboat','Harbor Cut Paper','Two triangular sails and a four-sided hull build the boat out of flat pieces.'],
+    ['train','Little Freight Engine','Flat blocks form the engine, and separate circles make its two wheels.'],
+    ['fern','Fern Pressing','Each leaflet is a flat enclosed silhouette. Look at its edges to see where one leaflet ends.'],
+    ['maple','Autumn Specimen','A single jagged perimeter encloses the entire maple leaf. Its silhouette makes the subject recognizable.'],
+    ['clover','Clover Seal','Rounded lobes join to make one flat clover silhouette. You can trace the outside edge in one sweep.'],
+    ['sunrise','Daybreak Emblem','A semicircle forms the sun, and flat rectangles make the water marks below it.'],
+    ['cloud','Cloud Badge','Curved edges enclose the blue cloud and the round patch of sun. These simple areas read as a weather symbol.'],
+    ['crescent','Night Shift','The curved crescent and pointed star are separate enclosed silhouettes.'],
+    ['tower','Headland Beacon','A tapering quadrilateral forms the lighthouse tower. The roof is a flat triangle.'],
+    ['terrace','Market Row','Rectangular walls sit under triangular roofs in this cut-paper street.'],
+    ['mill','Meadow Mill','Four flat blades meet at a small circle. A tapering flat piece makes the base of the mill.']
+  ];
+  cutouts.forEach(([k,t,why],i)=>{
+    const field=['#e9d7aa','#f4eddb','#c6dfd0','#e9dac9'][i%4], backdrop=i===12||i===14?'#95bbb6':field;
+    const art=bg(paper)+rect(38,31,644,378,backdrop,4)+group(360,222,1.92,icons[k]);
+    add('Shape',i%3?'Texture':'Space',t,why,'A large, flat cut-paper '+k+' built from sharply bounded pieces.',art);
+  });
+  // Reuse the printing block in a triptych so that the variable on display is hue.
+  function recolor(art, set) {
+    const colors=[ink,paper,coral,jade,blue,gold];
+    return art.replace(/#[\da-f]{6}/gi,hex=>set[Math.max(0,colors.indexOf(hex))%set.length]);
+  }
+  const editions=[
+    ['fox','Fox in Three Inks',['#be4833','#3f7e8b','#8c56a6'],['red','blue-green','violet']],
+    ['sailboat','Regatta Color Proof',['#ae5038','#deab35','#455caa'],['rust red','gold','blue']],
+    ['fern','Botanical Ink Test',['#238679','#b74e77','#7c5ac2'],['green','rose','violet']],
+    ['train','Freight Stamp Editions',['#bc563c','#3c6dba','#678640'],['brick red','blue','green']],
+    ['camera','Camera Club Prints',['#a9426b','#c68a30','#3657bd'],['magenta','ochre','blue']]
+  ];
+  editions.forEach(([k,t,hues,names])=>{
+    const art=bg(ink)+hues.map((c,i)=>rect(17+i*235,47,215,346,paper,3)+group(124+i*235,225,.98,recolor(icons[k],[c,c,c,c,c,c]))).join('');
+    add('Color','Space',t,'The same '+k+' silhouette is printed in '+names.join(', then ')+'. Changing the hue gives each edition its own identity.','Three equal prints show the same '+k+' silhouette in different ink colors.',art);
+  });
+  const colorFields=[
+    ['orchard','Citrus Wheel','A wheel of wedge-shaped segments carries a sequence of yellow, orange, and red hues.',repeat(12,i=>rotate(i*30,360,220,path('M360 208L360 62A158 158 0 0 1 435 81Z',['#f5ce4d','#f4b842','#ed9f3c','#ef8b3f','#e97739','#d95c38','#bd4837','#cc5136','#da753c','#e88d3b','#efaa41','#eeb947'][i]))),gold],
+    ['meadow','Cool Meadow','The hills share blue, teal, and green hues. These neighboring cool colors give the whole meadow its palette.',path('M0 250Q190 90 400 215T720 155V440H0Z','#789ebc')+path('M0 254Q209 327 395 210T720 291V440H0Z','#438f9d')+path('M0 343Q259 230 469 323T720 313V440H0Z','#347c76'),'#bddcda'],
+    ['lantern','Lantern Festival','Red, orange, and gold repeat across the hanging lanterns. Their warm hues make the palette easy to identify.',repeat(7,i=>{const x=55+i*100,y=100+(i%3)*45;return line('M'+x+' 0v'+y,ink,2)+rect(x-30,y,60,78,['#d55032','#e99038','#eeb440'][i%3],24)+rect(x-17,y-5,34,8,ink)+rect(x-17,y+73,34,8,ink) }),'#f6dfb5'],
+    ['tiles','Cool Window Glass','The panes repeat blue-green, blue, and violet hues. Together those hues give the glass a cool palette.',repeat(12,i=>{const x=84+(i%6)*92,y=95+Math.floor(i/6)*125;return rect(x,y,82,117,['#336c8a','#548aaf','#438d95','#7b72af'][(i*7+Math.floor(i/6))%4])}),ink]
+  ];
+  colorFields.forEach(([k,t,why,art,c])=>add('Color','Texture',t,k==='orchard'?'The wedge sequence shifts from yellow through orange to red. The changing hue makes the wheel read as a tour of warm colors.':why,'Flat areas of coordinated hues fill a graphic '+k+' composition.',bg(c)+art));
+
+  const pairColors=[
+    ['Parasol Pair','Two umbrella canopies repeat alternating blue and orange panels. The blue–orange hue pairing is the focus.',()=>repeat(2,i=>group(205+i*305,235-i*38,1,path('M-113 0Q-90-93 0-91Q92-93 112 0Q77-13 57 1Q27-14 0 1Q-31-15-56 2Q-86-13-113 0Z',i?coral:blue)+path('M-55 0Q-44-70 0-91Q43-60 56 0Q28-15 0 1Q-27-14-55 0Z',i?blue:coral)+line('M0 0V79Q0 116 33 95',ink,5)))],
+    ['Plum and Lemon','Violet and yellow alternate between the fruit and its surrounding field. Hue ties the two halves of the print together.',()=>rect(0,0,360,440,'#f0c846')+rect(360,0,360,440,'#8860a1')+group(180,222,1,ellipse(0,0,74,86,'#8860a1')+path('M0-75Q-12-121 23-124L24-111Q5-103 9-69Z',ink))+group(540,222,1,rotate(-28,0,0,ellipse(0,0,92,56,'#f0c846')))],
+    ['Garden Pepper Press','Red peppers stand out against green panels. The red and green hues are the defining choice in the print.',()=>repeat(3,i=>rect(i*240+6,14,228,412,['#bad4b4','#93bf9d','#b6d4ba'][i])+group(120+i*240,217,1.12,rotate(i*16-18,0,0,path('M0-60Q-37-83-60-48Q-82-13-60 32Q-32 75 6 90Q54 54 60 19Q80-37 49-60Q28-75 0-60Z','#ce5040')+path('M-4-52Q11-77-11-101L1-112Q32-83 11-52Z',jade))))],
+    ['Kite Dye Lot','The same kite outline carries a cycle of orange, violet, and green panels. Compare the dyes in adjacent diamonds.',()=>repeat(3,i=>group(120+240*i,182+(i%2)*38,1,path('M0-77L74 0L0 98L-74 0Z',[coral,plum,jade][i])+path('M0-77L74 0L0 98Z',[plum,jade,coral][i])+line('M0 99Q-35 127 9 151T12 195',ink,2)))],
+    ['Dusk Palette','The sunset bands shift from gold to orange to crimson to violet. This sequence of hues sets the mood of the sky.',()=>['#f1c85c','#e99654','#d96756','#a84e66','#754d86'].map((c,i)=>rect(0,352-i*88,720,89,c)).join('')+circle(500,305,34,'#ffdf92')]
+  ];
+  pairColors.forEach(([t,why,draw])=>add('Color','Texture',t,why,why,bg(paper)+draw()));
+
+  const grays=['#f1f0e8','#d9d9d2','#bdbdb8','#9d9e9c','#787c7c','#565c5d','#393e40','#22292d'];
+  const landscapes=[
+    ['Fog Bank Prints','Bands of hills change from nearly white to dark charcoal. Compare their relative lightness to read the value range.',i=>'M0 '+(116+44*i)+'Q170 '+(55+37*i)+' 339 '+(123+42*i)+'T720 '+(94+42*i)+'V440H0Z'],
+    ['Dune at Daybreak','The dune bands step through pale, middle, and dark gray. The nearest ridge contains the darkest value.',i=>'M0 '+(118+53*i)+'Q'+(264+27*i)+' '+(258+32*i)+' 720 '+(38+50*i)+'V440H0Z'],
+    ['Mountain Silvers','Each mountain layer is darker than the layer behind it. The light-to-dark steps distinguish the ridges.',i=>'M0 '+(202+31*i)+'L'+(120+53*i)+' '+(65+40*i)+'L'+(253+45*i)+' '+(158+38*i)+'L'+(401+24*i)+' '+(40+47*i)+'L720 '+(197+38*i)+'V440H0Z'],
+    ['Graywater Marsh','The bands across the marsh range from pale silver to charcoal. The strongest change in lightness is between the top and bottom bands.',i=>'M0 '+(90+i*51)+'Q'+(100+i*31)+' '+(54+i*58)+' 273 '+(89+i*55)+'T519 '+(100+i*48)+'T720 '+(82+i*54)+'V440H0Z']
+  ];
+  landscapes.forEach(([t,why,d],j)=>add('Value','Texture',t,why,'Layered grayscale silhouettes step from light gray at the top to dark charcoal below.',bg(grays[0])+circle(575-j*90,64,31,'#fffef5')+repeat(7,i=>path(d(i),grays[i+1]))));
+  const grayMarks=[
+    ['Seven Ceramic Cups','The cup silhouettes keep the same outline as they change from light to dark. Compare their gray values.',path('M-34-29H34L27 33H-24Z',ink)+line('M30-21Q63-26 51-1Q47 9 30 10',ink,6)],
+    ['Paper Boat Proof','The paper boats progress from pale gray to near black. Their outlines stay constant while the ink value changes.',path('M-46-4H44L24 28H-25Z M-31-10L-3-38L25-10Z',ink)],
+    ['Ink Drop Scale','Every drop has the same outline. Increasing darkness across the row makes a value scale.',path('M0-47Q33-7 33 11A33 33 0 0 1-33 11Q-32-6 0-47Z',ink)],
+    ['Stepped Key Print','The keys become darker from left to right. Each step changes the lightness of the printed ink.',circle(-15,-13,15,ink)+rect(-5,-17,52,9,ink)+rect(28,-15,7,20,ink)+rect(38,-14,7,14,ink)]
+  ];
+  grayMarks.forEach(([t,why,mark],j)=>{
+    const art=repeat(7,i=>{const x=64+i*98;return group(x,206+(j%2?i*5:0),.93,recolor(mark,[grays[i+1]]))+rect(x-36,304+(j%2?0:i*1.5),72,7,grays[i+1]);});
+    add('Value','Texture',t,why,'A series of seven repeated silhouettes progresses from pale gray to near black.',bg('#fffef7')+art);
+  });
+  const windows=[
+    ['Window at Midnight','The bright window catches your eye because its value is so much lighter than the surrounding night.',bg(grays[7])+repeat(18,i=>rect(111+(i%6)*83,94+Math.floor(i/6)*85,48,61,i===10?grays[0]:grays[i%3+4]))],
+    ['Moon Exposure','The moon is the lightest shape against a dark sky. The gray clouds sit between these two value extremes.',bg(grays[7])+circle(469,149,78,grays[0])+path('M0 185Q146 99 245 200T540 215T720 201V280H0Z',grays[4])+path('M0 314Q158 225 302 298T720 291V440H0Z',grays[6])],
+    ['The Lit Stairwell','The successive bands shift from a light entrance to a dark center. Changes of value mark the depth of the stairwell.',bg(grays[0])+repeat(7,i=>rect(47+i*38,26+i*21,626-i*76,388-i*42,grays[i+1],4))],
+    ['Midnight Blossoms','The nearly white petals carry the lightest value. The dark background makes that difference in lightness easy to see.',bg(grays[7])+repeat(3,i=>group(162+i*200,200+(i%2)*65,.75,repeat(7,k=>rotate(k*360/7,0,0,ellipse(0,-47,18,50,grays[i+1])))+circle(0,0,22,grays[5])))]
+  ];
+  windows.forEach(([t,why,art])=>add('Value','Texture',t,why,why,art));
+  const inkStudies=[
+    ['Charcoal Shutters','The alternating shutters have light, middle, and dark gray slats. Their differences in lightness create the bands.',bg(grays[6])+repeat(24,i=>path('M52 '+(38+i*15)+'L668 '+(25+i*15)+'v12L52 '+(50+i*15)+'Z',grays[1+(i%6)]))],
+    ['Spotlight Paper','The overlapping bands move from pale gray at the center to charcoal at the edge. Value creates the glow.',bg(grays[7])+repeat(7,i=>ellipse(360,220,277-i*34,169-i*20,grays[6-i]))]
+  ];
+  inkStudies.forEach(([t,why,art])=>add('Value','Texture',t,why,why,art));
+  const solids={
+    cube:path('M-72-21L-1-65L72-24L2 20Z','#f5cb78')+path('M-72-21L2 20V94L-72 51Z','#d68952')+path('M2 20L72-24V50L2 94Z','#935243'),
+    pyramid:path('M0-93L-82 58L17 90Z','#ebb86c')+path('M0-93L17 90L85 49Z','#9a654e'),
+    cylinder:rect(-57,-48,114,114,'url(#roll)')+ellipse(0,66,57,20,'url(#roll)')+ellipse(0,-48,57,20,'#f4d596'),
+    sphere:circle(0,0,72,'url(#ball)'),
+    cone:path('M0-100L-67 55Q0 98 67 55Z','url(#roll)')+path('M0-100L-25 67Q-49 65-67 55Z','#e7b673'),
+    barrel:ellipse(0,62,57,20,'url(#roll)')+path('M-52-55Q-76 0-57 62Q0 94 57 62Q76 0 52-55Z','url(#roll)')+ellipse(0,-55,52,17,'#eec784')+line('M-62-18Q2 12 62-18M-62 28Q0 59 62 28','#754f48',7),
+    arch:path('M-87 74V-35L-65-68H68L85-40V74H40V8Q0-42-40 8V74Z','#cc975e')+path('M-87-35L-66-68H68L46-42Z','#f5d397')+path('M46-42L68-68L85-40V74H46Z','#88594a')+path('M-40 8Q0-42 40 8V32Q5-16-22 13V74H-40Z','#95684e'),
+    bowl:path('M-81-17Q-70 67 0 74Q71 68 81-17Z','url(#roll)')+ellipse(0,-17,81,24,'#815443')+ellipse(0,-12,69,13,'#c39364'),
+    pot:path('M-46-63H46L38-33Q76 0 62 49Q50 79 0 82Q-50 79-62 49Q-76 0-38-33Z','url(#roll)')+ellipse(0,-63,46,13,'#f1ce92')+ellipse(0,-63,33,7,'#875b49'),
+    spool:path('M-45-49H45V53H-45Z','url(#roll)')+ellipse(0,57,66,19,'#9e6852')+ellipse(0,49,66,17,'#d8a16a')+ellipse(0,-49,66,19,'#e8be81')+ellipse(0,-52,15,4,'#7d584b')+repeat(11,i=>line('M-45 '+(-35+i*7)+'Q0 '+(-22+i*7)+' 45 '+(-35+i*7),'#a77453',2)),
+    box:path('M-89-25L4-68L86-34L-6 10Z','#efce94')+path('M-89-25L-6 10V69L-89 36Z','#c89760')+path('M-6 10L86-34V26L-6 69Z','#865e53')+line('M-44-47L41-13V8','#7f5a4e',6),
+    ring:'<ellipse cx="0" cy="14" rx="63" ry="46" fill="none" stroke="#935f4d" stroke-width="33"/><ellipse rx="63" ry="46" fill="none" stroke="url(#roll)" stroke-width="33"/>',
+    prism:path('M-84 49L-44-58L-2 48Z','#f0c581')+path('M-44-58L38-82L82 23L-2 48Z','#c89064')+path('M-2 48L82 23L-2 59L-84 49Z','#845d50'),
+    domed:path('M-76 38A76 76 0 0 1 76 38Z','url(#ball)')+path('M-76 38Q0 75 76 38V58Q0 99-76 58Z','url(#roll)')+ellipse(0,-44,8,8,'#d6b07e')
+  };
+  const light='<defs><linearGradient id="roll"><stop stop-color="#c18a5e"/><stop offset=".29" stop-color="#f4d7a0"/><stop offset=".56" stop-color="#e6b67c"/><stop offset="1" stop-color="#875b4e"/></linearGradient><radialGradient id="ball" cx=".31" cy=".26" r=".75"><stop stop-color="#ffe7b2"/><stop offset=".32" stop-color="#eec38a"/><stop offset=".73" stop-color="#c58b63"/><stop offset="1" stop-color="#8c6052"/></radialGradient></defs>';
+  const objects=[
+    ['cube','Joiner’s Block','Three differently lit planes meet at one corner. The visible top and sides give the block volume.'],
+    ['pyramid','Stone Marker','Two triangular faces meet along a ridge. Their different lighting makes the marker look solid.'],
+    ['cylinder','Studio Canister','The top appears as an ellipse. Light and shadow curve across the side, making the canister look round.'],
+    ['sphere','Clay Marble','A pale highlight rolls into darker shadow along the edge. That continuous shading makes the marble read as a sphere.'],
+    ['cone','Foundry Pattern','The silhouette widens toward a curved base, and the lit side turns into shadow. These clues describe a cone.'],
+    ['barrel','Cooper’s Sample','The curved hoops wrap around the bulging sides. The visible elliptical top adds another clue to the barrel’s volume.'],
+    ['arch','Mason’s Model','The front, top, and inner surfaces catch different amounts of light. Those visible planes give the arch thickness.'],
+    ['bowl','Potter’s Bowl','The elliptical opening reveals an inside surface. Shading on the outside curves around the rounded bowl.'],
+    ['pot','Kiln Sample','The mouth has an elliptical opening, and shading wraps around the belly of the pot. Together they describe a hollow vessel.'],
+    ['spool','Weaver’s Spool','The round ends appear elliptical, and the thread lines curve around the central cylinder. The spool reads as an object with volume.'],
+    ['box','Shipping Crate','You can see the top and two faces of the crate. Changes of light across those planes make it appear three-dimensional.'],
+    ['ring','Wheel Casting','The ring has a visible lower edge and a lit upper surface. Those surfaces give the casting thickness.'],
+    ['prism','Survey Prism','A triangular end meets a long side face. The change in lighting where they meet gives the prism volume.'],
+    ['domed','Covered Dish','Shading curves over the domed lid. The thick rim beneath it gives a second clue to the cover’s three-dimensional form.']
+  ];
+  objects.forEach(([k,t,why],j)=>{
+    const back=['#c3d2c7','#d7d3bf','#c9c6d3','#b5cbcb'][j%4], ground=['#8b9d91','#b2a997','#aaa5b4','#91a9a6'][j%4];
+    const y=298+(j%3)*8;
+    const art=bg(back)+light+rect(0,y,720,440-y,ground)+ellipse(391,343,128,19,'#56666066')+group(350,222,1.5,solids[k]);
+    add('Form','Texture',t,why,'A lit three-dimensional '+k+' study on a studio surface with a cast shadow.',art);
+  });
+
+  const surfaces=[
+    ['Timber Sample','Long streaks bend around a knot. Those irregular marks suggest the grain of wood.', '#c59665',()=>repeat(38,i=>{const y=i*12;return line('M-9 '+y+'Q118 '+(y-18*Math.sin(i*.42))+' 220 '+y+'T350 '+(y-18*Math.sin(i*.4))+'Q407 '+(y-62*Math.exp(-Math.abs(i-19)/5))+' 468 '+(y-12)+'T735 '+(y+4),i%3===0?'#714e3e':'#956d4e',i%6===0?3.4:1.7)})+repeat(5,i=>'<ellipse cx="430" cy="232" rx="'+(8+i*7)+'" ry="'+(4+i*3.7)+'" fill="none" stroke="#79543e" stroke-width="2"/>')],
+    ['Cable Knit','Interlocking, rounded V marks resemble knitted stitches. Their overlapping edges suggest a thick yarn surface.', '#614e65',()=>repeat(120,i=>{const x=(i%15)*50,y=Math.floor(i/15)*61;return line('M'+(x-14)+' '+(y-12)+'q4 26 25 43q20-16 21-44','#41364b',12)+line('M'+(x-14)+' '+(y-15)+'q4 26 25 43q20-16 21-44','#c4a3b0',8)})],
+    ['Slate Flakes','Jagged chips overlap at uneven angles. Their highlighted edges suggest a brittle, layered surface.', '#727e80',()=>repeat(102,i=>{const x=(i%12)*65+17*Math.sin(i*7),y=Math.floor(i/12)*55+7*Math.sin(i*9);return group(x,y,1,path('M-12-15L25-25L55-7L48 12L12 27L-8 11Z',['#657378','#78878a','#919c9c'][i%3])+line('M-12-15L25-25L55-7','#b2b9b5',2))})],
+    ['Fish Leather','Overlapping arcs and highlights resemble scales. Your eye reads a ridged surface from those repeated edges.', '#368985',()=>repeat(112,i=>{const row=Math.floor(i/16),x=(i%16)*51+(row%2)*26-29,y=row*59;return group(x,y,1,path('M-27 0Q0 64 27 0Z',['#50a69c','#40978f','#33847f'][i%3],'#286962',2)+line('M-16 9Q-5 27 4 26','#b5d6b6',2))})],
+    ['Cork Sheet','Tiny irregular flecks and pinholes cover the sheet. They suggest a porous, grainy material.', '#c49c77',()=>repeat(1800,i=>{const x=720*noise(i,3),y=440*noise(i,7),w=1+noise(i,9)*5;return path('M'+x+' '+y+'l'+w+' -1 2 3 -4 1Z',['#a77c61','#e6c7a1','#855e4c'][i%3])})],
+    ['Basket Strip','Narrow strips cross over and under one another. Highlight and shadow at each crossing suggest the raised surface of wicker.', '#876747',()=>repeat(120,i=>{const x=(i%15)*48,y=Math.floor(i/15)*56;return rect(x+2,y+2,43,51,'#aa865d')+((i+Math.floor(i/15))%2?rect(x+2,y+5,45,42,'#ddbb86')+line('M'+x+' '+(y+17)+'h46','#b99367',2):rect(x+6,y,34,55,'#caa371')+line('M'+(x+15)+' '+y+'v54','#ebcc97',2))})],
+    ['Pumice Study','Clusters of dark pits with bright lower rims resemble small holes. They make the rock surface look porous.', '#b6ac99',()=>repeat(360,i=>{const x=noise(i,9)*720,y=noise(i,7)*440,r=1+noise(i,6)*5;return ellipse(x,y+1.7,r*1.4,r,'#dacdb2')+ellipse(x,y,r*1.4,r,'#736e67')})],
+    ['Brushed Metal','Fine horizontal scratches catch the light across the panel. The marks suggest a brushed metal finish.', '#9da9ac',()=>repeat(640,i=>{const x=noise(i,3)*720,y=noise(i,5)*440;return line('M'+x+' '+y+'h'+(8+noise(i,12)*120),i%2?'#c6ced0':'#829194',.7+noise(i,8))})],
+    ['Pine Bark Rubbing','Deep branching cracks split the surface into uneven strips. Their dark edges suggest rough bark.', '#987358',()=>repeat(52,i=>{const x=(i%13)*61+(Math.floor(i/13)%2)*20,y=Math.floor(i/13)*116;return group(x,y,1,path('M0-10L16 13L9 57L24 93L2 133L-13 98L-6 48L-18 22Z',['#5d5048','#705c4c','#785c48'][i%3])+line('M13 17L6 56L19 89','#c09a73',3))})],
+    ['Suede Nap','A dense field of short, soft-looking strokes leans across the material. It suggests fine raised fibers.', '#b57766',()=>repeat(2100,i=>{const x=noise(i,2)*720,y=noise(i,9)*440;return line('M'+x+' '+y+'l'+(2+noise(i,4)*4)+' -5',i%2?'#d7a28c':'#9b6358',1.2)})],
+    ['Mosaic Bed','Irregular gaps separate the small tesserae. Chipped corners and uneven edges suggest a tiled surface.', '#665952',()=>repeat(180,i=>{const x=(i%18)*41,y=Math.floor(i/18)*46;return group(x,y,1,path('M3 4L32 2L39 8L37 39L32 44L4 41Z',['#c8aa91','#b0957e','#d8bfa4','#c1aa98'][Math.floor(noise(i,2)*4)]) )})],
+    ['Potter’s Tool Marks','Broken rings score the clay in shallow grooves. The alternating light and dark edges suggest marks left by a tool.', '#bf8868',()=>repeat(42,i=>{const r=8+i*8;return '<g fill="none" stroke-width="2"><circle cx="357" cy="220" r="'+r+'" stroke="#88614e" stroke-dasharray="110 7 43 4"/><circle cx="357" cy="221" r="'+(r+2)+'" stroke="#dba787" stroke-dasharray="96 7 48 4"/></g>'})],
+    ['Traveling Sand','Tiny grains collect along curved ripple marks. The mix of dots and ridges suggests a sandy surface.', '#dbc598',()=>repeat(19,i=>line('M-20 '+i*26+'Q160 '+(i*26-37)+' 320 '+i*26+'T745 '+(i*26-12),'#bba77e',3))+repeat(850,i=>circle(noise(i,8)*720,noise(i,9)*440,.8+noise(i,6),'#a28a65'))],
+    ['Frosted Pane','Clusters of branching crystal marks spread across the pane. Their fine spiky edges suggest an icy surface.', '#73969d',()=>repeat(47,i=>{const flake=repeat(6,k=>rotate(k*60,0,0,line('M0 0V-36M0-18L-10-29M0-18L10-29M0-28L-6-34M0-28L6-34','#dce7da',1.7)));return group(noise(i,2)*720,noise(i,5)*440,.55+noise(i,7),flake)})]
+  ];
+  function noise(i,seed){const x=Math.sin((i+1)*12.9898+seed*78.233)*43758.5453;return x-Math.floor(x);}
+  surfaces.forEach(([t,why,back,draw],j)=>add('Texture',j%2?'Form':'Space',t,why,why,bg(paper)+ '<svg x="32" y="28" width="656" height="384" viewBox="0 0 720 440" preserveAspectRatio="none">'+bg(back)+draw()+'</svg>'));
+  // Repeated size, converging edges, and overlap give independent cues to depth.
+  const depthPrints=[
+    ['Pine Distance','The large, low pines seem closest. Smaller trees rise toward the horizon, making the forest recede into depth.',bg('#dfdebf')+path('M0 206Q241 102 502 195T720 149V440H0Z','#9cb5a0')+path('M0 256Q194 182 430 233T720 202V440H0Z','#6c9584')+[[600,219,.24],[513,229,.34],[400,257,.6],[275,287,.9],[102,353,1.7]].map(([x,y,s],j)=>group(x,y,s,rect(-5,-7,10,40,ink)+path('M0-97L41 0H-40Z M0-69L53 17H-51Z',j<2?'#59837c':ink))).join('')],
+    ['Lanterns Down the Lane','The closest lantern is large and low. Successively smaller lanterns lead toward a point farther along the lane.',bg('#c4d4c9')+path('M0 440L546 160H587L720 440Z','#d7bc90')+[[100,352,1.5],[277,288,1.05],[391,235,.67],[470,203,.4],[519,183,.23]].map(([x,y,s])=>group(x,y,s,rect(-4,-111,8,126,ink)+path('M-17-151H17L13-114H-13Z',gold,ink,3)+path('M-22-151L0-167L22-151Z',ink))).join('')],
+    ['Buoy Channel','The near buoy looms in front while the distant buoys shrink toward the horizon. Repeated size changes make the channel feel deep.',bg('#e3dfcb')+rect(0,168,720,272,'#80b4a9')+[[111,345,1.75],[287,269,1.05],[402,224,.68],[481,197,.42],[534,181,.24]].map(([x,y,s])=>group(x,y,s,ellipse(4,9,36,5,'#558e87')+path('M-16 4L-6-40H6L16 4Z',coral)+rect(-8,-24,16,7,paper))).join('')],
+    ['Orchard Road','The sides of the road converge toward a distant point. Trees farther up the road grow smaller, giving the flat print depth.',bg('#e1dbbb')+rect(0,170,720,270,'#9cb996')+path('M26 440L415 164L438 164L704 440Z','#cbaf87')+[[79,331,1.28],[219,268,.83],[313,217,.48],[363,189,.29],[392,177,.17]].map(([x,y,s])=>group(x,y,s,rect(-6,-55,12,62,ink)+circle(0,-70,44,jade))).join('')],
+    ['Hallway Light','The floor and ceiling edges converge toward the far doorway. The receding frame openings make the hall appear deep.',bg('#b7c6c1')+path('M0 0H720L432 160H292Z','#e4dfc6')+path('M0 440H720L432 275H292Z','#ae9681')+repeat(5,i=>{const s=Math.pow(.66,i);return group(360,220,s,line('M-344 175V-184H344V175','#54736f',7))})+rect(316,172,88,106,ink)],
+    ['Gallery Floor','Rows of grout lines get closer together near the far wall. The other tile edges converge toward one point, describing receding floor space.',bg('#d7d3bd')+rect(0,145,720,295,'#bdad98')+repeat(11,i=>line('M360 104L'+(-650+i*200)+' 440','#736e63',2))+[162,183,210,249,303,374].map(y=>line('M0 '+y+'h720','#736e63',2)).join('')+rect(52,40,93,68,'#8caa9e')+rect(570,43,99,65,'#ac8f75')],
+    ['Rail to the Dunes','The rails appear to meet at the horizon. The ties grow closer together as they recede, giving the track a sense of depth.',bg('#d4d4b9')+path('M0 161Q138 113 280 159T720 153V440H0Z','#b0bfa0')+path('M62 440L425 149H441L625 440Z','#bcaa8c')+[170,185,208,238,280,338,418].map(y=>{const s=(y-149)/291;return line('M'+(428-s*352)+' '+y+'L'+(437+s*183)+' '+y,ink,Math.max(1,s*10))}).join('')+line('M102 440L428 149M593 440L437 149',ink,4)],
+    ['Canal Walk','The two canal walls narrow toward the distant bend. Their converging edges carry your eye back into space.',bg('#dcdcc4')+rect(0,147,720,293,'#a7b596')+path('M-127 440L464 145H491L695 440Z','#559c9b')+path('M0 393L462 143H474L0 438Z','#d1b18b')+path('M489 143L507 143L720 399V440Z','#d1b18b')+circle(199,95,35,'#e2ac65')],
+    ['Stack of Envelopes','The peach envelope covers part of the blue one, which covers part of the green one. Overlap establishes which is in front.',bg(paper)+[[231,171,jade],[339,218,blue],[437,268,coral]].map(([x,y,c],i)=>group(x,y,1,rotate(i*8-11,0,0,rect(-124,-72,248,144,c,4)+line('M-117-62L0 20L117-63',paper,3)))).join('')],
+    ['Behind the Curtain','The foreground curtain hides part of the window and its view. Overlap separates the near fabric from the distant landscape.',bg('#dacab4')+rect(137,47,432,318,ink)+rect(148,58,410,296,'#b6d3cf')+path('M148 240Q225 150 341 235T558 202V354H148Z','#699485')+rect(344,58,8,295,ink)+path('M0 0H283Q295 91 224 169Q157 272 197 440H0Z',coral)+line('M100 0Q126 162 71 314', '#bd5647',4)],
+    ['Potting Bench','The front pot hides part of the middle one, which partly hides the rear pot. Their overlapping edges show front-to-back order.',bg('#c1d2c4')+rect(0,309,720,131,'#b89777')+[[240,215,1.02,jade],[346,245,1.13,blue],[458,258,1.38,coral]].map(([x,y,s,c])=>group(x,y,s,path('M-81-37H81L58 73H-57Z',c)+rect(-86,-45,172,21,c,4)+line('M-78-22H78',ink,2))).join('')],
+    ['Bridge Viewfinder','The dark arch frames a small distant boat. The opening separates the near bridge from the water and horizon beyond it.',bg('#dce0cf')+rect(0,197,720,243,'#7da69e')+group(414,259,.3,icons.sailboat)+path('M0 0H720V440H613V294C613 57 108 57 108 294V440H0Z',ink)],
+    ['Room for the Swallow','The small bird occupies one corner and leaves a large open field ahead of it. The surrounding empty area is the main feature.',bg('#d1dccc')+group(171,247,.83,path('M-81-42Q-18-24 8 0Q20-46 63-68Q36-20 37-1L75-5L45 11Q18 31-23 6L-67 18L-48-3Z',ink))],
+    ['Bottles Apart','Wide gaps separate the bottles across the shelf. The open intervals are negative space around the solid silhouettes.',bg(paper)+rect(0,344,720,10,ink)+[[124,1.16],[387,.88],[619,1.04]].map(([x,s],i)=>group(x,343,s,path('M-24 0V-75Q-24-89-8-108V-138H8V-108Q24-89 24-75V0Z',[jade,coral,blue][i]))).join('')]
+  ];
+  depthPrints.forEach(([t,why,art],j)=>add('Space',j%3===0?'Texture':'Color',t,why,why,art));
+  const descriptions = {
+    'Parasol Pair':'Two umbrellas made of alternating blue and orange panels hang side by side.',
+    'Plum and Lemon':'A violet oval fruit fills the yellow panel on the left. A yellow lemon fills the violet panel on the right.',
+    'Garden Pepper Press':'Three brick-red peppers have curved green stems. Each one sits on its own green panel.',
+    'Kite Dye Lot':'Three diamond kites carry different pairs of orange, violet, and green panels. Each has a thin trailing string.',
+    'Dusk Palette':'Five broad bands span the picture from violet at the top to gold at the bottom, with a small pale sun.',
+    'Window at Midnight':'Rows of dark and middle-gray windows cross a black wall. One window glows nearly white.',
+    'Moon Exposure':'A pale circular moon sits behind a medium-gray cloud band above a charcoal ridge.',
+    'The Lit Stairwell':'A series of nested gray rectangles changes from near white at the outside to charcoal at the center.',
+    'Midnight Blossoms':'Three silver and pale-gray flowers with dark centers stand against a charcoal ground.',
+    'Charcoal Shutters':'Slightly slanted horizontal slats alternate between pale silver, mid-gray, and charcoal.',
+    'Spotlight Paper':'Nested gray ellipses surround a bright center on a charcoal ground.',
+    'Timber Sample':'Brown wavy streaks flow across tan wood and curve around an oval knot.',
+    'Cable Knit':'Rows of rounded mauve V-shaped stitches interlock, each edged by a darker shadow.',
+    'Slate Flakes':'Blue-gray angular chips overlap. Thin light edges run alongside the deeper gray cracks.',
+    'Fish Leather':'Rows of teal scallops overlap in offset rows, with a light stroke just inside each raised edge.',
+    'Cork Sheet':'Small brown, caramel, and cream flecks cover a tan rectangular sample.',
+    'Basket Strip':'Golden narrow strips weave over and under one another in a square grid.',
+    'Pumice Study':'Dark oval pits of different sizes cluster on a gray-tan slab. A pale crescent edges each pit.',
+    'Brushed Metal':'Fine silver-gray scratches of many lengths run horizontally across a blue-gray panel.',
+    'Pine Bark Rubbing':'Irregular brown strips run vertically with pointed cracks and light marks along one edge.',
+    'Suede Nap':'Thousands of short reddish-tan and pale strokes lean in the same direction on a russet sample.',
+    'Mosaic Bed':'Small muted stone tiles with irregular cut corners sit in a grid separated by dark grout.',
+    'Potter’s Tool Marks':'Broken brown and tan rings circle a terracotta surface. Each groove has a lighter edge.',
+    'Traveling Sand':'Fine brown speckles dot pale sand crossed by low, curved ripple bands.',
+    'Frosted Pane':'Pale branching six-armed crystals of different sizes cover a blue-gray pane.',
+    'Pine Distance':'A large dark pine sits low on the left. Smaller and smaller pines extend toward distant hills on the right.',
+    'Lanterns Down the Lane':'A tall lantern post stands low on the page. Four smaller posts recede beside a narrowing ochre lane.',
+    'Buoy Channel':'Five orange buoys dot the green water. Each one is smaller and closer to the horizon than the one before.',
+    'Orchard Road':'A pale road narrows into the distance. Rounded green trees line its left edge and shrink toward the far end.',
+    'Hallway Light':'A tiled corridor narrows toward a small dark doorway. Smaller frame openings surround the middle of the view.',
+    'Gallery Floor':'Dark lines fan out across an ochre tiled floor. Rows of tiles near the far wall appear shorter.',
+    'Rail to the Dunes':'Two dark rails narrow toward a far dune. The distance between neighboring ties shrinks toward the horizon.',
+    'Canal Walk':'A green-blue canal fills much of the foreground and narrows toward a distant bank. Pale towpaths line its sides.',
+    'Stack of Envelopes':'A coral envelope covers the lower right of a blue envelope. A green envelope peeks out behind both.',
+    'Behind the Curtain':'A coral curtain covers the left side of a framed window. Low green hills are visible through its open side.',
+    'Potting Bench':'A coral flowerpot crosses the edge of a blue pot, with a third green pot partly visible at the back.',
+    'Bridge Viewfinder':'A dark arch spans the foreground and frames a stretch of water with a single tiny sailboat.',
+    'Room for the Swallow':'A small dark bird points right from the lower left of a wide pale green field.',
+    'Bottles Apart':'Three narrow bottle silhouettes stand far apart on a horizontal shelf.'
+  };
+  for (const card of cards) {
+    if (descriptions[card.title]) card.alt=descriptions[card.title];
+  }
+  // Seven familiar prints open this collection, with new examples balanced across all seven terms.
+  const omit=new Set(['Echo Fan','Cloud Badge','Citrus Wheel','Spotlight Paper','Wheel Casting','Frosted Pane','Bottles Apart']);
+  return window.elements.concat(cards.filter(card=>!omit.has(card.title)));
+})();
+</script><script>window.principles = (() => {
+  'use strict';
+  const original = (() => {
+  const ink = '#172c34', cream = '#f5efd9', cobalt = '#304fd5', orange = '#ed6747';
+  const teal = '#4d928b', sand = '#e4d5ae', gold = '#e6b74d';
+  const ground = color => `<rect width="720" height="440" fill="${color}"/>`;
+  const circle = (x, y, r, color) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`;
+  const path = (d, color) => `<path d="${d}" fill="${color}"/>`;
+  const stroke = (d, color, width) => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const group = (transform, content) => `<g transform="${transform}">${content}</g>`;
+  const repeat = (length, make) => Array.from({length}, (_, i) => make(i)).join('');
+
+  // A deliberately mirrored composition, with the beaks framing the sun.
+  const heron = [
+    stroke('M191 249l-7 52 20 33m-6-86 9 44-5 43', ink, 4),
+    stroke('M204 334l-18 2m16-1 13 2', ink, 3),
+    path('M70 227c45 7 64-32 115-32 24 0 40 9 47 16 12-19 5-34-1-49-9-24-6-49 13-67 14-13 36-15 48-3l23 9-25 7c-7 5-18 4-25 1-16 13-15 27-7 45 14 33 23 61-5 83-11 9-31 15-55 15-42 0-78-17-128-25z', ink),
+    path('M75 227c44 1 69-30 108-26 17 2 29 8 45 20-27 17-58 18-89 14z', cobalt),
+    path('M101 225c45-1 59-22 93-13-28 0-41 18-70 18z', teal),
+    path('M286 97l40 5-38 5z', orange),
+    circle(282, 96, 2.2, cream)
+  ].join('');
+  const water = repeat(4, i => {
+    const y = 346 + 19*i;
+    return stroke(`M0 ${y}q45 -10 90 0t90 0t90 0t90 0t90 0t90 0t90 0t90 0`, i === 0 ? teal : '#8cb5a6', 2.5);
+  });
+  const balanceArt = ground(cream) + circle(360,142,72,orange) +
+    path('M0 316q91-20 180 0t180 0t180 0t180 0v124H0z','#d6e1c9') +
+    water + heron + group('translate(720 0) scale(-1 1)',heron);
+
+  // The same silhouette changes ink only where it crosses the dividing line.
+  const branches = [
+    'M124 440C188 353 231 326 316 278c75-43 129-69 206-141',
+    'M246 319c17-62 27-99 22-160',
+    'M322 272c52 1 100 8 149 25',
+    'M414 215c-6-36-7-68-1-104'
+  ].map((d,i) => `<path d="${d}" fill="none" stroke="currentColor" stroke-width="${10-i*2}" stroke-linecap="round"/>`).join('');
+  const leaves = [[223,350,-75],[252,295,-110],[264,245,-135],[266,209,-107],[267,182,-47],[271,255,-38],[278,292,-40],[345,274,49],[387,279,-26],[422,286,52],[453,292,-14],[410,185,-132],[408,146,-124],[410,157,-53],[445,193,-12],[473,168,-53],[502,149,-17],[522,136,-35]];
+  const twig = branches + leaves.map(([x,y,a]) => group(`translate(${x} ${y}) rotate(${a})`, path('M0 0Q12-21 44-11 32 6 0 0z','currentColor'))).join('');
+  const contrastArt = ground(cream) + `<defs><clipPath id="nightInkHalf"><rect x="360" width="360" height="440"/></clipPath></defs>` +
+    `<rect x="360" width="360" height="440" fill="${ink}"/><g color="${ink}">${twig}</g><g color="${cream}" clip-path="url(#nightInkHalf)">${twig}</g>`;
+
+  const bloom = (x,y,scale,petal,center) => group(`translate(${x} ${y}) scale(${scale})`,
+    repeat(8,i=>group(`rotate(${45*i})`,path('M0 0C-6-4-12-14-8-21-2-29 7-24 9-17 10-11 4-3 0 0z',petal))) +
+    circle(0,0,6,center));
+  const field = repeat(5,row=>repeat(9,col=>{
+    if(row===2 && col===5) return '';
+    return bloom(37+col*80,57+row*82,.86,'#c8c6ad','#b2b49e');
+  }));
+  const emphasisArt = ground(cream) + field + bloom(437,221,1.16,orange,ink);
+
+  const wings = path('M-38 5q16-20 39-8 10-17 34-18Q15-10 4 7l-7 3C-13-1-25-3-38 5z',ink);
+  const flightArt = ground(cream) +
+    circle(530,148,81,gold) +
+    path('M-30 409C115 371 142 252 251 239 351 227 418 298 514 215c60-52 90-141 235-178C610 93 590 178 528 235 433 322 351 252 253 259 154 267 126 384-30 440z',teal) +
+    path('M-20 428C117 388 158 278 254 270 350 262 435 322 511 263c-76 69-162 12-257 18C162 288 125 398-20 438z',orange) +
+    [[94,320,1.13,-28],[168,251,.94,-19],[237,210,.82,7],[305,214,.72,12],[380,233,.68,4],[448,216,.63,-18],[499,187,.58,-29],[559,119,.56,-33],[609,78,.48,-24],[662,52,.40,-18]].map(([x,y,s,r])=>group(`translate(${x} ${y}) rotate(${r}) scale(${s})`,wings)).join('');
+
+  const tile = [
+    path('M0-40L48 0 0 40-48 0z',cobalt),
+    path('M0-27L33 0 0 27-33 0z',cream),
+    path('M0-20L24 0 0 20-24 0z',orange),
+    circle(0,0,5,ink)
+  ].join('');
+  const patternArt = ground(teal) + repeat(8,row=>repeat(10,col=>group(`translate(${col*96+(row%2)*48-48} ${row*64-2})`,tile)));
+
+  const pear = [
+    path('M352 107c-25 2-37 32-46 60-10 31-46 49-58 87-17 53 15 98 77 105 27 3 40-7 59-4 42 6 83-10 94-52 14-54-14-90-46-119-25-24-24-73-60-77z',gold),
+    path('M370 109c27 5 25 54 49 81 28 33 48 61 34 105-9 29-32 49-56 60 39 3 71-15 81-52 14-54-14-90-46-119-25-24-24-73-60-77z','#ca812d'),
+    stroke('M359 109q4-31 23-53',ink,9),
+    path('M368 76q-47 0-67-37c33-5 61 9 67 37z',teal),
+    stroke('M316 48q24 12 42 22',ink,2),
+    repeat(16,i=>circle(281 + (i*19)%45,247+(i*29)%60,i%3===0?1.8:1.2,'#ad722f'))
+  ].join('');
+  const figure = [
+    circle(548,297,7.5,ink),
+    path('M541 308q8-7 14 0l5 24-20 1z',orange),
+    stroke('M543 332l-3 23-4 3m17-26 5 23 5 3',ink,4),
+    stroke('M544 311l-13 8-10-8m31 0 8 13',ink,3)
+  ].join('');
+  const proportionArt = ground(cream) +
+    path('M0 354h720v86H0z','#aac8b4') + `<ellipse cx="358" cy="360" rx="153" ry="10" fill="#83ab9e"/>` +
+    pear + figure;
+
+  const pulse = [
+    path('M0 105h57v229H0z',orange),
+    path('M72 158h19v123H72z',gold),
+    path('M102 158h19v123h-19z',gold)
+  ].join('');
+  const rhythmArt = ground(ink) +
+    path('M0 219h720v2H0z','#8aaba1') +
+    repeat(4,i=>group(`translate(${50+i*166} 0)`,pulse)) +
+    repeat(4,i=>circle(78+i*166,365,4,cream));
+
+  return [
+    {term:'Balance', other:'Texture', title:'The Watchers', clue:'Compare the two halves of the scene.',
+      why:'Each heron has a mirror partner of equal size and visual weight. The sun sits on the dividing line, giving the scene symmetrical balance.',
+      otherWhy:'Texture describes how a surface feels or appears to feel. The matching placement of the birds is the clearer clue here.',
+      alt:'Two matching blue-winged herons face a centered orange sun across still water. Their bodies, beaks, legs, and wings mirror each other.', svg:balanceArt},
+    {term:'Contrast', other:'Proportion', title:'Dusk Cutting', clue:'Follow the branch across the middle.',
+      why:'The dark branch switches to pale cream as it crosses onto the dark half. The dramatic light–dark difference keeps the silhouette clear on both sides.',
+      otherWhy:'Proportion concerns relative size. The branch keeps its scale as it crosses the divide.',
+      alt:'A single leafy branch crosses two vertical panels. It appears nearly black on the cream panel and cream on the nearly black panel.', svg:contrastArt},
+    {term:'Emphasis', other:'Form', title:'Wildflower', clue:'Which part catches your eye first?',
+      why:'One orange flower stands out among the muted flowers. Its stronger color and slightly larger size give the eye a clear focal point.',
+      otherWhy:'Form describes three-dimensional volume. Each flower is shown as a flat silhouette.',
+      alt:'A field of muted beige flowers surrounds one larger orange flower just to the right of center.', svg:emphasisArt},
+    {term:'Movement', other:'Texture', title:'On the Wing', clue:'Trace the route your eye takes.',
+      why:'The swooping ribbons and the angled birds lead the eye from the lower left toward the upper right. That guided visual route creates movement.',
+      otherWhy:'Texture draws attention to surface qualities. Here the flight path carries the eye across the picture.',
+      alt:'A flock follows an S-shaped ribbon. The birds climb from the lower left, dip slightly, then rise past a golden sun toward the upper right.', svg:flightArt},
+    {term:'Pattern', other:'Emphasis', title:'Tile Market', clue:'Scan from one edge to the other.',
+      why:'The same nested diamond appears at regular intervals in staggered rows. You can predict which motif comes next.',
+      otherWhy:'Emphasis usually sets one part apart. Every tile here receives the same color, size, and treatment.',
+      alt:'Rows of identical cobalt diamonds with cream and orange diamond centers cover a teal field. Every second row is offset.', svg:patternArt},
+    {term:'Proportion', other:'Pattern', title:'Orchard Giant', clue:'Use the person as a point of reference.',
+      why:'The pear towers over the person standing beside it. Comparing the sizes of these familiar subjects reveals the deliberately exaggerated proportion.',
+      otherWhy:'Pattern relies on a recurring motif. This scene presents a single pear beside a single figure.',
+      alt:'A golden pear with a green leaf stands several times taller than a person beside it on the same ground line.', svg:proportionArt},
+    {term:'Rhythm', other:'Space', title:'Backbeat', clue:'Try tapping along from left to right.',
+      why:'A tall, wide bar is followed by two shorter, narrow bars. Reading the sequence from left to right gives the picture a recurring long–short–short beat.',
+      otherWhy:'Space includes the intervals around the bars. The recurring change in their widths and heights supplies the beat.',
+      alt:'Four groups cross a dark field. Each group contains one wide, tall orange bar followed by two shorter, narrow yellow bars.', svg:rhythmArt}
+  ];
+})();
+
+  const ink = '#172c34', paper = '#f5efd9', blue = '#304fd5', rust = '#c74c32', teal = '#166e69', gold = '#e9ad48';
+  const palettes = [
+    [paper,ink,blue,rust], ['#edead8','#19413e','#157e75','#d56841'],
+    ['#fde7cc','#413041','#a03764','#197a78'], ['#e5ecf3','#242e53','#3852a0','#b84d30'],
+    ['#f1e2cf','#4c2d3f','#923956','#287b7f'], ['#ece9db','#213536','#a64328','#28636a'],
+    ['#efe6f2','#2c2c46','#6e439a','#277062'], ['#f8ecce','#373029','#22737b','#ae452f'],
+    ['#ddefe6','#25423d','#346393','#ad4d35'], ['#f4e5db','#302b41','#864363','#287071']
+  ];
+  const circle = (x,y,r,fill) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+  const rect = (x,y,w,h,fill,rx=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
+  const path = (d,fill,stroke='none',width=1) => '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+  const group = (transform,body) => '<g transform="'+transform+'">'+body+'</g>';
+  const repeat = (count,fn) => Array.from({length:count},(_,i)=>fn(i)).join('');
+  const text = (x,y,txt,size,color,anchor='start',weight=750) => '<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" fill="'+color+'" font-family="Arial,sans-serif" font-size="'+size+'" font-weight="'+weight+'">'+txt+'</text>';
+  const base = color => rect(0,0,720,440,color);
+  const motifs = {
+    leaf:(c,b)=>path('M-39 24Q-31-27 42-35Q41 27-21 34Z',c)+path('M-43 37L27-20M-20 17L-21-2M-5 5L18 5','none',b,3),
+    fish:(c,b)=>path('M-45 0Q-18-38 20-18L45-31 36 0 45 29 20 17Q-13 37-45 0Z',c)+circle(-25,-4,3,b)+path('M-13-17Q-4 0-13 17','none',b,2),
+    fan:(c,b)=>path('M0 37-43-9Q-27-39 0-40Q29-39 43-9Z',c)+[-29,-14,0,14,29].map(a=>path('M0 33L'+a+' '+(-33+Math.abs(a)*.4),'none',b,2)).join(''),
+    shell:(c,b)=>path('M-40 6Q-44-12-28-20Q-23-35-8-34Q0-44 13-34Q30-36 32-19Q48-10 38 8L11 32H-11Z',c)+[-27,-12,0,13,28].map(a=>path('M0 28L'+a+' '+(-29+Math.abs(a)*.55),'none',b,2)).join(''),
+    bird:(c,b)=>path('M-43 9Q-18 6-7-27Q8-19 13-6Q28-17 35-10L44-7 36-3Q29 24 2 23Q-15 23-43 9Z',c)+path('M-23 12Q-3 11 7-7','none',b,2)+circle(29,-6,2,b),
+    kite:(c,b)=>path('M0-41 31-8 0 25-31-8Z',c)+path('M-27-8H27M0-33V20','none',b,2)+path('M0 24Q15 32 5 41','none',c,3),
+    flower:(c,b)=>repeat(6,i=>group('rotate('+(i*60)+')','<ellipse cx="0" cy="-19" rx="12" ry="21" fill="'+c+'"/>'))+circle(0,0,10,b)+circle(0,0,4,c),
+    pine:(c,b)=>path('M0-42-22-13H-14L-32 7H-20L-40 29H-5V40H5V29H40L20 7H32L14-13H22Z',c)+path('M0 20V-13','none',b,2),
+    lantern:(c,b)=>path('M-17-22Q-17-44 0-44Q17-44 17-22','none',c,4)+path('M-30-17H30L22-25H-22ZM-24-13H24L20 25H-20ZM-23 28H23L29 35H-29Z',c)+path('M0-7V19M-16 6H16','none',b,2),
+    cup:(c,b)=>path('M-37-23H18V5Q17 26-7 27Q-33 26-35 7Z',c)+path('M18-18H29Q45-9 30 5H17','none',c,6)+path('M-40 32H30','none',c,4)+path('M-25-13H6','none',b,2),
+    bottle:(c,b)=>path('M-8-40H8V-25Q8-13 18-7Q23-3 23 5V35Q22 39 17 39H-17Q-23 39-23 35V5Q-23-2-18-7Q-8-14-8-25Z',c)+rect(-18,5,36,15,b,1)+path('M-7-32H7','none',b,2),
+    pear:(c,b)=>path('M0-25Q-12-30-16-10Q-18 1-30 12Q-39 31-17 37Q0 42 19 35Q36 25 26 9Q13-4 12-15Q9-26 0-25Z',c)+path('M0-23Q-2-34 8-39','none',c,4)+path('M5-34Q17-48 29-38Q23-28 5-34Z',c)+path('M-22 20Q-25 27-17 30','none',b,2),
+    orange:(c,b)=>circle(0,1,35,c)+circle(0,1,29,b)+circle(0,1,26,c)+repeat(8,i=>group('rotate('+(i*45)+' 0 1)',path('M0 1V-26','none',b,2)))+circle(0,1,3,b),
+    moth:(c,b)=>path('M0-7Q-20-39-44-27Q-44-3-20 8Q-30 16-25 33Q-9 32 0 13Q9 32 25 33Q30 16 20 8Q44-3 44-27Q20-39 0-7Z',c)+path('M0-9V18M-34-16-15-7M34-16 15-7','none',b,3)+path('M0-9-7-19M0-9 7-19','none',c,2),
+    house:(c,b)=>path('M-42-4 0-39 42-4H32V36H-32V-4Z',c)+rect(-6,11,12,25,b)+rect(-21,0,9,10,b)+rect(13,0,9,10,b),
+    tower:(c,b)=>path('M-19 38-11-20H11L19 38ZM-17-21V-33H17V-21ZM-20-34 0-44 20-34Z',c)+path('M-10 4H10M-12 18H12','none',b,5),
+    boat:(c,b)=>path('M-43 20H43L28 34H-25Z M-3-38V14H-35Z M3-28 31 14H3Z',c)+path('M-27 26H25','none',b,2),
+    chair:(c,b)=>path('M-28-39H14V-4H-24ZM-26 0H35V12H-26Z',c)+path('M-22 11-25 38M28 11 32 38','none',c,5)+path('M-18-25H4M-18-15H4','none',b,3),
+    star:(c,b)=>path('M0-40 10-13 40-12 17 7 24 37 0 20-24 37-17 7-40-12-10-13Z',c)+circle(0,1,4,b),
+    spool:(c,b)=>path('M-24-34H24L29-25H21V25H28L24 34H-24L-29 25H-21V-25H-29Z',c)+repeat(6,i=>path('M-18 '+(-18+7*i)+'l36 -4','none',b,2)),
+    spoon:(c,b)=>path('M0-40C-29-40-27-4-5-4L-4 34Q0 43 4 34L5-4C27-4 29-40 0-40Z',c)+path('M-11-27Q-14-17-10-13','none',b,2),
+    lamp:(c,b)=>path('M-19-37H19L35-7H-35Z M-4-5H4V27L24 34H-24L-4 27Z',c)+path('M-18-14H19','none',b,2),
+    mountain:(c,b)=>path('M-45 31-6-38 13-6 22-20 45 31Z',c)+path('M-18-13-6-31 3-15-3-18-8-11-11-17Z',b),
+    feather:(c,b)=>path('M-30 31Q-38-6-8-30Q13-43 36-41Q36-9 9 13Q-6 25-30 31Z',c)+path('M-37 39 26-29M-18 17-16 1M-4 3 13 1','none',b,2)
+  };
+  function stamp(kind,x,y,size,color,cut,angle=0,flip=false) {
+    return group('translate('+x+' '+y+') rotate('+angle+') scale('+(flip?-size:size)+' '+size+')',motifs[kind](color,cut));
+  }
+  const cards=[];
+  function add(term,other,title,why,otherWhy,alt,svg){cards.push({term,other,title,why,otherWhy,alt,svg});}
+  const bal=[
+    ['The Porch Lights','lantern','lanterns','house','front door'],['Harbor Guard','bird','birds','tower','lighthouse'],
+    ['Orchard Gate','pear','pears','flower','flower'],['Tea for Two','cup','cups','bottle','bottle'],
+    ['The Ridge Lookout','pine','trees','mountain','mountain'],['Quiet Water','fish','fish','shell','shell'],
+    ['Butterfly House','moth','moths','leaf','leaf'],['The Reading Nook','chair','chairs','lamp','lamp'],
+    ['Sailors Return','boat','boats','tower','lighthouse'],['Thread Cabinet','spool','spools','star','star']
+  ];
+  bal.forEach(([title,m,pair,mid,center],i)=>{
+    const [bg,dark,accent,warm]=palettes[i], y=212+(i%3)*12, gap=149+(i%4)*11;
+    let s=base(bg);
+    if(i%3===0) s+=path('M75 343V182Q75 73 192 73H528Q645 73 645 182V343Z','none',dark,3);
+    if(i%3===1) s+=circle(360,216,146,warm)+circle(360,216,135,bg);
+    if(i%3===2) s+=rect(39,57,642,326,dark,86)+rect(46,64,628,312,bg,79);
+    s+=path('M78 322H642','none',dark,3)+stamp(mid,360,y-24,1.38,warm,bg)
+      +stamp(m,360-gap,y,1.44,accent,bg,0,false)+stamp(m,360+gap,y,1.44,accent,bg,0,true);
+    add('Balance','Movement',title,'The two '+pair+' have equal visual weight and sit the same distance from the central '+center+'. Their placement balances the composition around its middle.','Movement leads the eye along a directional route. Here, matching forms anchor the two sides.','Two matching '+pair+' face across a central '+center+' on a shared baseline.',s);
+  });
+  const contrasts=[
+    ['Night Crossing','boat','sailboat'],['Against the Glass','leaf','leaf'],['The Last Lantern','lantern','lantern'],['Noon Flight','bird','bird'],['Blue Pitcher','bottle','bottle'],
+    ['Light Keeper','tower','lighthouse'],['Against the Ridge','mountain','mountain'],['Moon Shell','shell','shell'],['After the Concert','fan','fan'],['Moon Garden','moth','moth']
+  ];
+  contrasts.forEach(([title,m,obj],i)=>{
+    const [bg,dark]=palettes[i];
+    const edges=['M0 0H360V440H0Z','M0 0H505L221 440H0Z','M0 0H360Q140 110 360 220Q580 330 360 440H0Z',
+      'M0 0H440L290 145 430 292 300 440H0Z','M0 0H310V102H379V210H320V316H395V440H0Z'];
+    const d=edges[i%5]; const img=stamp(m,360,220,3.8,dark,bg,(i%3-1)*9);
+    const invert=stamp(m,360,220,3.8,bg,dark,(i%3-1)*9);
+    let s=base(bg)+path(d,dark)+'<defs><clipPath id="contrastMask'+i+'">'+path(d,ink)+'</clipPath></defs>'+img+'<g clip-path="url(#contrastMask'+i+')">'+invert+'</g>';
+    add('Contrast','Rhythm',title,'The '+obj+' switches from pale on dark to dark on pale at the dividing edge. That jump between extremely different lightness values makes its silhouette stand out.','Rhythm needs a sequence of visual beats. Here the eye meets a single strong light–dark change.','A single '+obj+' crosses a two-tone ground. Its dark and pale halves reverse the background colors.',s);
+  });
+  const emph=[
+    ['One at the Dock','boat','sailboats'],['In the Branches','leaf','leaves'],['New Bloom','flower','flowers'],['Among the Pines','pine','trees'],['Fish Market','fish','fish'],
+    ['On the Mantel','lamp','lamps'],['Kitchen Shelf','cup','cups'],['Spice Stall','bottle','bottles'],['The Butterfly Count','moth','moths'],['Updraft','kite','kites']
+  ];
+  emph.forEach(([title,m,n],i)=>{
+    const [bg,dark,accent,warm]=palettes[i]; const spot=[6,2,8,3,7,4,10,1,5,9][i]; let s=base(bg);
+    const coordinates=Array.from({length:12},(_,j)=>{
+      const col=j%4, row=Math.floor(j/4);
+      if(i%3===0) return [105+col*164+(row%2)*10,93+row*126];
+      if(i%3===1) {const a=j*Math.PI/6;return [360+245*Math.cos(a),220+153*Math.sin(a)];}
+      return [96+col*164+(row%2)*25,86+row*123+((col+i)%2)*21];
+    });
+    coordinates.forEach(([x,y],j)=>{if(j!==spot)s+=stamp(m,x,y,.57,'#b3b2a9',bg,(j%3-1)*6);});
+    const [x,y]=coordinates[spot];s+=circle(x,y,53,warm)+circle(x,y,48,bg)+stamp(m,x,y,.97,accent,bg);
+    add('Emphasis','Proportion',title,'One of the '+n+' is larger, saturated, and circled. The three cues work together to give that single subject priority.','Proportion compares sizes among related parts. Color and the surrounding ring also direct attention to one subject here.','One colorful, encircled subject stands out from eleven muted '+n+'.',s);
+  });
+  const moves=[
+    ['Flight Path','bird','birds'],['Under the Bridge','fish','fish'],['Up Into Wind','kite','kites'],['Fall Current','leaf','leaves'],['The Boat Parade','boat','boats'],
+    ['Hillside Seeds','feather','feathers'],['See the Moths Fly','moth','moths'],['Rolling Fruit','orange','orange slices'],['Sky Lantern Walk','lantern','lanterns'],['Petal Drift','flower','flowers']
+  ];
+  moves.forEach(([title,m,n],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];let s=base(bg);
+    const routes=[
+      [[45,350],[125,315],[208,260],[248,182],[320,120],[419,116],[491,162],[588,154],[674,80]],
+      [[48,87],[112,140],[205,169],[309,128],[400,118],[478,166],[505,254],[571,307],[672,333]],
+      [[47,309],[119,240],[201,183],[285,178],[367,220],[443,264],[535,246],[606,176],[665,88]],
+      [[40,118],[123,175],[202,214],[277,277],[363,290],[447,253],[513,185],[593,154],[676,171]],
+      [[42,335],[131,349],[222,318],[288,264],[362,209],[440,154],[510,109],[588,88],[679,82]]
+    ];
+    const coords=routes[i%5];const p=coords.map(([x,y],j)=>(j?'L':'M')+x+' '+y).join(' ');
+    s+=path(p,'none',warm,3);
+    coords.forEach(([x,y],j)=>{const next=coords[Math.min(coords.length-1,j+1)],prev=coords[Math.max(0,j-1)]; const a=Math.atan2(next[1]-prev[1],next[0]-prev[0])*180/Math.PI;
+      s+=circle(x,y,20+j*1.4,bg)+stamp(m,x,y,.30+j*.065,j>5?accent:dark,bg,a+(m==='fish'?180:0));
+    });
+    add('Movement','Symmetrical Balance',title,'The '+n+' follow a bending trail and grow as the trail advances. Their alignment draws the eye through the picture from left to right.','Symmetrical balance would distribute matching visual weight across an axis. The winding route changes height and direction.','Nine '+n+' trace a changing path from left to right, growing in size along the way.',s);
+  });
+  const patterns=[
+    ['Citrus Linen','orange','citrus slice'],['Fisherman’s Wallpaper','fish','fish'],['The Fern Tile','leaf','leaf'],['Sunflower Wrap','flower','flower'],['Mountain Quilt','mountain','mountain'],
+    ['Teacup Cotton','cup','cup'],['Marina Mosaic','boat','boat'],['Winter Wrapping','pine','pine tree'],['At the Shell Shop','shell','shell'],['Starbound Fabric','star','star']
+  ];
+  patterns.forEach(([title,m,obj],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];let s=base(bg);
+    for(let row=-1;row<5;row++)for(let col=-1;col<8;col++){
+      const x=col*118+36+(i%2?(row%2)*59:0),y=row*102+48;
+      if(i%3===0) s+=path('M'+x+' '+(y-48)+'l54 48-54 48-54-48Z','none',warm,2);
+      if(i%3===1) s+=circle(x,y,43,'none')+path('M'+(x-52)+' '+(y+45)+'h104','none',warm,2);
+      if(i%3===2) s+=rect(x-50,y-42,100,84,(row+col)%2?bg:'#dfd6c6',10);
+      s+=stamp(m,x,y,.73,(row+col)%2?accent:dark,bg,i%2?((col%2)?18:-18):0);
+    }
+    add('Pattern','Emphasis',title,'The same '+obj+' returns in regularly spaced rows. You can use the spacing to predict where the next unit would appear beyond the edge.','Emphasis makes one part especially prominent. Similar sizes and recurring positions spread attention across this surface.','A repeating '+obj+' motif fills the sheet in organized rows.',s);
+  });
+  const proportions=[
+    ['The Giant Teacup','cup','teacup'],['Bottle Pavilion','bottle','bottle'],['The Great Pear','pear','pear'],['Lantern Tower','lantern','lantern'],['In the Spoon Garden','spoon','spoon'],
+    ['A Chair for a Giant','chair','chair'],['In the Spool Yard','spool','thread spool'],['Under the Shell','shell','shell'],['The Enormous Feather','feather','feather'],['Beside the Orange','orange','orange slice']
+  ];
+  function walker(x,y,color,scale=1){
+    return group('translate('+x+' '+y+') scale('+scale+')',circle(0,-24,4,color)+path('M0-17L-1-7M-1-13L-6-8M-1-13L5-9M-1-7L-5 0M-1-7L4 0','none',color,3.3));
+  }
+  proportions.forEach(([title,m,obj],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];let s=base(bg)+rect(0,334,720,106,warm);
+    const ox=i%2?300:424, personX=i%2?505:200, size=2.55+(i%3)*.37;
+    s+=path('M30 334H690','none',dark,3);
+    s+=stamp(m,ox,334-size*39,size,accent,bg,(m==='feather'?-10:0))+walker(personX,334,dark,1.55);
+    if(i%3===1) s+=walker(personX+25,334,dark,1.26);
+    if(i%3===2) s+=group('translate('+(personX-26)+' 334)',path('M0 0V-49m0 6h26l-7-6 7-6H0','none',dark,2));
+    add('Proportion','Rhythm',title,'The '+obj+' towers over the nearby person. Comparing their heights reveals how far the designer changed their usual size relationship.','Rhythm would use a recurring beat. Here the important comparison is the height of a familiar object relative to a human figure.','An enormous '+obj+' stands on the same baseline as a tiny person.',s);
+  });
+  const beats=[
+    ['Shell Cadence','shell','shells'],['Waltzing Spoons','spoon','spoons'],['Signal at Sea','boat','boats'],['The Chorus Line','bird','birds'],['Festival Lamps','lantern','lanterns'],
+    ['Beats in Bloom','flower','flowers'],['Stitched Measures','spool','spools'],['Moth Waltz','moth','moths'],['Running Leaves','leaf','leaves'],['Bellows Beat','fan','fans']
+  ];
+  beats.forEach(([title,m,n],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];let s=base(bg);
+    const baseY=234; s+=path('M29 '+(baseY+51)+'H691','none',dark,2);
+    const count=i%2===0?3:4, phrase=count===3?[1.04,.48,.48]:[1.04,.68,.36,.36];
+    for(let bar=0;bar<3;bar++){
+      const origin=43+bar*220;
+      s+=path('M'+origin+' 333h181','none',warm,4)+path('M'+origin+' 323v19','none',warm,2);
+      phrase.forEach((size,j)=>{
+        const x=origin+39+j*(count===3?55:43), y=baseY+(i%3===0?(j?18:-12):i%3===1?(j*9-12):0);
+        s+=stamp(m,x,y,size,j===0?accent:dark,bg,(i%2?0:-12)+j*5);
+      });
+    }
+    const description=count===3?'large, small, small':'large, medium, small, small';
+    add('Rhythm','Symmetrical Balance',title,'Read the '+n+' from left to right. The '+description+' sequence repeats three times, producing a visual beat you could tap.','Symmetrical balance would mirror forms across a centerline. The size sequence restarts in the same direction each time.','Three groups of '+n+' repeat the same '+description+' size sequence.',s);
+  });
+  const collections=[
+    ['Field Notes',['leaf','feather','moth','flower'],'nature specimens'],['At the Table',['cup','bottle','spoon','orange'],'tableware and fruit'],
+    ['Night Market',['lantern','fan','star','cup'],'market objects'],['Mountain Post',['mountain','pine','house','bird'],'mountain subjects'],
+    ['Beachcomber',['shell','fish','boat','feather'],'shoreline subjects'],['Orchard Almanac',['pear','orange','leaf','flower'],'orchard subjects'],
+    ['The Sewing Room',['spool','moth','flower','feather'],'sewing-card emblems'],['Summer Skies',['moth','kite','bird','star'],'airborne subjects'],
+    ['Reading Hour',['lamp','chair','cup','house'],'reading-room emblems'],['Harbor Almanac',['tower','boat','fish','shell'],'harbor subjects']
+  ];
+  collections.forEach(([title,ms,n],i)=>{
+    const [bg,dark,accent]=palettes[i];let s=base(bg);const points=i%2?[[155,127],[405,127],[295,310],[545,310]]:[[160,143],[388,123],[335,305],[562,282]];
+    ms.forEach((m,j)=>{
+      const [x,y]=points[j];
+      let panel='';
+      if(i%3===0)panel=rect(-77,-70,154,140,accent,17)+rect(-70,-63,140,126,bg,11);
+      if(i%3===1)panel=circle(0,0,70,accent)+circle(0,0,64,bg);
+      if(i%3===2)panel=path('M-73-43 0-70 73-43V39L0 70-73 39Z',accent)+path('M-67-40 0-63 67-40V35L0 63-67 35Z',bg);
+      s+=group('translate('+x+' '+y+')',panel+stamp(m,0,0,1.08,dark,bg));
+    });
+    add('Unity','Proportion',title,'The four '+n+' share a matching frame, ink color, and flat illustration style. Those choices make different subjects feel like one designed set.','Proportion compares size relationships. Matching visual treatments explain why these four pieces belong together.','Four different '+n+' appear inside matching frames in a coordinated two-color print.',s);
+  });
+  const varieties=[
+    ['Found on the Shore',['shell','fish','feather','boat'],'a shell, a fish, a feather, and a sailboat'],['The Worktable',['spool','spoon','lamp','fan'],'a spool, a spoon, a lamp, and a fan'],
+    ['Seed Library',['leaf','flower','pear','orange'],'a leaf, a flower, a pear, and an orange slice'],['The Evening Walk',['tower','pine','moth','house'],'a lighthouse, a tree, a moth, and a house'],
+    ['The Souvenir Drawer',['kite','shell','star','cup'],'a kite, a shell, a star, and a cup'],['Picnic Objects',['bottle','pear','spoon','cup'],'a bottle, a pear, a spoon, and a cup'],
+    ['Up in the Air',['kite','bird','moth','feather'],'a kite, a bird, a moth, and a feather'],['Window Displays',['chair','fan','lamp','orange'],'a chair, a fan, a lamp, and an orange slice'],
+    ['Across the Valley',['mountain','pine','house','bird'],'a mountain, a pine, a house, and a bird'],['Harbor Finds',['fish','boat','shell','tower'],'a fish, a sailboat, a shell, and a lighthouse']
+  ];
+  varieties.forEach(([title,ms,list],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];const colors=[accent,warm,dark,teal];let s=base(bg);
+    const arr=[
+      [[136,140,1.56,-15],[330,295,1.85,9],[460,111,1.14,-18],[602,281,1.25,19]],
+      [[137,305,1.25,21],[268,112,1.56,-16],[460,257,1.9,11],[625,131,1.12,-8]],
+      [[107,140,1.04,-15],[265,300,1.41,22],[433,143,1.94,-5],[612,279,1.34,17]]
+    ][i%3];
+    arr.forEach(([x,y,size,a],j)=>{s+=stamp(ms[j],x,y,size,colors[j],bg,a);});
+    add('Variety','Pattern',title,'Compare the silhouettes of '+list+'. Changes in outline, size, tilt, and color give the eye several different kinds of forms to explore.','A pattern repeats an identifiable unit. Each object here introduces a different silhouette.','An asymmetrical arrangement of '+list+', each drawn at a different size and angle.',s);
+  });
+  const posters=[
+    ['Alpine Weekend','RIDGE','GUIDED WALK','SATURDAY  09.00','mountain'],['Marina Open Day','PORT','OPEN HARBOR','PIER TWO  11.00','boat'],
+    ['Seed Exchange Poster','SEED','GARDEN SWAP','SUNDAY  10.00','leaf'],['Ceramics Club Poster','CLAY','STUDIO NIGHT','FRIDAY  18.00','cup'],
+    ['The Wing Survey','WING','BIRD COUNT','NORTH GATE  07.00','bird'],['Pear Fair Poster','PEAR','HARVEST FAIR','MAIN GREEN  12.00','pear'],
+    ['Night Sky Event','NOVA','STAR WATCH','EAST FIELD  20.00','star'],['The Textile Show','LOOM','WEAVING SHOW','GALLERY B  15.00','spool'],
+    ['Cove Concert Poster','COVE','HARBOR MUSIC','QUAY STAGE  16.00','shell'],['Light Walk Poster','GLOW','LANTERN WALK','SOUTH GATE  19.00','lantern']
+  ];
+  posters.forEach(([title,word,sub,detail,m],i)=>{
+    const [bg,dark,accent,warm]=palettes[i];let s=base(bg);
+    if(i%3===0){
+      s+=rect(45,42,630,356,dark,8)+text(80,189,word,116,bg)+text(83,256,sub,32,bg)+text(85,292,detail,15,bg)
+        +stamp(m,556,286,1.02,gold,dark)+path('M83 213H635','none',warm,3);
+    } else if(i%3===1) {
+      s+=rect(0,0,180,440,accent)+stamp(m,90,219,1.45,bg,accent)+text(211,208,word,108,dark)
+        +text(215,263,sub,29,accent)+text(215,299,detail,15,dark);
+    } else {
+      s+=circle(360,117,55,accent)+stamp(m,360,117,.85,bg,accent)+text(360,270,word,109,dark,'middle')
+        +text(360,319,sub,30,accent,'middle')+text(360,350,detail,15,dark,'middle');
+    }
+    add('Hierarchy','Rhythm',title,'“'+word+'” is the biggest type on the poster. The smaller event name comes next, followed by the fine-print details. The type sizes establish an order for reading.','Rhythm repeats visual beats. These three different text sizes instead rank the information by importance.','A poster features the headline “'+word+'”, the smaller words “'+sub+'”, and the smallest line “'+detail+'”.',s);
+  });
+  // Keep the original seven artworks in their established positions,
+  // then balance all ten terms at ten cards apiece.
+  const seen = new Map();
+  const retained = cards.filter(card=>{
+    const count=seen.get(card.term)||0; seen.set(card.term,count+1);
+    return count < (['Unity','Variety','Hierarchy'].includes(card.term)?10:9);
+  });
+  const alternates={
+    Balance:[['Closure','Closure asks the eye to complete missing edges. Here the complete silhouettes counterweight one another.'],['Proportion','The two outer subjects have matching sizes. Their placement on opposite sides explains the steady arrangement.']],
+    Contrast:[['Texture','Texture describes a surface quality. The change at the dividing edge is a switch in lightness.'],['Form','Form describes three-dimensional volume. Here the flat silhouette changes value as it crosses the edge.']],
+    Emphasis:[['Closure','Closure completes an interrupted outline. Here a colored ring draws attention to one complete object.'],['Texture','Texture describes the feel or appearance of a surface. This subject attracts attention through its size, saturated color, and surrounding ring.']],
+    Movement:[['Closure','Closure lets you perceive an incomplete shape. Here the connected trail leads the gaze across the page.'],['Form','Form describes volume. The changing positions of these flat silhouettes direct the gaze.']],
+    Pattern:[['Proportion','Proportion compares sizes among related parts. Here the recognizable unit returns across the whole surface.'],['Closure','Closure invites the eye to fill gaps in an outline. The regular spacing here repeats complete units.']],
+    Proportion:[['Symmetrical Balance','Symmetrical balance reflects equal visual weight around a centerline. These unlike subjects sit side by side for a comparison of heights.'],['Pattern','A pattern would repeat a unit. The single oversized subject provides a size comparison with a person.']],
+    Rhythm:[['Form','Form suggests volume. The grouped changes in size produce the beat here.'],['Closure','Closure fills gaps in an outline. The repeated big-to-small groups establish a visual beat.']],
+    Unity:[['Movement','Movement directs the eye along a route. Here a consistent illustration style connects different objects.'],['Texture','Texture describes a surface quality. Here the shared frames and ink treatment tie the set together.']],
+    Variety:[['Symmetrical Balance','Symmetrical balance relies on matching visual weights across a centerline. These unlike silhouettes encourage comparison across the page.'],['Closure','Closure completes a partial outline. Each fully drawn object here adds a different shape to the composition.']],
+    Hierarchy:[['Texture','Texture describes the apparent quality of a surface. The changing type size sets the reading order here.'],['Closure','Closure lets the eye fill missing outlines. These fully formed words use size to rank information.']]
+  };
+  const nByTerm=new Map();
+  retained.forEach(card=>{
+    const n=nByTerm.get(card.term)||0; nByTerm.set(card.term,n+1);
+    if(card.term==='Emphasis'||n%3!==0){
+      const [other,otherWhy]=alternates[card.term][n%3===1?1:0];
+      card.other=other;card.otherWhy=otherWhy;
+    }
+  });
+  return original.concat(retained);
+})();
+</script><script>window.gestalt = (() => {
+  const paper = '#f5efd9';
+  const ink = '#172c34';
+  const blue = '#304fd5';
+  const orange = '#ed6747';
+  const teal = '#247970';
+
+  const circle = (x, y, r, fill) =>
+    `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const path = (d, attributes) => `<path d="${d}" ${attributes}/>`;
+  const sheet = (background, inner) =>
+    `<rect width="720" height="440" fill="${background}"/>${inner}`;
+
+  // The three clusters all use the same mark, orientation, and size.
+  const seeds = [[140,146], [190,146], [165,190], [115,190], [215,190], [140,234], [190,234],
+                 [376,70], [426,70], [351,114], [401,114], [451,114], [376,158], [426,158],
+                 [520,270], [570,270], [495,314], [545,314], [595,314], [520,358], [570,358]];
+  const seedMarks = seeds.map(([x,y]) =>
+    `<g transform="translate(${x} ${y}) rotate(-26)"><ellipse rx="18" ry="21" fill="${ink}"/>
+    <path d="M0 -13 C-8 -3 6 5 0 13" fill="none" stroke="${paper}" stroke-width="2.5"/></g>`).join('');
+
+  // Both dimensions have the same pitch, so there are no closer horizontal or vertical neighbors.
+  const tokens = [];
+  for (let row = 0; row < 5; row++) {
+    for (let column = 0; column < 8; column++) {
+      const x = 115 + 70 * column;
+      const y = 80 + 70 * row;
+      if (column === 2 || column === 5) {
+        tokens.push(path(`M${x} ${y-22} l22 22 -22 22 -22 -22 Z`, `fill="${orange}"`));
+      } else {
+        tokens.push(circle(x, y, 17, paper));
+      }
+    }
+  }
+
+  // Only small open corners are drawn. The missing edges belong to the viewer.
+  const openStar = path(
+    'M334 119 L360 48 L386 119 M445 147 L540 151 L475 213 M453 276 L473 369 L392 322 M328 322 L247 369 L267 276 M245 213 L180 151 L275 147',
+    `fill="none" stroke="${blue}" stroke-width="17" stroke-linecap="square" stroke-linejoin="miter"`
+  );
+
+  // One visible tangent through the intersection supports each uninterrupted trajectory.
+  const sweeps = path('M-35 356 C119 367 245 350 360 220 C468 99 568 62 755 77',
+                       `fill="none" stroke="${paper}" stroke-width="20"`) +
+                 path('M-35 78 C119 60 245 95 360 220 C478 348 570 368 755 356',
+                      `fill="none" stroke="${paper}" stroke-width="20"`);
+
+  // Mirror the live edge exactly. Nose and chin belong to the adjacent dark field.
+  const profile = 'M200 39 L520 39 C511 53 492 60 488 76 C485 94 497 107 486 122 Q483 128 476 132 Q482 144 468 159 L444 178 Q440 183 453 187 L460 190 Q463 194 457 199 L449 204 Q457 207 454 212 L448 216 Q455 228 442 239 C429 246 413 241 404 252 C379 281 385 318 406 340 C422 357 461 364 477 385 L482 400 L238 400 L243 385 C259 364 298 357 314 340 C335 318 341 281 316 252 C307 241 291 246 278 239 Q265 228 272 216 L266 212 Q263 207 271 204 L263 199 Q257 194 260 190 L267 187 Q280 183 276 178 L252 159 Q238 144 244 132 Q237 128 234 122 C223 107 235 94 232 76 C228 60 209 53 200 39 Z';
+
+  // At each internal border the nearest two dots belong to different regions.
+  const islands = [64, 266, 468].map(x =>
+    `<rect x="${x}" y="111" width="188" height="218" rx="88" fill="${paper}" stroke="${ink}" stroke-width="5"/>
+     ${[x+34, x+154].map(cx => circle(cx, 220, 17, ink)).join('')}`).join('');
+
+  return [
+    {term:'Proximity', other:'Closure', title:'Seed colonies',
+     clue:'How many groups do you see at first glance?',
+     why:'The little seed marks sit close together in three clusters. The much larger gaps between clusters tell your eye where each group ends.',
+     otherWhy:'Closure would invite you to fill in a missing outline.',
+     alt:'Twenty-one identical dark seed marks on a cream field form three separate clusters of seven. Wide gaps separate the clusters.',
+     svg:sheet(paper,seedMarks)},
+    {term:'Similarity', other:'Closure', title:'Signal flags',
+     clue:'Which marks seem to belong together across the grid?',
+     why:'The orange diamonds form two visible columns because they share a shape and color. Every mark sits on the same evenly spaced grid.',
+     otherWhy:'Closure would ask your eye to complete a partly drawn shape.',
+     alt:'Five rows of evenly spaced cream circles on dark blue. Orange diamonds replace the circles in the third and sixth columns.',
+     svg:sheet(ink,tokens.join(''))},
+    {term:'Closure', other:'Texture', title:'A borrowed constellation',
+     clue:'What whole shape can you see in these separate marks?',
+     why:'Five disconnected blue corners suggest a complete star. Your eye supplies the missing edges across the cream gaps.',
+     otherWhy:'Texture describes a surface quality, such as roughness or smoothness.',
+     alt:'Five separated angular blue strokes on cream mark the tips of a five-pointed star. Large gaps interrupt its outline.',
+     svg:sheet(paper,openStar)},
+    {term:'Continuation', other:'Proximity', title:'Crossing tides',
+     clue:'Start at the lower left. Where does your eye go after the crossing?',
+     why:'Your eye follows the same smooth curve through the crossing and out at the upper right. The aligned sections appear to belong to one path.',
+     otherWhy:'Proximity groups separate objects according to how close together they sit.',
+     alt:'Two broad cream curves cross in the center of a teal field. One sweeps from the lower left to the upper right and the other from the upper left to the lower right.',
+     svg:sheet(teal,sweeps)},
+    {term:'Figure–ground', other:'Rhythm', title:'Two at the table',
+     clue:'Look first at the cream area, then at the dark edges.',
+     why:'The cream center reads as a vase. When the dark shapes become the figures, their shared edges reveal two faces looking at each other.',
+     otherWhy:'Rhythm uses a sequence of repeated visual beats to move your eye.',
+     alt:'A cream vase silhouette stands against a dark field. Its sides also trace the foreheads, noses, lips, and chins of two inward-facing dark profiles.',
+     svg:sheet(ink,path(profile,`fill="${paper}"`))},
+    {term:'Common region', other:'Texture', title:'Compartments',
+     clue:'Which two dots would you put in each set?',
+     why:'Each cream enclosure holds a pair of dark dots. The boundary groups its two dots even where a dot in the next enclosure is closer.',
+     otherWhy:'Texture describes how a surface looks or feels.',
+     alt:'Three cream capsules sit side by side on orange. Each capsule encloses two dark dots near its opposite edges. Dots across adjacent borders are closer together than the two dots inside one capsule.',
+     svg:sheet(orange,islands)}
+  ];
+})();
+
+// Original studies of visual grouping, drawn in a 720 by 440 print frame.
+(() => {
+  const cards = [];
+  const themes = [
+    ['#f5efd9','#172c34','#344cc1','#e16749'], ['#ecebdc','#203c45','#168377','#d2674e'],
+    ['#f7e8d4','#323042','#a54155','#376595'], ['#e9eddf','#183c3d','#2e648c','#cb6840'],
+    ['#f5ecde','#2c343f','#79518b','#b95239'], ['#e3eced','#223643','#3659aa','#bc563b']
+  ];
+  const path = (d, attrs) => '<path d="'+d+'" '+attrs+'/>';
+  const circle = (x,y,r,fill) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'"/>';
+  const rect = (x,y,w,h,fill,rx=0) => '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'"/>';
+  const group = (x,y,markup,scale=1,rotation=0) => '<g transform="translate('+x+' '+y+') rotate('+rotation+') scale('+scale+')">'+markup+'</g>';
+  const n = (length, fn) => Array.from({length},(_,i)=>fn(i)).join('');
+  const num = ['zero','one','two','three','four','five','six','seven','eight'];
+  const wrong = {
+    'Closure':'Closure is most evident when gaps invite the eye to complete a missing edge.',
+    'Figure–ground':'Figure–ground centers on deciding which area reads as the subject and which recedes as its background.',
+    'Proximity':'Proximity groups marks through the short distances between them.',
+    'Common region':'Common region groups items that lie inside the same boundary.',
+    'Connectedness':'Connectedness groups separate items when a visible connector joins them.',
+    'Similarity':'Similarity groups marks through shared features such as shape, color, or orientation.',
+    'Texture':'Texture describes how rough, smooth, or otherwise tactile a surface appears.',
+    'Form':'Form concerns three-dimensional volume, often suggested by shading or visible planes.'
+  };
+  function add(term,other,title,why,alt,art,theme) {
+    cards.push({term,other,title,why,otherWhy:wrong[other],alt,svg:rect(0,0,720,440,theme[0])+art});
+  }
+  const icons = {
+    sprout:'M0 13Q-20 2-16-12Q-1-14 0 3Q6-15 19-13Q20 4 3 9L2 16Z',
+    bee:'M-16-3Q-13-13-6-4Q-4-17 2-14Q8-10 4-4Q15-9 17-2Q18 5 8 8Q0 14-10 7Z',
+    star:'M0-17L4-5 16-5 6 3 10 16 0 8-10 16-6 3-16-5-4-5Z',
+    pebble:'M-17-3Q-13-14 1-13Q15-14 18 1Q19 10 5 13Q-11 16-17 7Z',
+    fish:'M-20-10L-10-3Q4-17 19 0Q4 15-10 3L-20 10Z',
+    leaf:'M-16 10Q-16-14 17-14Q18 11-10 15Z',
+    kite:'M0-18L14-4 0 18-14-4Z',
+    shell:'M-18 4Q-22-8-13-10Q-11-19-2-14Q7-22 11-12Q23-13 18 1L4 13H-3Z',
+    berry:'M0-8Q12-15 15-4Q19 4 8 14L0 17Q-18 7-15-4Q-13-15 0-8Z',
+    bird:'M-20-7Q-9-6 0 1Q12-11 20-8Q10-4 0 10Q-12-2-20-7Z',
+    petal:'M0-18Q19-8 11 5Q7 13 0 16Q-17 6-12-4Q-9-13 0-18Z',
+    dome:'M-17 10Q-15-15 0-15Q16-14 17 10Z',
+    pin:'M0-16Q13-16 13-4Q13 4 0 18Q-14 4-13-4Q-13-15 0-16Z',
+    chevron:'M-17-9L0-1 17-9 17 0 0 10-17 0Z',
+    disc:'M0-13A13 13 0 1 1-.1-13Z',
+    square:'M-12-12H12V12H-12Z',
+    cross:'M-5-15H5V-5H15V5H5V15H-5V5H-15V-5H-5Z',
+    triangle:'M0-16L16 12H-16Z',
+    crescent:'M9-14A16 16 0 1 0 9 14Q-8 6 0-7Z',
+    bar:'M-16-4H16V4H-16Z'
+  };
+  const mark = (name,x,y,fill,s=1,r=0) => group(x,y,path(icons[name],'fill="'+fill+'"'),s,r);
+  const layouts = [
+    [[145,135],[380,285],[585,108]], [[160,204],[397,110],[562,300]],
+    [[105,130],[315,130],[545,130],[420,316]], [[190,116],[480,104],[175,308],[501,310]],
+    [[119,232],[348,236],[578,232]], [[173,113],[330,292],[534,147]],
+    [[124,107],[315,244],[530,319]], [[185,111],[504,111],[343,307]]
+  ];
+  const formations = [
+    [[-16,-17],[18,-16],[-24,14],[10,11],[40,13]],
+    [[-36,10],[-13,-11],[12,-23],[34,-41]],
+    [[-32,-18],[1,-17],[35,-17],[-16,11],[18,11],[2,41]],
+    [[-39,-11],[-13,-2],[14,6],[38,16]],
+    [[-30,-16],[1,-31],[33,-13],[23,18],[-12,24]],
+    [[-29,-20],[1,-19],[29,-20],[-29,11],[2,11],[29,11]]
+  ];
+  const prox = [
+    ['Seed Islands','sprout','sprouts'],['Visitors at the Apiary','bee','bees'],['Night Almanac','star','stars'],
+    ['Creek Bed','pebble','pebbles'],['Reef Census','fish','fish'],['Orchard Floor','leaf','leaves'],
+    ['Festival Sky','kite','kites'],['Tide Pool Survey','shell','shells'],['Harvest Trays','berry','berries'],
+    ['Dawn Flocks','bird','birds'],['Petal Drift','petal','petals'],['Hillside Camp','dome','tents'],
+    ['Survey Pins','pin','map pins'],['Harbor Pennants','chevron','pennants'],['Counter Collection','disc','counters'],
+    ['Mosaic Fragments','square','tiles']
+  ];
+  prox.forEach(([title,icon,noun],i)=>{
+    const t=themes[i%6], centers=layouts[i%8];
+    const art=centers.map(([x,y],j)=>formations[(i+j)%6].map(([dx,dy])=>mark(icon,x+dx,y+dy,t[2],.66)).join('')).join('');
+    add('Proximity',i%2?'Closure':'Connectedness',title,'The '+noun+' form '+num[centers.length]+' groups. Gaps inside each group are much smaller than the stretches of empty paper between groups.',
+      'Identical printed '+noun+' arranged in '+num[centers.length]+' separated clusters.',art,t);
+  });
+  const similar=[
+    ['A Field of Signals','disc','kite',0,'a descending diagonal'],['Aster Calendar','square','star',1,'the two middle columns'],
+    ['The Twin Reeds','leaf','leaf',2,'two vertical bands'],['Arrow Weather','chevron','chevron',3,'a rising diagonal'],
+    ['The Orchard Ledger','berry','petal',4,'the middle row'],['Above the Cove','fish','fish',5,'the left and right columns'],
+    ['Wayfinder','triangle','cross',6,'a narrow upright cross'],['Nocturne','disc','crescent',7,'a rectangular border'],
+    ['Counter Weights','bar','bar',0,'a descending diagonal'],['Tide Calendar','shell','shell',4,'the middle row'],
+    ['Quilt Index','kite','square',3,'a rising diagonal'],['Porch Light','dome','dome',2,'two vertical bands'],
+    ['Wing Register','bird','pin',5,'the left and right columns'],['Pebble Archive','pebble','pebble',1,'the two middle columns']
+  ];
+  const select=(p,r,c)=>[r===c-1,c===3||c===4,c===2||c===5,r===6-c,r===2,c===0||c===7,(r===2&&c>=2&&c<=5)||(c===4&&r>0&&r<4),(r===0||r===4)?(c>=1&&c<=6):(c===1||c===6)][p];
+  similar.forEach(([title,base,accent,pattern,location],i)=>{
+    const t=themes[(i+1)%6];
+    const cue=base!==accent?'shape':(i%2?'tilt':'color');
+    const names={disc:'circles',kite:'diamonds',square:'squares',star:'stars',leaf:'leaves',chevron:'chevrons',petal:'petals',berry:'berries',fish:'fish',triangle:'triangles',cross:'crosses',crescent:'crescents',bar:'bars',shell:'shells',dome:'domes',bird:'birds',pin:'pins',pebble:'pebbles'};
+    const detail = cue==='shape' ? 'Look for the '+names[accent]+' among the '+names[base]+'.' :
+      cue==='tilt' ? 'Look for the '+names[base]+' turned at a different angle from their neighbors.' :
+      'Look for the '+names[base]+' printed in the accent color.';
+    const art=n(5,r=>n(8,c=>{
+      const hit=select(pattern,r,c), rotated=cue==='tilt'&&hit,
+        color=cue==='color'&&hit?t[3]:t[1];
+      return mark(hit?accent:base,90+77*c,64+74*r,color,1.12,rotated?70:0);
+    }));
+    add('Similarity',i%2?'Common region':'Connectedness',title,detail+' Their shared '+cue+' makes them stand out in a group that traces '+location+'.',
+      'An evenly spaced grid of '+names[base]+'. '+(cue==='shape'?'A second set of '+names[accent]+' traces ':'Marks with a different '+cue+' trace ')+location+'.',art,t);
+  });
+  // Each outline is a separate observational prompt, broken into a handful of visible strokes.
+  const article = noun => (/^[aeiou]/i.test(noun) ? 'an ' : 'a ') + noun;
+  const objects=[
+    ['Night Lantern','lantern','M-47-78Q-47-128 0-128Q47-128 47-78L77-50 58 69 82 90H-82L-58 69-77-50Z'],
+    ['First Light','sun','M0-105A105 105 0 1 1-.1-105Z'],
+    ['Harbor Marker','anchor','M-12-106Q0-127 12-106L13-74 46-74 46-56 13-56 13 64Q53 59 78 26L58 26 85-12 111 28 96 27Q76 94 0 108Q-75 95-96 27L-112 28-85-12-60 26-77 26Q-55 58-13 64V-56H-46V-74H-13Z'],
+    ['Open Air','balloon','M-4 97Q-90 20-90-40Q-89-116 0-115Q90-114 90-40Q89 18 8 96L17 111H-16Z'],
+    ['Paper Runway','paper airplane','M-137-41L137-90 48 104 0 25-56 77-44-3Z'],
+    ['Morning Cup','cup','M-105-74H51V-48Q133-62 125-6Q119 44 45 34Q23 101-31 99Q-96 97-105 16Z'],
+    ['Mountain Mail','envelope','M-126-76H126V76H-126Z','M-123-73L0 15 123-73'],
+    ['North Window','star','M0-111L26-39 102-38 42 10 64 87 0 43-64 87-42 10-102-38-26-39Z'],
+    ['Under the Pier','fish','M-134-73L-74-25Q18-120 125-2Q26 104-74 28L-134 72Z'],
+    ['Riverbank Leaf','leaf','M-109 77Q-136-80 111-100Q142 80-109 77Z','M-106 77Q3 4 87-69'],
+    ['Studio Key','key','M-53-31A50 50 0 1 0-52 28H15V58H44V28H64V48H95V26H120V-6H-42Z'],
+    ['The Little House','house','M-120-8L0-108 120-8 100-7 100 100H20V37H-25V100H-99V-7Z'],
+    ['Botanical Specimen','tulip','M-86-78Q-57-67-43-40L0-105 41-40Q65-73 87-78Q100 3 28 42L10 46V113H-10V46Q-103 21-86-78Z'],
+    ['Alpine Gate','mountain','M-142 85L-35-93 3-24 40-75 141 85Z'],
+    ['Late Harvest','pear','M-7-105Q-11-132 12-141M-5-102Q33-110 38-69Q41-29 80 17Q124 97 22 108Q-91 127-91 56Q-94 27-58-14Q-41-34-39-68Q-33-100-5-102Z'],
+    ['Waystation','arrow','M-130-31H16V-83L132 0 16 83V31H-130Z']
+  ];
+  objects.forEach(([title,noun,d,detail],i)=>{
+    const edges=['arched handle and wide base','rounded rim','central shaft and curved flukes','rounded top and tied end','pointed nose and tilted wings','rounded bowl and loop handle','rectangular edge and folded flap','five pointed tips','tail and rounded body','tapered outer edge and center vein','round bow and toothed shaft','pitched roof and recessed doorway','petals and short stem','peaks and sloping sides','rounded base and narrow stem','straight shaft and pointed tip'];
+    const t=themes[(i+2)%6], gaps=['80 38','69 34','92 40','76 37'][i%4],
+      stroke='fill="none" stroke="'+t[2]+'" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"';
+    const art=group(360,223,path(d,stroke+' stroke-dasharray="'+gaps+'"')+(detail?path(detail,'fill="none" stroke="'+t[1]+'" stroke-width="4"'):''),1.18,i%3===0?-4:0);
+    add('Closure',i%2?'Common region':'Form',title,'The broken outline still reads as '+article(noun)+'. You can pick out the '+edges[i]+' and fill in the missing parts between strokes.',
+      'An incomplete '+noun+' outline printed in thick strokes with gaps between them.',art,t);
+  });
+  // Two continuously turning traces cross; both remain visible on either side.
+  const routes=[
+    ['Confluence','M-240 104C-94 112-45 14 0 0S130-79 240-103','M-240-106C-103-108-49-21 0 0S105 101 240 95','lower left','upper right'],
+    ['Overpass','M-240 14C-108 43-60 14 0 0S163-44 240-13','M-102-138C-90-57-28-22 0 0S103 64 125 132','left','right'],
+    ['Ribbon Crossing','M-213 131Q-106 105 0 0T214-121','M-238-25Q-135-83 0 0T236 30','lower left','upper right'],
+    ['Side Street','M-149-135C-61-103-34-28 0 0S109 67 147 134','M-235 63C-98 60-85 24 0 0S143-30 239-70','upper left','lower right'],
+    ['Canal Bend','M-226 99Q-120 99 0 0T226-100','M-210-84Q-102-79 0 0T199 101','lower left','upper right'],
+    ['String Duet','M-230-102C-95-135-64-41 0 0S159 86 230 120','M-244 81C-138 48-61 19 0 0S119-69 232-37','upper left','lower right'],
+    ['Flyway','M-240 56C-140 109-64 27 0 0S109-113 238-70','M-176-120C-93-108-49-46 0 0S93 104 208 109','lower left','upper right']
+  ];
+  routes.forEach(([title,a,b,from,to],i)=>{
+    const t=themes[i%6], line=(d,c,w)=>path(d,'fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"');
+    const art=group(360,220,line(b,t[2],12)+line(a,t[2],12),1.22);
+    add('Continuation','Common region',title,'Starting at the '+from+', the gradual bend carries your eye to the '+to+'. At the intersection, following the smooth path takes less of a turn than switching branches.',
+      'Two same-color curved strokes cross. One trajectory leads from the '+from+' to the '+to+'.',art,t);
+  });
+  const traces=[
+    ['Across the Courtyard',0,42],['Quayside Stripe',-12,18],['Along the Fold',12,36],['Eastbound',0,17],['Night Cable',10,24],['Turn of the River',-10,50],['Downhill Run',14,16]
+  ];
+  traces.forEach(([title,angle,amplitude],i)=>{
+    const t=themes[(i+2)%6], pos=Array.from({length:3},(_,j)=>-67+67*j);
+    let art=pos.map((y,j)=>path('M-290 '+y+' Q-145 '+(y-amplitude*2)+' 0 '+y+' T290 '+y,'fill="none" stroke="'+t[2]+'" stroke-width="'+(j===1?14:5)+'"')).join('');
+    art+=rect(-30,-166,60,332,t[0])+path('M-28-164V164M28-164V164','stroke="'+t[3]+'" stroke-width="2"');
+    art=group(360,220,art,1,angle);
+    add('Continuation','Texture',title,'Follow the thick middle band up to the gap. On the far side a band of the same width picks up its curve, so your eye connects the two stretches.',
+      'Three curving parallel traces interrupted by a narrow gap. The center trace is thickest on both sides.',art,t);
+  });
+  const windows=[
+    ['Cabinet Drawers','square','square tiles',0],['Portholes','fish','fish',1],['Nursery Plots','sprout','sprouts',2],
+    ['Post Office Slots','pin','markers',3],['Keepsake Cases','shell','shells',4],['Garden Gates','leaf','leaves',5],
+    ['Pie Tins','berry','berries',1],['Star Charts','star','stars',3],['Petal Compartments','petal','petals',4],
+    ['Port of Call','kite','diamond flags',2],['Specimen Slides','pebble','pebbles',0],['Trading Tokens','disc','tokens',5],
+    ['Seabird Rookery','bird','birds',3],['Lantern Cases','dome','dome shapes',1]
+  ];
+  const enclosures=[
+    [[220,130,252,108],[475,130,232,108],[340,288,358,112]],
+    [[175,212,164,154],[356,210,164,154],[535,209,164,154]],
+    [[225,152,210,110],[445,152,210,110],[190,294,200,110],[438,294,270,110]],
+    [[225,208,158,196],[390,150,158,87],[390,248,158,87],[552,204,154,194]],
+    [[180,143,166,106],[420,143,290,106],[254,290,310,113],[502,290,160,113]],
+    [[229,134,185,95],[430,134,185,95],[200,280,162,150],[410,280,235,150]]
+  ];
+  windows.forEach(([title,icon,noun,layout],i)=>{
+    const t=themes[(i+1)%6], sites=enclosures[layout];
+    const art=sites.map(([cx,cy,w,h],j)=>{
+      const rounded=layout===1;
+      const frame=rounded?'<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+w/2+'" ry="'+h/2+'" fill="none" stroke="'+t[2]+'" stroke-width="4"/>':
+        '<rect x="'+(cx-w/2)+'" y="'+(cy-h/2)+'" width="'+w+'" height="'+h+'" rx="'+(layout===4?24:4)+'" fill="none" stroke="'+t[2]+'" stroke-width="4"/>';
+      const k=(j+i)%3+2;
+      return frame+n(k,a=>{
+        const x=cx+(a/(k-1)-.5)*(w-(rounded?39:42)), y=cy+((j+a)%2?1:-1)*Math.min(10,h*.08);
+        return mark(icon,x,y,t[1],.8);
+      });
+    }).join('');
+    add('Common region',i%2?'Connectedness':'Closure',title,'Each of the '+num[sites.length]+' outlines encloses its own set of '+noun+'. Each boundary groups the marks inside it, even where two compartments sit close together.',
+      'Matching '+noun+' inside '+num[sites.length]+' separate outlined compartments.',art,t);
+  });
+  // A light silhouette is a literal opening through the dark ink field.
+  const silhouettes=[
+    ['Pine Pass','fir tree','M0-121L55-30H31L78 27H47L90 76H18V112H-18V76H-90L-47 27H-78L-31-30H-55Z'],
+    ['Harbor at Dusk','sailboat','M3-116L76 31H3Z M-11-90L-12 31H-80Z M-105 45H103L71 83H-62Z'],
+    ['Moon Watch','crescent moon','M44-110A112 112 0 1 0 78 88Q-59 58-50-32Q-44-91 44-110Z'],
+    ['Courtyard Gate','arched doorway','M-66 105V-25A66 66 0 0 1 66-25V105Z'],
+    ['Paper Wings','butterfly','M0-8Q-70-128-117-75Q-147-25-62 13Q-107 46-76 84Q-41 115-2 32Q39 112 77 84Q109 49 62 12Q140-26 115-75Q70-124 0-8Z'],
+    ['Tea Break','teacup','M-99-52H48V-32Q123-46 124 11Q121 58 42 49Q28 96-23 96Q-94 95-99 24Z M53-10Q95-23 98 8Q100 27 51 27Z'],
+    ['Northbound','upward arrow','M-93 8L0-100 93 8H34V103H-34V8Z'],
+    ['Market Stall','apple','M0-52Q-67-98-91-37Q-108 35-47 92Q-17 112 1 98Q29 113 55 88Q106 30 85-35Q69-85 11-58Q25-82 57-86Q52-125 16-102Q0-89 0-52Z'],
+    ['Winter Mitt','mitten','M-57 105L-68 64Q-95 32-89-9Q-87-30-72-30Q-57-32-42-5L-36-79Q-31-119 8-120Q64-121 67-72L67 43Q68 64 55 79L51 105Z'],
+    ['Doorstep Visitor',"cat’s head",'M-95-79L-40-45Q0-61 40-45L95-79 86-7Q100 64 37 83Q-57 108-88 39Q-95 19-85-7Z'],
+    ['The Last Tile','jigsaw piece','M-78-67H-16Q-44-113 0-115Q41-116 18-67H79V-10Q35-33 34 5Q33 44 79 24V81H-78V25Q-38 45-37 9Q-36-31-78-10Z'],
+    ['Bird on the Wind','flying bird','M-113-54Q-40-57 0 5Q49-72 114-66Q59-29 13 53L1 78-17 51Q-62-19-113-54Z'],
+    ['Studio Shelf','bottle','M-24-114H24V-64Q24-40 57-21Q74-11 74 18V107H-74V18Q-74-11-57-21Q-24-40-24-64Z'],
+    ['Stone Span','bridge arch','M-100 98V23A100 100 0 0 1 100 23V98Z']
+  ];
+  silhouettes.forEach(([title,noun,d],i)=>{
+    const t=themes[(i+3)%6], f=[245,230,208,245,202,234,219][i%7];
+    const outer=i%3===0?'M-'+f+'-150Q0-184 '+f+'-150V156H-'+f+'Z':
+      i%3===1?'M-'+f+'-133L-'+(f-26)+'-152H'+f+'V129L'+(f-26)+' 152H-'+f+'Z':
+      'M-'+(f-16)+'-151H'+(f-16)+'Q'+f+'-151 '+f+'-135V135Q'+f+' 151 '+(f-16)+' 151H-'+(f-16)+'Q-'+f+' 151 -'+f+' 135V-135Q-'+f+'-151 -'+(f-16)+'-151Z';
+    const art=group(360,221,path(outer+' '+d,'fill="'+t[1]+'" fill-rule="evenodd"'),1.16);
+    add('Figure–ground',i%2?'Connectedness':'Similarity',title,'Look at the light area inside the ink. It becomes the figure when you recognize '+article(noun)+', and the darker area becomes the background.',
+      'A solid field of ink with an unprinted opening in the shape of '+article(noun)+'.',art,t);
+  });
+  const connections=[
+    ['Train Yard','disc','stations',[[0,5],[1,6],[2,7],[3,4]]],
+    ['Relay Board','square','pads',[[0,1,5],[2,6],[3,7],[4,8]]],
+    ['Stellar Atlas','star','stars',[[0,1,4,8],[2,3,7],[5,6]]],
+    ['Behind the Switches','disc','terminals',[[0,4,5],[1,2,3],[6,7,8]]],
+    ['Trail Network','pin','stops',[[0,4,8],[1,2,3],[5,6,7]]],
+    ['Service Lines','square','ports',[[0,4],[1,5],[2,6],[3,7]]],
+    ['Charm Bracelets','kite','charms',[[0,1,2],[3,7],[4,5,6]]],
+    ['Garden Hoses','sprout','sprouts',[[0,1,2,3],[4,5,6,7]]],
+    ['Wire Flowers','petal','petals',[[0,3,6],[1,4,7],[2,5,8]]],
+    ['Beacon Routes','dome','beacons',[[0,1,5],[2,6,7],[3,4,8]]],
+    ['Ribbon Tags','kite','tags',[[0,4,8],[1,5],[2,6],[3,7]]],
+    ['Workshop Loom','square','posts',[[0,4],[1,5],[2,6],[3,7],[8,9]]]
+  ];
+  connections.forEach(([title,icon,noun,subsets],i)=>{
+    const t=themes[(i+4)%6], count=Math.max(...subsets.flat())+1;
+    const cols=count<=8?4:count===9?3:5, rows=Math.ceil(count/cols);
+    const dx=480/(cols-1),dy=208/(rows-1);
+    const pts=Array.from({length:count},(_,k)=>[120+(k%cols)*dx+Math.sin((k+i)*.9)*13,110+Math.floor(k/cols)*dy+Math.cos((k+i)*1.4)*15]);
+    // Each network has its own stroke hue so accidental overlaps remain readable.
+    const hues=[t[2],t[3],t[1],'#62745d','#974f66'];
+    const links=subsets.map((chain,j)=>{
+      const d=chain.map((k,a)=>(a?'L':'M')+pts[k].join(' ')).join(' ');
+      return path(d,'fill="none" stroke="'+t[0]+'" stroke-width="12" stroke-linejoin="round"')+path(d,'fill="none" stroke="'+hues[j]+'" stroke-width="5" stroke-linejoin="round"');
+    }).join('');
+    const pins=pts.map(([x,y])=>circle(x,y,20,t[0])+mark(icon,x,y,t[1],1.05)).join('');
+    add('Connectedness',i%2?'Common region':'Closure',title,'Follow a connector from one symbol to the next. The lines join the '+noun+' into '+num[subsets.length]+' sets, even where other symbols sit nearby.',
+      'Identical '+noun+' on paper, with colored strokes linking them into '+num[subsets.length]+' sets.',links+pins,t);
+  });
+  // The original six studies stay at their established positions for saved sessions.
+  const omitted = new Set(['Counter Collection','Counter Weights','First Light','Eastbound','Trading Tokens','Stone Span']);
+  window.gestalt = window.gestalt.concat(cards.filter(card => !omitted.has(card.title)));
+})();
+</script><script>window.mixed = (() => {
+  const tile = (x, y) => `
+    <g transform="translate(${x} ${y})">
+      <rect width="80" height="80" fill="#f5efd9"/>
+      <path d="M0 0H40A40 40 0 0 1 0 40ZM80 80H40A40 40 0 0 1 80 40Z" fill="#ed6747"/>
+      <path d="M80 0V40A40 40 0 0 1 40 0ZM0 80V40A40 40 0 0 1 40 80Z" fill="#304fd5"/>
+      <path d="M40 20L60 40L40 60L20 40Z" fill="#172c34"/>
+      <circle cx="40" cy="40" r="6" fill="#f5efd9"/>
+    </g>`;
+  const tilePanel = Array.from({length: 32}, (_, i) => tile(40 + (i % 8) * 80, 60 + Math.floor(i / 8) * 80)).join('');
+  const windowBay = x => `
+    <g transform="translate(${x} 0)">
+      <rect y="187" width="76" height="113" fill="#172c34"/>
+      <path d="M7 293V212a31 31 0 0 1 62 0v81Z" fill="#accfcb"/>
+      <path d="M38 181v112M7 229h62M7 264h62" stroke="#172c34" stroke-width="5"/>
+      <path d="M-5 304H81" stroke="#ed6747" stroke-width="7"/>
+    </g>`;
+  const pine = (x, y, s, color) => `
+    <path transform="translate(${x} ${y}) scale(${s})" fill="${color}"
+      d="M0 0L-8-1l5-12h-6l8-18h-5l8-18h-4L3-67l7 18H6l9 18h-5l9 18h-6L20-1H9V7H0Z"/>`;
+  return [
+    {
+      term: 'Form', other: 'Proximity', title: 'On the Plinth',
+      clue: 'Look at the rim, the curved sides, and the shadow on the stand.',
+      why: 'The elliptical rim reveals a hollow opening, and the shift from light to shadow makes the vase appear to turn away from you. Those cues give a flat illustration the illusion of three-dimensional form.',
+      otherWhy: 'Proximity describes how several separate objects appear grouped when they sit close together.',
+      alt: 'A single coral vase with an elliptical opening, a rounded shoulder, and a dark right side stands on a low plinth.',
+      svg: `<defs>
+        <linearGradient id="mix-vase" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+          <stop stop-color="#c14c36"/><stop offset=".24" stop-color="#ffb178"/><stop offset=".48" stop-color="#f78858"/><stop offset=".72" stop-color="#e56542"/><stop offset="1" stop-color="#97402f"/>
+        </linearGradient>
+      </defs>
+      <rect width="720" height="440" fill="#e3e0ca"/>
+      <path d="M52 366V167a155 155 0 0 1 310 0v199Z" fill="#f6f0df"/>
+      <path d="M73 357V167a134 134 0 0 1 268 0v190" fill="none" stroke="#d9d5be" stroke-width="2"/>
+      <path d="M0 350H720V440H0Z" fill="#acc2ba"/>
+      <path d="M183 337L423 303L569 335L320 370Z" fill="#f4e8cf"/>
+      <path d="M183 337L320 370V440H183Z" fill="#b6a789"/>
+      <path d="M320 370L569 335V440H320Z" fill="#d4c4a5"/>
+      <path d="M280 329Q395 292 508 332Q375 355 280 336Z" fill="#aa947a"/>
+      <path d="M321 81C322 114 321 132 300 151C265 182 249 199 254 243Q269 294 299 323C318 342 388 345 410 323Q450 285 459 238Q465 194 420 152C396 130 389 121 391 81Z" fill="url(#mix-vase)"/>
+      <ellipse cx="356" cy="81" rx="36" ry="11" fill="#ffb98a"/><ellipse cx="356" cy="81" rx="28" ry="6.5" fill="#793d35"/>
+      <path d="M299 175Q279 195 277 213" fill="none" stroke="#ffd2a7" stroke-width="7" stroke-linecap="round" opacity=".78"/>
+      <path d="M309 325Q355 345 401 326" fill="none" stroke="#ac4c33" stroke-width="3"/>
+      `
+    },
+    {
+      term: 'Pattern', other: 'Form', title: 'Courtyard Tile',
+      clue: 'Follow one tile across a row and then down a column.',
+      why: 'The same coral and blue corner curves surround a small diamond on every tile. Their predictable arrangement across the courtyard creates a pattern.',
+      otherWhy: 'Form would give an object the appearance of volume through cues such as shading or visible sides.',
+      alt: 'An overhead view of a tiled panel. Every square repeats the same four curved corners and small dark central diamond.',
+      svg: `<rect width="720" height="440" fill="#172c34"/>
+      <rect x="20" y="40" width="680" height="360" fill="#f5efd9"/>
+      <rect x="24" y="44" width="672" height="352" fill="#304fd5"/>
+      <rect x="32" y="52" width="656" height="336" fill="#172c34"/>
+      ${tilePanel}
+      <path d="M22 24H698M22 416H698" stroke="#a3b3ae" stroke-width="2"/>
+      <g fill="#ed6747"><circle cx="13" cy="24" r="3"/><circle cx="707" cy="24" r="3"/><circle cx="13" cy="416" r="3"/><circle cx="707" cy="416" r="3"/></g>`
+    },
+    {
+      term: 'Space', other: 'Symmetrical Balance', title: 'Morning Overlook',
+      clue: 'Compare the trees nearest you with the ridges on the horizon.',
+      why: 'The large, dark foreground trees overlap smaller, paler ridges. These changes in size, contrast, and overlap suggest space stretching far into the distance.',
+      otherWhy: 'Symmetrical balance arranges comparable visual weight in mirrored positions across an axis.',
+      alt: 'Large dark pines frame the left foreground. Layers of smaller, paler ridges recede toward a low sun at the right.',
+      svg: `<rect width="720" height="440" fill="#f5eacb"/>
+      <circle cx="522" cy="115" r="47" fill="#f0a261"/>
+      <path d="M0 229L93 203L166 219L261 168L296 175L341 146L393 172L436 151L502 189L554 157L589 165L654 130L720 152V440H0Z" fill="#d2ceae"/>
+      <path d="M0 225L72 203L146 226L219 214L299 249L377 200L433 184L474 189L539 159L583 179L629 178L720 215V440H0Z" fill="#b3c3ab"/>
+      <path d="M0 253Q68 230 141 256T298 267Q335 265 394 237T508 221Q587 225 627 206T720 203V440H0Z" fill="#80a89b"/>
+      <path d="M0 345Q84 293 150 316T295 306Q355 286 431 270T572 253Q644 259 720 222V440H0Z" fill="#58877d"/>
+      <path d="M0 241Q91 254 171 323T327 376Q435 382 533 342T720 322V440H0Z" fill="#2c5855"/>
+      ${pine(56,313,3.15,'#172f37')}${pine(126,341,2.25,'#203e40')}${pine(13,312,1.85,'#233f43')}
+      <path d="M0 290Q86 282 170 349T310 412Q386 408 448 419T591 404Q661 382 720 395V440H0Z" fill="#172f37"/>`
+    },
+    {
+      term: 'Closure', other: 'Value', title: 'Trail Badge',
+      clue: 'Trace the outside edge of each wheel with your eye.',
+      why: 'Each wheel has three breaks in its outline. Your eye completes the missing arcs and reads two whole wheels, an example of closure.',
+      otherWhy: 'Value describes lightness and darkness. The interrupted circle outlines are the clue to recognizing the wheels.',
+      alt: 'A cream bicycle emblem on dark blue. Each tire is drawn with three curved segments, with visible gaps between them.',
+      svg: `<rect width="720" height="440" fill="#243f8d"/>
+      <path d="M70 64H650V273Q643 321 588 347L360 407L132 347Q78 321 70 273Z" fill="#172c34"/>
+      <path d="M84 78H636V270Q629 308 581 333L360 390L139 333Q92 307 84 270Z" fill="none" stroke="#677770" stroke-width="2"/>
+      <g fill="none" stroke="#f5efd9" stroke-width="11" stroke-linecap="round">
+      <circle cx="222" cy="247" r="66" pathLength="360" stroke-dasharray="95 25" transform="rotate(-70 222 247)"/>
+      <circle cx="491" cy="247" r="66" pathLength="360" stroke-dasharray="95 25" transform="rotate(-70 491 247)"/>
+      <path d="M222 247L294 156L347 247ZM294 156L441 156L347 247M441 156L491 247M441 156L428 122H464M294 156L281 131M262 131H303"/>
+      </g><circle cx="347" cy="247" r="12" fill="#f5efd9"/>
+      <path d="M347 247l12 18h16" stroke="#f5efd9" fill="none" stroke-width="6" stroke-linecap="round"/>`
+    },
+    {
+      term: 'Symmetrical Balance', other: 'Movement', title: 'The Reading Room',
+      clue: 'Imagine folding the building along the center of its doorway.',
+      why: 'The entrance sits on the centerline. Window bays, steps, and roof edges mirror each other on either side, giving the façade symmetrical balance.',
+      otherWhy: 'Movement leads your eye along a visual path. Here, the matching windows hold the composition steady around the doorway.',
+      alt: 'A front elevation of a library with a central doorway, matching arched windows on either side, and a stepped roof centered above.',
+      svg: `<rect width="720" height="440" fill="#f5efd9"/>
+      <rect y="352" width="720" height="88" fill="#d6d3ba"/>
+      <path d="M70 407H650M102 419H618" stroke="#8c998b" stroke-width="2"/>
+      <path d="M71 361V150H163V130H250V104H286V83H326V66H394V83H434V104H470V130H557V150H649V361Z" fill="#d6b489" stroke="#172c34" stroke-width="4"/>
+      <path d="M66 151H168V131H255V106H291V86H330V68H390V86H429V106H465V131H552V151H654" fill="none" stroke="#172c34" stroke-width="10"/>
+      <path d="M88 166H254M466 166H632" stroke="#ed6747" stroke-width="5"/>
+      ${windowBay(104)}${windowBay(194)}${windowBay(450)}${windowBay(540)}
+      <rect x="285" y="151" width="150" height="210" fill="#e5ca9d" stroke="#172c34" stroke-width="4"/>
+      <path d="M303 357V233a57 57 0 0 1 114 0v124Z" fill="#172c34"/>
+      <path d="M315 351V236a45 45 0 0 1 90 0v115Z" fill="#405a68"/>
+      <path d="M360 192v159M315 240h90" stroke="#172c34" stroke-width="6"/>
+      <path d="M351 269v28M369 269v28" stroke="#eaca91" stroke-width="4"/>
+      <circle cx="360" cy="127" r="15" fill="#ed6747" stroke="#172c34" stroke-width="3"/>
+      <path d="M71 351H280M440 351H649" stroke="#172c34" stroke-width="8"/>
+      <path d="M280 354H440V364H451V374H462V384H258V374H269V364H280Z" fill="#f5efd9" stroke="#172c34" stroke-width="3"/>
+      <path d="M280 364H440M269 374H451" stroke="#172c34" stroke-width="2"/>`
+    }
+  ];
+})();
+
+// Original field-guide illustrations for the 100-card mixed deck.
+window.mixed = (() => {
+  const cards = window.mixed.map((card, i) => ({...card, topic:['Elements of Art','Principles of Design','Elements of Art','Gestalt Principles','Principles of Design'][i]}));
+  const E = 'Elements of Art', D = 'Principles of Design', G = 'Gestalt Principles';
+  const palettes = [
+    ['#f6ebcd','#173743','#ec624c','#316c91','#dfad4d'],
+    ['#eee8d4','#273445','#b94a38','#38776d','#d1a743'],
+    ['#f0e9df','#282943','#d95f48','#5363a8','#dbab64'],
+    ['#f7edd6','#213b39','#de613d','#307b82','#e3b257'],
+    ['#f0e7cf','#282d3c','#ba4750','#456f86','#dbb853']
+  ];
+  const defs = {
+    Line:'Line describes a mark and the path it follows.',
+    Shape:'Shape describes a flat area enclosed by an edge.',
+    Color:'Color includes the hues you can name, such as blue or orange.',
+    Value:'Value describes how light or dark a color appears.',
+    Form:'Form concerns volume and three-dimensional structure.',
+    Texture:'Texture suggests how a surface would feel.',
+    Space:'Space concerns depth and the areas around or between objects.',
+    Balance:'Balance concerns the distribution of visual weight across a composition.',
+    Emphasis:'Emphasis makes one part stand out as a focal point.',
+    Contrast:'Contrast places visibly different qualities side by side.',
+    Pattern:'Pattern uses a visual unit that repeats.',
+    Proportion:'Proportion compares the relative sizes of parts.',
+    Movement:'Movement directs the eye along a visual path.',
+    Rhythm:'Rhythm uses a sequence of visual beats.',
+    Variety:'Variety introduces differences among the visual elements.',
+    Closure:'Closure lets the eye complete a figure across missing parts.',
+    Proximity:'Proximity groups marks according to how close they are.',
+    Similarity:'Similarity lets shared visual traits group items.',
+    Continuation:'Continuation leads the eye through smoothly aligned sections.',
+    'Common region':'A common region groups items by enclosing them within a shared boundary.',
+    Connectedness:'Connectedness groups elements that are physically joined.',
+    'Figure–ground':'Figure–ground perception separates a subject from its surroundings.'
+  };
+  function range(n, draw) { return Array.from({length:n}, (_,i) => draw(i)).join(''); }
+  function path(d,fill,stroke='none',w=1,extra='') {return '<path d="'+d+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+extra+'/>';}
+  function rect(x,y,w,h,c,r=0,stroke='none',sw=1){return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';}
+  function circle(x,y,r,c,stroke='none',sw=1){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+sw+'"/>';}
+  function group(x,y,s,content,angle=0){return '<g transform="translate('+x+' '+y+') rotate('+angle+') scale('+s+')">'+content+'</g>';}
+  const motifs = {
+    leaf:'M-36 23Q-30-35 37-30Q43 22-36 23Z', shell:'M-34 19Q-48-9-33-28Q-26-41-13-32Q-6-47 3-35Q18-44 23-29Q40-32 40-12Q42 5 8 29Z',
+    sail:'M-30 17L0-35V17ZM5-27L30 17H5ZM-39 22H34L23 34H-26Z',
+    tulip:'M-32-29L-10-16L0-35L11-16L32-29V-4Q31 20 4 24V39H-4V24Q-32 21-32-4Z',
+    moth:'M-2-7Q-29-43-40-33Q-44-6-20 2Q-33 12-27 30Q-16 30-2 14L0 27L3 14Q22 33 29 27Q30 12 18 3Q45-5 39-33Q27-42 3-7Z',
+    fish:'M-35 0L-48-19V19ZM-34 0Q1-40 43 0Q7 34-34 0Z',
+    star:'M0-39L10-13L38-12L16 5L24 33L0 17L-24 33L-16 5L-38-12L-10-13Z',
+    arch:'M-35 32V-2A35 35 0 0 1 35-2V32H15V-2A15 15 0 0 0-15-2V32Z',
+    house:'M-37-2L0-34L37-2H27V32H-27V-2Z',
+    key:'M-21-18A19 19 0 1 0-21 19A19 19 0 0 0-4 8H16V19H25V8H36V-3H-3A19 19 0 0 0-21-18ZM-21-8A8 8 0 1 1-21 8A8 8 0 1 1-21-8Z',
+    cone:'M-31 26L0-36L31 26Z', disk:'M-30 0A30 30 0 1 0 30 0A30 30 0 1 0-30 0Z',
+    cross:'M-30-9H-9V-30H9V-9H30V9H9V30H-9V9H-30Z', diamond:'M0-35L29 0L0 35L-29 0Z',
+    drop:'M0-41C-8-22-31-5-28 13A28 28 0 0 0 28 13C31-5 8-22 0-41Z',
+    cup:'M-28-29H20V-23H34Q52-2 20 6Q16 25-4 25Q-27 25-28-2ZM21-13V-3Q36-7 32-13ZM-37 31H31V37H-37Z',
+    boot:'M-24-35H7V0Q14 6 31 7Q44 10 40 28H-30V10Z', bolt:'M5-38L-32 5H-6L-13 38L34-11H7Z'
+  };
+  const mark=(type,x,y,s,c,angle=0)=>group(x,y,s,path(motifs[type],c,'none',1,'fill-rule="evenodd"'),angle);
+  function add(topic, term, rows, draw) {
+    rows.forEach(([title,subject,other,...params],i)=>{
+      const p=palettes[i%palettes.length];
+      const [picture,alt,why] = draw(i,p,subject,...params);
+      cards.push({topic,term,other,title,why,otherWhy:defs[other],alt,svg:rect(0,0,720,440,p[0])+picture});
+    });
+  }
+  // Each plate names an observable cue from the particular drawing.
+  add(E,'Line',[
+    ['The Switchboard','switchboard traces','Texture'],['River Delta','river channels','Form'],['Needle & Thread','sewing stitches','Value'],['Weather Station','wind tracings','Proportion'],['Sound Check','sound waves','Closure']
+  ],(i,[paper,ink,red,blue,gold],name)=>{
+    const rows = [8,9,6,12,9][i];
+    const art=range(rows,j=>{
+      const y=70+j*(300/rows), a=j*2;
+      const d=[
+        'M54 '+y+'H'+(160+a)+'l48 40h120l60-60h'+(95-a)+'l55 55h130',
+        'M58 '+(y+60)+'Q220 '+(y-105)+' 335 '+(y+15)+'T670 '+(y-30),
+        'M55 '+y+'q65 -55 130 0t130 0t130 0t130 0t100 0',
+        'M50 '+(y+25)+'C220 '+(y+50)+' 219 '+(y-92)+' 365 '+(y-30)+'S530 '+(y+88)+' 674 '+(y-28),
+        'M40 '+y+'h105l36 -30 32 68 45 -100 48 130 38 -92 35 50 31 -35 30 12h230'
+      ][i];
+      return path(d,'none',[ink,blue,red][j%3],i===2?4:3,i===2?'stroke-dasharray="11 7"':'');
+    });
+    return [art,'Rows of '+name+' cross a light field.',[
+      'The traces change direction at crisp corners. Follow one colored stroke to see its route across the board.',
+      'Long curving marks sweep across the map like river channels. Each stroke has a clear path you can trace.',
+      'Short dashes follow a winding route like stitches. Your eye joins the marks into lines.',
+      'The wind is drawn with sweeping strokes. A single line bends and changes direction across the field.',
+      'Each trace runs sideways, then rises and falls in sharp peaks. Those changes of direction describe the sound.'
+    ][i]];
+  });
+  add(E,'Shape',[
+    ['Harbor Stamp','sailboat','Texture','sail'],['Insect Cabinet','moth','Form','moth'],['Bulb Catalog','tulip','Value','tulip'],['Open House','house','Rhythm','house'],['Kitchen Stamp','cup','Movement','cup']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const art=rect(101,56,518,328,paper,24,ink,4)+mark(type,362,220,3.3,[blue,red,ink,blue,red][i]);
+    return [art,'A single flat '+name+' silhouette sits inside a rounded stamp frame.','The '+name+' is made from a flat, enclosed silhouette. Its outer edge describes the subject.'];
+  });
+  add(E,'Color',[
+    ['Leaf Ink Proof','leaf','Form','leaf'],['Shell Colorway','shell','Proportion','shell'],['Pennant Editions','sail','Texture','sail'],['Rain Almanac','raindrop','Movement','drop']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const colors=[red,gold,blue], art=range(3,j=>rect(60+204*j,84,190,272,paper,5,ink,2)+mark(type,155+204*j,217,1.8,colors[j])+
+      rect(132+204*j,319,47,9,colors[j]));
+    return [art,'Three matching '+name+' prints in red, gold, and blue.','The '+name+' keeps the same size and outline in all three proofs. Changing the ink from red to gold to blue changes its hue.'];
+  });
+  add(E,'Value',[
+    ['Night Beacon','lighthouse beam','Closure'],['Under the Overhang','archway','Movement'],['Paper Steps','paper stair','Texture'],['Moon Register','moon study','Proximity'],['Distant Mesas','ridge study','Connectedness']
+  ],(i,[paper,ink],name)=>{
+    const values=['#e4e4db','#bfbfb7','#969891','#70736d','#454a48','#252d30'];
+    const arts=[
+      ()=>rect(0,0,720,440,values[5])+range(5,j=>path('M82 234L696 '+(30+j*36)+'V'+(410-j*39)+'Z',values[4-j]))+path('M54 355l13-112h33l14 112zM61 229h45v13H61z',values[1]),
+      ()=>range(6,j=>path('M'+(50+j*47)+' 411V210A'+(310-j*47)+' '+(160-j*22)+' 0 0 1 '+(670-j*47)+' 210V411Z',values[j])),
+      ()=>range(6,j=>rect(55+95*j,65+38*j,96,300-38*j,values[j])),
+      ()=>rect(0,0,720,440,'#111819')+range(6,j=>circle(70+j*115,220,44,values[j])),
+      ()=>range(6,j=>path('M0 '+(76+j*48)+'l104 -28 63 7 75 -24 96 36 102 -17 103 -31 82 28 95 -17V440H0Z',values[j]))
+    ];
+    return [arts[i](),'A grayscale '+name+' with distinctly lighter and darker areas.',[
+      'Nested bands of gray lighten toward the middle of the lighthouse beam. Look at the range from near-black sky to pale light.',
+      'Each nested archway is a deeper gray than the one outside it. These steps from light to dark describe value.',
+      'The stair progresses through six light-to-dark grays. The change in lightness is visible even without a hue change.',
+      'Each disk has a different lightness against the dark sky. They form a scale from pale gray to near-black.',
+      'Pale ridges at the horizon give way to darker ridges near the bottom. Their lightness varies across the image.'
+    ][i]];
+  });
+  add(E,'Form',[
+    ['Packing Crate','crate','Closure','box'],['Kiln Study','ceramic vessel','Pattern','pot'],['Paperweight','sphere','Proximity','sphere'],['Plaster Model','pyramid','Pattern','pyramid'],['Tin Sample','cylinder','Connectedness','can']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const grad='<defs><radialGradient id="mxrad" cx=".3" cy=".25" r=".8"><stop stop-color="#fff1be"/><stop offset=".42" stop-color="'+gold+'"/><stop offset="1" stop-color="'+ink+'"/></radialGradient><linearGradient id="mxcyl"><stop stop-color="'+ink+'"/><stop offset=".3" stop-color="'+blue+'"/><stop offset=".53" stop-color="#b3d4c6"/><stop offset="1" stop-color="'+blue+'"/></linearGradient></defs>';
+    const arts={
+      box:path('M200 155l140-75 170 65-152 86z',gold)+path('M200 155l158 76v135l-158-76z',red)+path('M358 231l152-86v135l-152 86z',ink),
+      pot:path('M300 91h121v40c0 27 79 54 77 126-2 74-60 95-138 95s-134-21-138-95c-2-72 78-99 78-126z','url(#mxcyl)')+'<ellipse cx="361" cy="91" rx="61" ry="12" fill="'+ink+'"/>',
+      sphere:circle(359,224,126,'url(#mxrad)'),
+      pyramid:path('M353 69L164 300 386 362Z',gold)+path('M353 69L386 362 552 284Z',ink),
+      can:rect(247,125,228,173,'url(#mxcyl)')+'<ellipse cx="361" cy="298" rx="114" ry="30" fill="url(#mxcyl)"/><ellipse cx="361" cy="125" rx="114" ry="30" fill="#b3d4c6" stroke="'+ink+'" stroke-width="3"/>'
+    };
+    return [grad+'<ellipse cx="385" cy="354" rx="175" ry="15" fill="#c6bda4"/>'+arts[type], 'A '+name+' with light and shaded surfaces above a shadow.',[
+      'Three differently lit faces meet at the edges of the crate, giving it width, height, and depth.',
+      'A highlight wraps down the vessel and its elliptical mouth reveals an opening. Those clues give the pot volume.',
+      'A highlight and gradually darkening shadow make this round silhouette read as a solid sphere.',
+      'Two triangular faces catch different amounts of light. Their meeting edge makes the pyramid appear solid.',
+      'The elliptical top and shaded curved side make the tin look cylindrical.'
+    ][i]];
+  });
+  add(E,'Texture',[
+    ['Rubbing Book','tree bark','Proportion'],['Woven Sample','woven cloth','Closure'],['Stone Notebook','pitted stone','Movement'],['Fur Swatch','fine fur','Proximity']
+  ],(i,[paper,ink,red,blue,gold],name)=>{
+    const plate=rect(97,55,526,330,['#b57c54','#d6b482','#b6ae95','#e1cda4','#c4ad85'][i],14);
+    const arts=[
+      ()=>range(54,j=>{let x=96+j*10;return path('M'+x+' 54q24 70 4 116t4 116t-2 105','none',j%3?ink:paper,2+j%5);}),
+      ()=>range(31,j=>rect(90,54+j*11,542,5,ink))+range(52,j=>range(16,k=>rect(94+j*10,53+k*22+(j%2)*11,6,13,paper))),
+      ()=>range(280,j=>{let x=103+(j*113)%514,y=60+(j*73)%319,r=2+j%5;return circle(x,y,r,ink)+circle(x+1,y+2,r*.58,'#d5cfbb');}),
+      ()=>range(650,j=>{let x=91+(j*127)%543,y=45+(j*47)%352;return path('M'+x+' '+y+'q2 12 -7 26','none',j%3?ink:paper,1.7);}),
+      ()=>range(26,j=>path('M'+(91+j*21)+' 51v336','none','#857a66',9)+path('M'+(98+j*21)+' 51v336','none','#eee4ce',5))
+    ];
+    const art=plate+'<defs><clipPath id="mxtex"><rect x="97" y="55" width="526" height="330" rx="14"/></clipPath></defs><g clip-path="url(#mxtex)">'+arts[i]()+'</g>';
+    return [art,'A close-up print of '+name+'.',[
+      'The uneven ridges and narrow furrows suggest rough bark. They describe the feeling of the surface.',
+      'The over-and-under marks suggest raised threads. The drawing helps you imagine the feel of the fabric.',
+      'Small dark pits with pale edges suggest a grainy, pocked surface.',
+      'Hundreds of tapered, slanting marks suggest the soft nap of fur.',
+      'The alternating narrow shadows and highlights make the sheet look ridged to the touch.'
+    ][i]];
+  });
+  add(E,'Space',[
+    ['Regatta Route','sailboats','Texture','sail'],['Footpath Markers','trail shelters','Closure','house'],['Highland Migration','birds','Color','moth'],['Woodland Track','pine trees','Texture','cone']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const art=rect(0,160,720,280,'#ccd4c0')+path('M0 158Q210 120 378 145T720 118V165H0Z',blue)+
+      [[148,313,2.45],[365,233,1.3],[493,196,.76],[560,179,.42],[606,170,.25]].map(([x,y,s])=>mark(type,x,y,s,ink)).join('');
+    if (i===2) name='moths';
+    return [art,'A series of '+name+' appears progressively smaller and higher toward the horizon.',
+      'The nearest '+name+' are large and low in the picture. Smaller silhouettes approach the horizon, making the landscape appear deep.'];
+  });
+  add(D,'Balance',[
+    ['Ferry Gate','harbor','Texture','sail'],['Glasshouse Portal','botanical','Closure','leaf'],['Lantern Hall','lantern','Proximity','drop'],['Butterfly Conservatory','butterfly','Form','moth']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const panel=path('M0 66H83V96H22V328H150V360H0Z',ink)+
+      mark(type,79,163,1.07,blue,-20)+mark(type,85,251,.75,red,20)+circle(157,124,10,gold);
+    let art=group(103,0,1,panel)+'<g transform="translate(617 0) scale(-1 1)">'+panel+'</g>'+
+      rect(330,93,60,264,ink,30)+circle(360,220,16,gold);
+    return [art,'A '+name+' gate emblem with matching ornaments on either side of a center post.',
+      'Fold the '+name+' emblem along its center post. The pairs of ornaments match in size and placement, distributing visual weight evenly.'];
+  });
+  add(D,'Emphasis',[
+    ['Night Ferry','sailboat','Proportion','sail'],['Collection Highlight','shell','Closure','shell'],['Lost & Found','key','Texture','key'],['Market Bouquet','tulip','Form','tulip']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const hot=[7,8,11,6][i];
+    const art=range(15,j=>mark(type,105+j%5*126,106+Math.floor(j/5)*104,.8,j===hot?red:'#a3a59a'));
+    return [art,'A single red '+name+' appears among fourteen muted silhouettes of the same kind.',
+      'The red '+name+' catches your eye among the muted copies. Its color singles out one focal point.'];
+  });
+  add(D,'Contrast',[
+    ['Light Test','leaf impression','Proportion','leaf'],['Reverse Print','star impression','Texture','star'],['Stencil Counterproof','fish impression','Closure','fish'],['Two Inks','moth impression','Movement','moth']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const art=rect(64,67,296,304,ink)+rect(360,67,296,304,paper,0,ink,2)+
+      mark(type,212,219,2.65,paper)+mark(type,508,219,2.65,ink);
+    return [art,'A pale '+name+' on a dark panel and a dark '+name+' on a pale panel.',
+      'Strong differences in light and dark separate each '+name+' from its panel. The second panel reverses the same pair of values.'];
+  });
+  add(D,'Pattern',[
+    ['Tea Towel','leaf-and-dot','Form','leaf'],['Ticket Lining','diamond-and-dot','Emphasis','diamond'],['Festival Wrapping','star-and-dot','Proportion','star'],['Pond Wallpaper','fish-and-dot','Form','fish']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const art=range(50,j=>{
+      let row=Math.floor(j/10), col=j%10, x=-12+col*81+(row%2)*37,y=34+row*88;
+      return mark(type,x,y,.68,blue,i===0?-30:0)+circle(x+35,y+26,6,red);
+    });
+    return [art,'A repeating '+name+' motif laid out across a printed surface.',
+      'The '+name+' unit repeats across the surface in evenly offset rows. You can predict what motif should come next.'];
+  });
+  add(D,'Proportion',[
+    ['A Seat for Two','chair','Closure','chair'],['Tiny Teacup','cup','Texture','cup'],['Doorway Study','door','Rhythm','door'],['Giant Toolbox','key','Pattern','key']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const person=circle(179,217,14,ink)+path('M172 235h15l8 57h-12v42h-9v-42h-11z',ink);
+    const obj=type==='chair'?rect(308,97,33,219,red)+rect(311,231,218,25,red)+rect(505,251,22,84,red):
+      type==='door'?rect(320,60,195,274,blue)+rect(338,76,160,258,gold)+circle(470,217,7,ink):
+      type==='key'?mark('key',432,225,3.7,blue,-15):mark('cup',229,310,.32,red);
+    return [path('M76 336H649','none',ink,3)+person+obj,'A standing person appears beside a '+name+' for size comparison.',[
+      'The chair seat is near the little figure’s shoulders. Comparing chair and person reveals an exaggerated size relationship.',
+      'The cup beside the person’s feet is especially tiny. The figure gives its size a reference.',
+      'The doorway rises far above the figure. Compare the height of the person with the opening to judge their proportions.',
+      'This key is longer than the person is tall. Its unusual size becomes clear through comparison with the figure.'
+    ][i]];
+  });
+  add(D,'Movement',[
+    ['Wayfinding Proof','arrow signs','Form','bolt'],['Across the Lagoon','fish','Texture','fish'],['Windfall','leaves','Value','leaf'],['Night Flight','moths','Closure','moth']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const route='M50 321Q230 381 332 214T677 89';
+    const arrow=path('M-37-10H3V-24L36 0 3 26V10H-37Z',red);
+    const dots=[[71,325,9],[155,331,-4],[233,316,-20],[302,252,-45],[369,157,-48],[461,87,-23],[556,67,2],[646,80,15]];
+    return [path(route,'none',gold,3,'stroke-dasharray="6 12"')+
+      dots.map(([x,y,a],j)=>type==='bolt'?group(x,y,.7,arrow,a):mark(type,x,y,.58+.03*j,[blue,red,ink][j%3],a)).join(''),
+      'A curving diagonal trail of '+name+' rises across the print.',
+      'The '+name+' trace a sweeping route from lower left to upper right. Their placement draws your gaze along the curve.'];
+  });
+  add(D,'Rhythm',[
+    ['Percussion Notation','drum strikes','Form','disk'],['Festival Lights','lanterns','Closure','drop'],['Footstep Score','footprints','Color','boot'],['Brass Section','musical pulses','Form','diamond']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const art=path('M45 286H682','none',ink,2)+range(4,k=>
+      [[0,1.04],[50,.42],[85,.42]].map(([dx,s])=>mark(type,76+k*156+dx,226,s,blue,i===2?12:0)).join(''));
+    return [art,'Groups of one large and two small '+name+' cross the page.',
+      'Read the '+name+' from left to right. A strong beat followed by two lighter beats repeats across the row.'];
+  });
+  add(D,'Variety',[
+    ['Botanical Drawer','botanical and field specimens','Closure',['leaf','tulip','shell','drop','moth','fish']],
+    ['Found Symbols','signs and marks','Form',['bolt','cross','key','arch','disk','star']],
+    ['Print Cabinet','printed objects','Texture',['house','leaf','boot','moth','cup','sail']]
+  ],(i,[paper,ink,red,blue,gold],name,types)=>{
+    const art=range(6,j=>rect(82+j%3*190,63+Math.floor(j/3)*157,177,145,paper,5,ink,2)+mark(types[j],172+j%3*190,138+Math.floor(j/3)*157,1.14,[red,ink,blue,gold,blue,red][j]));
+    return [art,'Six cells contain different '+name+' in several inks.',
+      'Each cell introduces a different silhouette and the inks change across the collection. These visual differences add interest to a consistent layout.'];
+  });
+  add(G,'Proximity',[
+    ['Specimen Trays','seeds','Value','drop'],['Harbor Clusters','boats','Texture','sail'],['Rooftop Survey','houses','Closure','house'],['Orchard Map','fruit','Form','disk'],['Stamp Exchange','shells','Connectedness','shell']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const centers=[
+      [[175,161],[397,276],[551,119]],
+      [[132,249],[350,120],[562,257]],
+      [[147,118],[153,302],[444,222],[577,79]],
+      [[132,223],[356,223],[574,223]],
+      [[171,143],[546,143],[357,318]]
+    ][i];
+    const offsets=[[-21,-15],[10,-22],[-23,14],[13,12],[38,1]];
+    const art=centers.map(([x,y],k)=>offsets.slice(0,4+(k%2)).map(([dx,dy])=>mark(type,x+dx,y+dy,.24,ink)).join('')).join('');
+    return [art,centers.length+' clusters of identical '+name+' are separated by open space.',
+      'The '+name+' look alike everywhere. The short gaps within each cluster and long gaps between clusters make '+centers.length+' groups visible.'];
+  });
+  add(G,'Similarity',[
+    ['Ferry Timetable','sailboats','Closure','sail','drop'],['Orchard Register','leaves','Connectedness','leaf','disk'],['Weather Ledger','raindrops','Texture','drop','star'],['Night Census','moths','Form','moth','diamond'],['Wayfinding Grid','keys','Closure','key','cross']
+  ],(i,[paper,ink,red,blue,gold],name,type,otherType)=>{
+    const cols=[1+i%2,4+i%2];
+    const art=range(35,j=>{
+      let col=j%7, row=Math.floor(j/7), target=cols.includes(col);
+      return mark(target?type:otherType,105+col*85,76+row*71,.54,target?red:ink);
+    });
+    return [art,'An evenly spaced grid includes two columns of red '+name+' among dark symbols.',
+      'The red '+name+' group into two columns because their shapes and colors match. The grid spacing stays the same throughout.'];
+  });
+  add(G,'Closure',[
+    ['Reserve Patch','shield','Texture','M203 83H517V230Q517 308 360 368Q203 307 203 230Z'],
+    ['Rain Mark','raindrop','Proportion',motifs.drop],['Field Star','star','Form',motifs.star],
+    ['Herbarium Seal','leaf','Connectedness',motifs.leaf],['Trail Marker','diamond','Value',motifs.diamond]
+  ],(i,[paper,ink,red,blue,gold],name,d)=>{
+    // The shield uses full-size coordinates. The four stamp outlines are scaled up below.
+    const strokes = ['93 43', '30 14', '37 15', '32 15', '31 15'];
+    let art=path(d,'none',blue,i===0?10:2.9,'stroke-dasharray="'+strokes[i]+'"');
+    if (i!==0) art=group(360,217,3.65,art);
+    return [art,'Separated outline fragments suggest one '+name+' on an otherwise blank field.',
+      'You can recognize the '+name+' even though gaps interrupt its outline. Your eye supplies the edges that join the visible pieces.'];
+  });
+  add(G,'Continuation',[
+    ['Interchange Study','roadways','Texture'],['Rail Junction','rail lines','Value'],['Silk Interchange','ribbons','Proximity'],['Watercourse Sheet','channels','Form']
+  ],(i,[paper,ink,red,blue,gold],name)=>{
+    const a=[
+      'M46 331C176 333 248 240 360 220S540 101 674 101',
+      'M58 354L658 84',
+      'M45 304Q165 126 360 220T678 135',
+      'M44 324Q178 371 360 220T682 85'
+    ][i];
+    const b=[
+      'M52 84C190 104 211 180 360 220S554 350 669 338',
+      'M58 85L658 355',
+      'M47 114Q240 65 360 220T680 308',
+      'M42 119Q220 58 360 220T674 324'
+    ][i];
+    return [path(a,'none',blue,12)+path(b,'none',blue,12), 'Two '+name+' cross near the center, each continuing smoothly past the intersection.',
+      'Follow either of the '+name+' through the crossing. Its direction carries your eye onward along the same track.'];
+  });
+  add(G,'Common region',[
+    ['Herbarium Pockets','leaves','Value','leaf'],['Postal Windows','stamps','Texture','star'],['Sampling Wells','droplets','Closure','drop'],['Sound Booths','signals','Proportion','bolt'],['Market Baskets','shells','Form','shell']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    let art='';
+    if(i%2===0){
+      art=range(3,j=>rect(85+j*183,128,174,184,'#d8dbbc',24,blue,3)+mark(type,112+j*183,220,.42,ink)+mark(type,229+j*183,220,.42,ink));
+    }else{
+      art=range(3,j=>rect(110,70+j*103,500,94,'#dfd7bb',25,blue,3)+mark(type,221,116+j*103,.47,ink)+mark(type,503,116+j*103,.47,ink));
+    }
+    return [art,'Three separate outlined compartments each contain two identical '+name+'.',
+      'Each enclosure groups the two '+name+' inside it. The repeated boundary tells you which items belong together.'];
+  });
+  add(G,'Connectedness',[
+    ['Repair Schematic','terminals','Closure','disk'],['Festival Rigging','fixtures','Texture','diamond'],['Circuit Notes','contacts','Color','cross'],['Bridge Survey','supports','Form','house']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    // Draw disjoint neighboring pairs so no crossing suggests an unintended connection.
+    const vertical = i % 2 === 0;
+    const art=range(6,j=>{
+      const col=j%3,row=Math.floor(j/3), x=109+col*205,y=103+row*162;
+      const tilt=(j+i)%3===1;
+      const x2=x+(vertical?49:91), y2=y+(vertical?63:(tilt?42:0));
+      return path('M'+x+' '+y+'L'+x2+' '+y2,'none',blue,4)+mark(type,x,y,.44,ink)+mark(type,x2,y2,.44,ink);
+    });
+    return [art,'Six pairs of '+name+' connected with narrow blue lines.',
+      'Each blue line physically joins two '+name+'. The visible connections establish pairs.'];
+  });
+  add(G,'Figure–ground',[
+    ['Canopy Cutout','leaf','Rhythm','leaf'],['Dusk Window','moth','Texture','moth'],['Harbor Seal Print','sailboat','Connectedness','sail'],['Potters’ Mark','cup','Proportion','cup']
+  ],(i,[paper,ink,red,blue,gold],name,type)=>{
+    const frames=[
+      path('M75 189Q121 56 318 72L564 50Q652 95 647 227Q638 374 461 369L205 383Q70 340 75 189Z',blue),
+      circle(360,220,172,ink),
+      path('M85 100H635V273L530 357H190L85 273Z',blue),
+      rect(140,52,440,336,ink,85)
+    ];
+    const art=frames[i]+mark(type,359,218,2.8,paper);
+    return [art,'A paper-colored '+name+' appears as a cutout inside a solid dark emblem.',
+      'The light area within the emblem reads as a '+name+'. Its shared edge with the darker ink separates the figure from its ground.'];
+  });
+  return cards;
+})();
+</script><script>(() => {
+  'use strict';
+  const groups = [
+    { id: 'elements', name: 'Elements of Art', cards: window.elements, icon: '<circle cx="8" cy="9" r="4"/><path d="m14 5 5 9H9z"/>' },
+    { id: 'principles', name: 'Principles of Design', cards: window.principles, icon: '<path d="M4 17V9m5 8V5m5 12V8m5 9V3"/>' },
+    { id: 'gestalt', name: 'Gestalt Principles', cards: window.gestalt, icon: '<g fill="currentColor" stroke="none"><circle cx="7" cy="7" r="2.4"/><circle cx="15" cy="7" r="2.4"/><circle cx="7" cy="15" r="2.4"/><circle cx="15" cy="15" r="2.4"/></g>' },
+    { id: 'mixed', name: 'Mixed Review', cards: window.mixed, icon: '<path d="m4 6 7-3 7 3-7 4zM4 11l7 4 7-4M4 16l7 4 7-4"/>' }
+  ];
+  const $ = id => document.getElementById(id);
+  const scoreOf = answers => answers.filter(x => x === true).length;
+  const answered = answers => answers.filter(x => x !== null).length;
+  const key = id => 'curioforge.eye-for-design.decks.v2.' + id;
+  const runs = new Map();
+  function shuffled(items) {
+    const result = [...items];
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+    return result;
+  }
+  function makeSides(length) {
+    return shuffled(Array.from({length}, (_, i) => i % 2 === 0));
+  }
+  function fresh(deck) {
+    const ids = deck.cards.map((_, i) => i);
+    return {mode:'main', queue:shuffled(ids), at:0, first:ids.map(() => null),
+      answers:ids.map(() => null), left:makeSides(ids.length)};
+  }
+  function valid(s, deck) {
+    const length = deck.cards.length;
+    if (!s || !['main','review'].includes(s.mode) || !Array.isArray(s.queue) || !s.queue.length ||
+      !Array.isArray(s.answers) || !Array.isArray(s.first) || !Array.isArray(s.left)) return false;
+    if (s.first.length !== length || s.left.length !== length ||
+      s.answers.length !== s.queue.length || !Number.isInteger(s.at) || s.at < 0 || s.at > s.queue.length) return false;
+    const outcomes = a => a.every(v => v === null || typeof v === 'boolean');
+    if (!outcomes(s.answers) || !outcomes(s.first) || !s.left.every(v => typeof v === 'boolean')) return false;
+    if (new Set(s.queue).size !== s.queue.length || !s.queue.every(i => Number.isInteger(i) && i >= 0 && i < length)) return false;
+    if (!s.answers.every((v,i) => i < s.at ? v !== null : i === s.at || v === null)) return false;
+    if (s.mode === 'main') return s.queue.length === length && s.queue.every((id,i) => s.first[id] === s.answers[i]);
+    return s.first.every(v => v !== null) && s.queue.every(i => s.first[i] === false);
+  }
+  function saved(deck) {
+    try {
+      const snapshot = JSON.parse(localStorage.getItem(key(deck.id)));
+      if (valid(snapshot, deck)) { runs.set(deck.id, snapshot); return snapshot; }
+    } catch {}
+    return runs.get(deck.id);
+  }
+  // The chooser overlays a preview of the original first card until a set is selected.
+  let selected = false, deck = groups[0], state = fresh(deck);
+  state.queue = deck.cards.map((_,i) => i);
+  state.left[0] = true;
+  function persist() {
+    runs.set(deck.id, state);
+    try { localStorage.setItem(key(deck.id), JSON.stringify(state)); } catch {}
+  }
+  let gesture = null;
+  const cardId = () => state.queue[state.at];
+  const current = () => deck.cards[cardId()];
+  const done = () => state.at === state.queue.length;
+  const chosen = () => !done() && state.answers[state.at] !== null;
+  const review = () => state.mode === 'review';
+  function openPicker() {
+    $('setOptions').innerHTML = '';
+    for (const group of groups) {
+      const previous = saved(group);
+      const option = document.createElement('button');
+      option.type = 'button'; option.className = 'set-option'; option.dataset.set = group.id;
+      let detail = group.cards.length + ' cards';
+      if (previous) {
+        const inPractice = previous.mode === 'review';
+        detail = previous.at === previous.queue.length ? 'View ' + (inPractice ? 'practice results' : 'results') :
+          (inPractice ? 'Resume retries' : 'Resume') + ' · Card ' + (previous.at + 1) + ' of ' + previous.queue.length;
+      }
+      option.innerHTML = '<span class="set-art" aria-hidden="true"></span><span class="set-name">' + group.name + '</span><span class="set-detail">' + detail + '</span>';
+      option.onclick = () => {
+        deck = group; state = saved(deck) || fresh(deck); selected = true;
+        persist(); $('picker').close(); render(); focusCard();
+      };
+      $('setOptions').append(option);
+    }
+    $('closePicker').hidden = !selected;
+    $('picker').showModal();
+  }
+  function updateRail() {
+    $('groups').innerHTML = '';
+    for (const group of groups) {
+      const run = group.id === deck.id && selected ? state : runs.get(group.id);
+      const count = run ? answered(run.first) : 0;
+      const li = document.createElement('li');
+      if (selected && group === deck) li.className = 'active';
+      li.innerHTML = '<span class="gicon"><svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + group.icon + '</svg></span><span class="group-title">' + group.name + '</span><span class="gcount">' + count + ' / ' + group.cards.length + '</span>';
+      $('groups').append(li);
+    }
+    const pct = Math.round(100 * answered(state.first) / deck.cards.length);
+    $('pct').textContent = pct + '%'; $('fill').style.width = pct + '%';
+  }
+  function showResults() {
+    const score = scoreOf(state.answers), total = state.queue.length;
+    $('level').textContent = review() ? 'Practice results' : 'Set results';
+    $('finishTitle').textContent = review() ? 'Practice complete' : 'Set complete';
+    $('bigscore').textContent = score + ' / ' + total;
+    $('finishText').textContent = review() ? 'Practice matches. Your first-try score is ' + scoreOf(state.first) + ' / ' + deck.cards.length + '.' :
+      (score === total ? 'You matched every artwork on your first try.' : 'First-try matches. Revisit the artwork behind your missed terms.');
+    $('breakdown').innerHTML = '';
+    const byConcept = new Map();
+    state.queue.forEach((id,i) => {
+      const card = deck.cards[id];
+      const name = deck.id === 'mixed' ? card.topic : card.term;
+      const counts = byConcept.get(name) || {correct:0, total:0};
+      counts.total++;
+      if (state.answers[i]) counts.correct++;
+      byConcept.set(name, counts);
+    });
+    for (const [name, counts] of [...byConcept].sort(([a],[b]) => a.localeCompare(b))) {
+      const el = document.createElement('div');
+      el.innerHTML = '<span>'+name+'</span><strong>'+counts.correct+' / '+counts.total+'</strong>';
+      $('breakdown').append(el);
+    }
+    $('retry').hidden = score === total;
+  }
+  function render() {
+    gesture = null;
+    $('card').style.transform = ''; $('card').classList.remove('dragging','return');
+    updateRail();
+    $('activeSet').textContent = deck.name;
+    $('play').hidden = done(); $('results').hidden = !done();
+    $('score').textContent = scoreOf(state.answers) + ' correct';
+    if (done()) { showResults(); return; }
+    const c = current(), left = state.left[cardId()];
+    $('level').textContent = (review() ? 'RETRY ' : 'CARD ') + String(state.at+1).padStart(2,'0') + ' / ' + state.queue.length;
+    $('leftTerm').textContent = left ? c.term : c.other; $('rightTerm').textContent = left ? c.other : c.term;
+    $('art').innerHTML = '<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" role="img">' + c.svg + '</svg>';
+    $('art').firstElementChild.setAttribute('aria-label', c.alt); $('artTitle').textContent = c.title;
+    $('card').style.cursor = chosen() ? 'default' : '';
+    $('gestures').hidden = chosen(); $('answer').hidden = !chosen();
+    $('left').disabled = $('right').disabled = chosen();
+    $('left').classList.toggle('unchosen',chosen() && !left);
+    $('right').classList.toggle('unchosen',chosen() && left);
+    if (chosen()) {
+      const ok = state.answers[state.at];
+      $('answer').classList.toggle('missed', !ok);
+      $('outcome').textContent = ok ? '✓ Correct match' : '× Incorrect match';
+      $('solution').textContent = c.term;
+      $('explanation').textContent = c.why + (ok ? '' : ' ' + c.otherWhy);
+      $('advance').textContent = state.at === state.queue.length-1 ? 'See results' : 'Next card';
+    }
+  }
+  function choose(side) {
+    if (!selected || $('picker').open || done() || chosen() || $('guide').open || $('confirm').open) return;
+    const ok = (side === 'left') === state.left[cardId()];
+    state.answers[state.at] = ok;
+    if (!review()) state.first[cardId()] = ok;
+    persist(); render();
+    $('announcer').textContent = $('outcome').textContent + '. ' + current().term + '. ' + $('explanation').textContent;
+    $('advance').focus({preventScroll:true});
+    if ($('answer').getBoundingClientRect().bottom > innerHeight) {
+      $('answer').scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+  }
+  function focusCard() {
+    const el = done() ? ($('retry').hidden ? $('again') : $('retry')) : chosen() ? $('advance') : $('left');
+    el.focus({preventScroll:true}); $('console').scrollIntoView({block:'nearest',behavior:'instant'});
+    $('announcer').textContent = done() ? $('finishTitle').textContent + '. ' + $('bigscore').textContent : $('level').textContent + '. ' + $('leftTerm').textContent + ' or ' + $('rightTerm').textContent + '.';
+  }
+  function reset() { state = fresh(deck); persist(); render(); focusCard(); }
+  $('left').onclick = () => choose('left'); $('right').onclick = () => choose('right');
+  $('advance').onclick = () => { if (!chosen()) return; state.at++; persist(); render(); focusCard(); };
+  $('again').onclick = reset;
+  $('retry').onclick = () => {
+    const missed = state.queue.filter((_,i) => state.answers[i] === false);
+    if (!missed.length) return;
+    state = {...state, mode:'review', queue:shuffled(missed), at:0, answers:missed.map(() => null), left:makeSides(deck.cards.length)};
+    persist(); render(); focusCard();
+  };
+  $('chooseSet').onclick = openPicker;
+  $('closePicker').onclick = () => $('picker').close();
+  $('picker').addEventListener('cancel', e => { if (!selected) e.preventDefault(); });
+  $('help').onclick = () => $('guide').showModal();
+  $('back').onclick = () => $('guide').close();
+  $('restart').onclick = () => { $('guide').close(); $('confirm').showModal(); $('keep').focus(); };
+  $('keep').onclick = () => $('confirm').close();
+  $('reset').onclick = () => { $('confirm').close(); reset(); };
+  document.addEventListener('keydown', e => {
+    if (!selected || $('picker').open || $('guide').open || $('confirm').open || done() || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault(); if (!e.repeat) choose(e.key === 'ArrowLeft' ? 'left' : 'right');
+  });
+  const fig = $('card');
+  fig.addEventListener('pointerdown', e => {
+    if (!selected || $('picker').open || chosen() || !e.isPrimary || e.button !== 0) return;
+    gesture = {x:e.clientX, y:e.clientY, id:e.pointerId};
+    fig.setPointerCapture(e.pointerId); fig.classList.remove('return'); fig.classList.add('dragging');
+  });
+  fig.addEventListener('pointermove', e => {
+    if (gesture?.id !== e.pointerId) return;
+    const dx = e.clientX-gesture.x, dy = e.clientY-gesture.y;
+    if (Math.abs(dy) > Math.abs(dx) + 12) { clearGesture(); return; }
+    const drag = Math.max(-80,Math.min(80,dx*.48));
+    fig.style.transform = 'translateX('+drag+'px) rotate('+(drag*.07)+'deg)';
+  });
+  function clearGesture() {
+    gesture = null; fig.classList.remove('dragging'); fig.classList.add('return'); fig.style.transform='';
+  }
+  fig.addEventListener('pointerup', e => {
+    if (gesture?.id !== e.pointerId) return;
+    const dx=e.clientX-gesture.x, dy=e.clientY-gesture.y; clearGesture();
+    if (Math.abs(dx) >= Math.min(55,fig.clientWidth*.14) && Math.abs(dx) > Math.abs(dy)*1.2) choose(dx<0?'left':'right');
+  });
+  fig.addEventListener('pointercancel',clearGesture); fig.addEventListener('lostpointercapture',clearGesture);
+  render();
+  openPicker();
+})();
+</script>
+</body></html>
