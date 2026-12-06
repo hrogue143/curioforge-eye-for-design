@@ -25,6 +25,8 @@
       <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.6 7.8M3.3 4.5v6h6"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
       <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.8 10.5h5.4m-2.7-2.7v5.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0zM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5m-4 2v5m-4 1h8"/></symbol>
     </defs>
   </svg>
   <header class="workspace-header">
@@ -35,6 +37,7 @@
       </div>
       <nav class="header-actions" aria-label="Game controls">
         <button type="button" id="chooseSet" title="Review sets" aria-label="Review sets" aria-controls="picker" hidden><svg class="ic" aria-hidden="true"><use href="#i-sets"/></svg><span>Review sets</span></button>
+        <button type="button" id="boardButton" title="Leaderboard" aria-label="Leaderboard" aria-haspopup="dialog" aria-controls="leaderboard"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span>Leaderboard</span></button>
         <button type="button" id="recapButton" title="Session recap" aria-label="Session recap" aria-haspopup="dialog" aria-controls="recap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Session recap</span></button>
         <button type="button" id="settingsButton" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></button>
         <button type="button" id="help" title="How to play" aria-label="How to play" aria-haspopup="dialog" aria-controls="guide"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>How to play</span></button>
@@ -47,7 +50,11 @@
       <div class="lobby-panel">
         <div class="lobby-copy">
           <h2 id="pickerTitle" tabindex="-1">Choose a review set</h2>
-          <p class="lobby-note" id="pickerHint">Match photographs, posters, and editorial layouts to the design concepts they show. Choose a set to start or resume.</p>
+          <p class="lobby-note" id="pickerHint">Match photographs, posters, and editorial layouts to the design concepts they show.</p>
+          <fieldset class="difficulty-picker"><legend>Difficulty</legend>
+            <div id="difficultyOptions"></div>
+          </fieldset>
+          <p id="difficultyHint" class="difficulty-hint"></p>
           <div id="setOptions" aria-label="Review sets" role="group"></div>
           <button type="button" class="quiet" id="closePicker" hidden><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg>Back to game</button>
         </div>
@@ -76,17 +83,18 @@
             </div>
             <figure id="card" tabindex="0" aria-describedby="instruction">
               <div class="pasteboard card-mat"><div id="art" class="art-print"></div></div>
+              <p id="artFallback" class="art-fallback" hidden></p>
               <figcaption class="art-caption"><strong id="artTitle"></strong><small id="artCredit" class="art-credit" hidden></small></figcaption>
             </figure>
           </section>
           <section class="pane brief" aria-labelledby="instruction">
-            <div class="panel-heading"><span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Visual match</span></div>
+            <div class="panel-heading"><span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Visual match</span><span id="cardClock" class="card-clock" role="timer" aria-label="Time remaining" hidden><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="clockValue"></span></span></div>
             <div class="brief-body">
               <h3 id="instruction">Which term best describes this artwork?</h3>
-              <div class="choices">
+              <div class="choice-stage"><div class="choices">
                 <button type="button" class="choice" id="left"><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg><span id="leftTerm"></span></button>
                 <button type="button" class="choice" id="right"><span id="rightTerm"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
+              </div><div id="timedFeedback" class="timed-feedback" hidden></div></div>
               <p id="gestures" class="gesture-note">Swipe the artwork, tap a term, or use the <kbd>←</kbd> <kbd>→</kbd> keys.</p>
               <section id="answer" class="feedback" aria-label="Answer feedback" hidden>
                 <span id="outcome"></span><h4 id="solution"></h4><p id="explanation"></p>
@@ -99,14 +107,25 @@
             <div class="progress-body">
               <div class="progress-stat"><span>First pass complete</span><strong id="pct">0%</strong></div>
               <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+              <div id="roundRail" class="round-rail" hidden><div class="progress-stat"><span id="roundLabel"></span><strong id="roundScore"></strong></div><div id="roundMarks" class="round-marks" aria-hidden="true"></div></div>
               <ul id="groups" aria-label="Cards reviewed per set"></ul>
             </div>
           </aside>
         </div>
+        <section id="roundBreak" class="pane results round-break" aria-labelledby="roundTitle" hidden>
+          <div class="result-head"><div><h3 id="roundTitle"></h3><p id="roundSummary"></p></div><div class="score-tile"><span>Level matches</span><strong id="roundTotal"></strong></div></div>
+          <div id="levelMarks" class="level-marks" aria-hidden="true"></div>
+          <p id="nextLevelInfo"></p><div class="actions"><button type="button" id="nextLevel" class="primary"></button></div>
+        </section>
         <section id="results" class="pane results" aria-labelledby="finishTitle" hidden>
           <div class="result-head">
             <div><h3 id="finishTitle"></h3><p id="finishText"></p></div>
             <div class="score-tile"><span>Matches</span><strong id="bigscore"></strong></div>
+          </div>
+          <div id="rankEntry" class="rank-entry" hidden>
+            <form id="scoreForm"><label for="playerName">Leaderboard nickname</label><div class="name-row"><input id="playerName" name="nickname" type="text" maxlength="24" required autocomplete="off" placeholder="Your nickname"><button class="primary" type="submit">Add my score</button></div></form>
+            <p id="scoreReceipt" role="status" hidden></p>
+            <button type="button" class="quiet" id="resultBoard">View leaderboard<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
           <div id="breakdown" aria-label="Score by concept"></div>
           <div class="actions"><button type="button" id="retry" class="primary">Retry missed cards</button><button type="button" id="again">Play again</button></div>
@@ -126,27 +145,37 @@
     <div class="viewer-stage" id="viewerStage" tabindex="0" role="region" aria-label="Artwork detail view">
       <div id="viewerArt"></div>
     </div>
+    <div id="viewerMatch" class="viewer-match" hidden><span class="card-clock" role="timer" aria-label="Time remaining"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="viewerTime"></span></span><button type="button" id="viewerLeft"></button><button type="button" id="viewerRight"></button></div>
     <small id="viewerCredit" class="art-credit" hidden></small>
   </dialog>
   <dialog id="guide" aria-labelledby="guideTitle">
     <div class="dialog-head"><h2 id="guideTitle">How to play</h2><form method="dialog"><button class="icon-only" aria-label="Close help"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
     <div class="dialog-body">
       <ol class="guide-list">
-        <li><strong>Choose a review set.</strong> Each set contains 100 illustrated cards. A new run shuffles their order.</li>
+        <li><strong>Choose a difficulty and review set.</strong> Each set contains 100 shuffled cards. Untimed lets you work straight through at your own pace.</li>
         <li><strong>Study the artwork.</strong> For small print or fine details, select <strong>Enlarge artwork</strong> and toggle <strong>Detail zoom</strong>. Scroll or pan to explore the enlarged image.</li>
         <li><strong>Pick the term it shows best.</strong> Swipe the artwork toward that term, tap its button, or press the matching arrow key.</li>
-        <li><strong>Read the feedback.</strong> Look for the clue in the artwork, then select <strong>Next card</strong>.</li>
-        <li><strong>Review your results.</strong> Each first-try match earns one point. You can practice missed cards after the last card.</li>
+        <li><strong>In Untimed, read the visual clue.</strong> Select <strong>Next card</strong> when you’re ready. At the end, you can retry missed cards.</li>
+        <li><strong>In timed play, beat the clock.</strong> Easy gives 30–20 seconds per card, Medium 15–10, and Hard 10–5 as you move through ten levels of ten cards. An answer or a timeout advances the card automatically. Take a break between levels.</li>
+        <li><strong>Finish a timed set to rank.</strong> Add a nickname to the leaderboard for that set and difficulty. Each correct answer earns one point. Faster answering time breaks a tie.</li>
       </ol>
-      <p class="muted">Your browser saves your place in each set when local storage is available.</p>
+      <p class="muted">This browser saves each set and difficulty separately when local storage is available. Menus and hidden tabs pause the clock. It keeps running in the artwork viewer, where you can also choose a term.</p>
       <div class="actions"><button type="button" class="primary" id="back">Got it</button><a class="download" href="Eye-for-Design.html" download><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Download offline game</a></div>
     </div>
   </dialog>
   <dialog id="recap" aria-labelledby="recapTitle">
     <div class="dialog-head"><h2 id="recapTitle">Session recap</h2><form method="dialog"><button class="icon-only" aria-label="Close session recap"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
     <div class="dialog-body">
-      <p class="muted">Cards reviewed and first-try matches for your latest run in each set.</p>
+      <p class="muted" id="recapNote"></p>
       <div id="recapContent"></div>
+    </div>
+  </dialog>
+  <dialog id="leaderboard" aria-labelledby="boardTitle">
+    <div class="dialog-head"><h2 id="boardTitle">Leaderboard</h2><form method="dialog"><button class="icon-only" aria-label="Close leaderboard"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <div class="dialog-body"><p id="boardNote" class="muted"></p>
+      <div class="board-filters"><label>Review set<select id="boardSet"></select></label><label>Difficulty<select id="boardDifficulty"></select></label></div>
+      <p id="boardEmpty" class="board-empty"></p>
+      <div id="boardScroll" class="board-scroll" hidden><table class="rank-table"><caption class="sr-only" id="boardCaption"></caption><thead><tr><th scope="col">Rank</th><th scope="col">Nickname</th><th scope="col">Score</th><th scope="col">Time</th></tr></thead><tbody id="boardRows"></tbody></table></div>
     </div>
   </dialog>
   <dialog id="settings" aria-labelledby="settingsTitle">
@@ -160,13 +189,13 @@
   <dialog id="confirm" aria-labelledby="confirmTitle">
     <div class="dialog-head"><h2 id="confirmTitle">Restart this set?</h2></div>
     <div class="dialog-body">
-      <p>Your progress and score for this set will reset, and the cards will shuffle again.</p>
+      <p>Your current run will restart with a new shuffle. Scores already added to the leaderboard stay on the board.</p>
       <div class="actions"><button type="button" id="keep">Keep playing</button><button type="button" class="primary" id="reset">Restart set</button></div>
     </div>
   </dialog>
   <div id="announcer" class="sr-only" aria-live="polite"></div>
   <script src="elements.js"></script><script src="principles.js"></script><script src="gestalt.js"></script><script src="mixed.js"></script>
   <script src="art-elements-principles.js"></script><script src="art-gestalt-mixed.js"></script>
-  <script src="art-photographs.js"></script><script src="game.js"></script>
+  <script src="art-photographs.js"></script><script src="leaderboard.js"></script><script src="game.js"></script>
 </body>
 </html>

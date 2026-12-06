@@ -384,6 +384,95 @@ dialog::backdrop { background: #101214bf; }
   .set-art, .meter, .meter > div { outline: 1px solid CanvasText; }
   .choice:disabled:not(.unchosen) { border: 2px solid Highlight; }
 }
+
+/* Difficulty and timed play */
+.difficulty-picker { margin: 20px 0 0; padding: 0; border: 0; min-width: 0; }
+.difficulty-picker legend, .board-filters label, #scoreForm label { font-size: .86rem; font-weight: 600; }
+#difficultyOptions {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px;
+  padding: 3px; margin-top: 6px; background: #202225; border: 1px solid var(--line); border-radius: 7px;
+}
+#difficultyOptions label { position: relative; min-width: 0; }
+#difficultyOptions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#difficultyOptions span { display: grid; place-items: center; min-height: 34px; border-radius: 4px; color: var(--muted); font-size: .88rem; font-weight: 620; }
+#difficultyOptions input:checked + span { color: #152c26; background: var(--mint); }
+#difficultyOptions input:not(:checked):hover + span { color: var(--ink); background: var(--surface); }
+#difficultyOptions input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 1px; }
+.difficulty-hint { margin: 7px 0 0; min-height: 2.8em; color: var(--muted); font-size: .85rem; line-height: 1.4; }
+.difficulty-hint + #setOptions { margin-top: 12px; }
+.card-clock {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none; min-width: 64px;
+  padding: 3px 7px; border: 1px solid #557b71; border-radius: 4px; background: #263b35; color: var(--mint);
+  font: 600 .9rem/1.2 var(--mono); font-variant-numeric: tabular-nums;
+}
+.panel-heading .card-clock .ic, .card-clock .ic { width: 15px; height: 15px; color: inherit; }
+.card-clock.low, .viewer-match.low .card-clock { color: #ffd1a8; border-color: #a47955; background: #423329; }
+.choice-stage { position: relative; }
+.timed-feedback {
+  position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; border-radius: 5px;
+  border: 1px solid #78ac93; color: var(--good); background: #293e35; font-size: 1.14rem; font-weight: 700;
+}
+.timed-feedback.missed { border-color: #ab815f; color: var(--miss); background: #40332c; }
+.round-rail { margin: 13px 0 4px; }
+.round-marks, .level-marks { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 4px; margin-top: 7px; }
+.round-marks span, .level-marks span { border: 1px solid #555a60; background: #3b3e42; border-radius: 3px; }
+.round-marks span { display: grid; place-items: center; height: 17px; font: 600 .75rem/1 var(--mono); }
+.round-marks .current { border-color: var(--mint); }
+.round-marks .hit { background: #334c40; color: var(--good); }
+.round-marks .miss { background: #44362d; color: var(--miss); }
+.level-marks { margin-block: 23px 14px; }
+.level-marks span { height: 7px; }
+.level-marks .filled { border-color: var(--mint); background: var(--mint); }
+#nextLevelInfo { color: var(--muted); font-size: .94rem; }
+.round-break { max-width: 620px; }
+.paused #play { visibility: hidden; }
+.art-fallback { padding: 10px 16px; }
+.viewer-match { display: flex; align-items: center; justify-content: center; gap: 7px; flex: none; padding: 7px; border-top: 1px solid var(--line); }
+.viewer-match button { min-width: 0; max-width: 38%; line-height: 1.2; }
+
+/* Completed timed runs and rankings */
+.rank-entry { margin-top: 19px; padding-top: 15px; border-top: 1px solid var(--line); }
+.name-row, .board-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 8px; }
+.name-row { margin: 5px 0; }
+.name-row input, .board-filters select {
+  min-width: 0; max-width: 100%; min-height: 39px; padding: 6px 9px; font: inherit;
+  color: var(--ink); background: #222528; border: 1px solid var(--strong-line); border-radius: 4px;
+}
+.name-row input { width: 225px; }
+#resultBoard { padding-left: 0; }
+#scoreReceipt { color: var(--good); }
+#leaderboard { width: min(580px,calc(100% - 24px)); }
+.board-filters { margin: 14px 0; }
+.board-filters label { display: grid; gap: 4px; }
+.board-filters label:first-child { flex: 1 1 156px; }
+.board-filters select { width: 100%; }
+.board-filters select:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.board-empty { padding: 16px 0 4px; border-top: 1px solid var(--line); }
+.board-scroll { max-height: 46dvh; overflow: auto; }
+.rank-table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.rank-table th, .rank-table td { text-align: left; padding: 8px 5px; border-bottom: 1px solid var(--line); }
+.rank-table th { position: sticky; top: 0; color: var(--muted); background: var(--panel); }
+.rank-table td:first-child { color: var(--mint); }
+.rank-table td:nth-child(2) { overflow-wrap: anywhere; }
+.rank-table :is(th,td):nth-last-child(-n+2) { text-align: right; }
+.rank-table td:not(:nth-child(2)) { white-space: nowrap; font: .81rem var(--mono); }
+@media (min-width: 761px) and (max-width: 920px) {
+  .header-actions button { padding: 5px 6px; }
+  #settingsButton span, #help span { display: none; }
+  #settingsButton, #help { min-width: 36px; }
+}
+@media (max-width: 490px) {
+  .header-inner { flex-wrap: wrap; }
+  .header-actions button { min-width: 34px; padding-inline: 5px; }
+  .difficulty-picker { margin-top: 13px; }
+  .difficulty-hint { min-height: 0; }
+  #difficultyOptions span { min-height: 38px; }
+  .viewer-match button { font-size: .84rem; padding-inline: 7px; }
+}
+@media (forced-colors: active) {
+  #difficultyOptions input:checked + span { outline: 2px solid Highlight; }
+  .level-marks .filled { background: Highlight; }
+}
 </style>
 </head>
 <body>
@@ -402,6 +491,8 @@ dialog::backdrop { background: #101214bf; }
       <symbol id="i-restart" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.6 7.8M3.3 4.5v6h6"/></symbol>
       <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
       <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5M7.8 10.5h5.4m-2.7-2.7v5.4"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 6.5V12l3.5 2"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 3.5h10V9a5 5 0 0 1-10 0zM7 5H3v2c0 3 2 5 5 5m9-7h4v2c0 3-2 5-5 5m-4 2v5m-4 1h8"/></symbol>
     </defs>
   </svg>
   <header class="workspace-header">
@@ -412,6 +503,7 @@ dialog::backdrop { background: #101214bf; }
       </div>
       <nav class="header-actions" aria-label="Game controls">
         <button type="button" id="chooseSet" title="Review sets" aria-label="Review sets" aria-controls="picker" hidden><svg class="ic" aria-hidden="true"><use href="#i-sets"/></svg><span>Review sets</span></button>
+        <button type="button" id="boardButton" title="Leaderboard" aria-label="Leaderboard" aria-haspopup="dialog" aria-controls="leaderboard"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span>Leaderboard</span></button>
         <button type="button" id="recapButton" title="Session recap" aria-label="Session recap" aria-haspopup="dialog" aria-controls="recap"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg><span>Session recap</span></button>
         <button type="button" id="settingsButton" title="Settings" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg><span>Settings</span></button>
         <button type="button" id="help" title="How to play" aria-label="How to play" aria-haspopup="dialog" aria-controls="guide"><svg class="ic" aria-hidden="true"><use href="#i-help"/></svg><span>How to play</span></button>
@@ -424,7 +516,11 @@ dialog::backdrop { background: #101214bf; }
       <div class="lobby-panel">
         <div class="lobby-copy">
           <h2 id="pickerTitle" tabindex="-1">Choose a review set</h2>
-          <p class="lobby-note" id="pickerHint">Match photographs, posters, and editorial layouts to the design concepts they show. Choose a set to start or resume.</p>
+          <p class="lobby-note" id="pickerHint">Match photographs, posters, and editorial layouts to the design concepts they show.</p>
+          <fieldset class="difficulty-picker"><legend>Difficulty</legend>
+            <div id="difficultyOptions"></div>
+          </fieldset>
+          <p id="difficultyHint" class="difficulty-hint"></p>
           <div id="setOptions" aria-label="Review sets" role="group"></div>
           <button type="button" class="quiet" id="closePicker" hidden><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg>Back to game</button>
         </div>
@@ -453,17 +549,18 @@ dialog::backdrop { background: #101214bf; }
             </div>
             <figure id="card" tabindex="0" aria-describedby="instruction">
               <div class="pasteboard card-mat"><div id="art" class="art-print"></div></div>
+              <p id="artFallback" class="art-fallback" hidden></p>
               <figcaption class="art-caption"><strong id="artTitle"></strong><small id="artCredit" class="art-credit" hidden></small></figcaption>
             </figure>
           </section>
           <section class="pane brief" aria-labelledby="instruction">
-            <div class="panel-heading"><span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Visual match</span></div>
+            <div class="panel-heading"><span><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg>Visual match</span><span id="cardClock" class="card-clock" role="timer" aria-label="Time remaining" hidden><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="clockValue"></span></span></div>
             <div class="brief-body">
               <h3 id="instruction">Which term best describes this artwork?</h3>
-              <div class="choices">
+              <div class="choice-stage"><div class="choices">
                 <button type="button" class="choice" id="left"><svg class="ic flip" aria-hidden="true"><use href="#i-arrow"/></svg><span id="leftTerm"></span></button>
                 <button type="button" class="choice" id="right"><span id="rightTerm"></span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
-              </div>
+              </div><div id="timedFeedback" class="timed-feedback" hidden></div></div>
               <p id="gestures" class="gesture-note">Swipe the artwork, tap a term, or use the <kbd>←</kbd> <kbd>→</kbd> keys.</p>
               <section id="answer" class="feedback" aria-label="Answer feedback" hidden>
                 <span id="outcome"></span><h4 id="solution"></h4><p id="explanation"></p>
@@ -476,14 +573,25 @@ dialog::backdrop { background: #101214bf; }
             <div class="progress-body">
               <div class="progress-stat"><span>First pass complete</span><strong id="pct">0%</strong></div>
               <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+              <div id="roundRail" class="round-rail" hidden><div class="progress-stat"><span id="roundLabel"></span><strong id="roundScore"></strong></div><div id="roundMarks" class="round-marks" aria-hidden="true"></div></div>
               <ul id="groups" aria-label="Cards reviewed per set"></ul>
             </div>
           </aside>
         </div>
+        <section id="roundBreak" class="pane results round-break" aria-labelledby="roundTitle" hidden>
+          <div class="result-head"><div><h3 id="roundTitle"></h3><p id="roundSummary"></p></div><div class="score-tile"><span>Level matches</span><strong id="roundTotal"></strong></div></div>
+          <div id="levelMarks" class="level-marks" aria-hidden="true"></div>
+          <p id="nextLevelInfo"></p><div class="actions"><button type="button" id="nextLevel" class="primary"></button></div>
+        </section>
         <section id="results" class="pane results" aria-labelledby="finishTitle" hidden>
           <div class="result-head">
             <div><h3 id="finishTitle"></h3><p id="finishText"></p></div>
             <div class="score-tile"><span>Matches</span><strong id="bigscore"></strong></div>
+          </div>
+          <div id="rankEntry" class="rank-entry" hidden>
+            <form id="scoreForm"><label for="playerName">Leaderboard nickname</label><div class="name-row"><input id="playerName" name="nickname" type="text" maxlength="24" required autocomplete="off" placeholder="Your nickname"><button class="primary" type="submit">Add my score</button></div></form>
+            <p id="scoreReceipt" role="status" hidden></p>
+            <button type="button" class="quiet" id="resultBoard">View leaderboard<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
           </div>
           <div id="breakdown" aria-label="Score by concept"></div>
           <div class="actions"><button type="button" id="retry" class="primary">Retry missed cards</button><button type="button" id="again">Play again</button></div>
@@ -503,27 +611,37 @@ dialog::backdrop { background: #101214bf; }
     <div class="viewer-stage" id="viewerStage" tabindex="0" role="region" aria-label="Artwork detail view">
       <div id="viewerArt"></div>
     </div>
+    <div id="viewerMatch" class="viewer-match" hidden><span class="card-clock" role="timer" aria-label="Time remaining"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span id="viewerTime"></span></span><button type="button" id="viewerLeft"></button><button type="button" id="viewerRight"></button></div>
     <small id="viewerCredit" class="art-credit" hidden></small>
   </dialog>
   <dialog id="guide" aria-labelledby="guideTitle">
     <div class="dialog-head"><h2 id="guideTitle">How to play</h2><form method="dialog"><button class="icon-only" aria-label="Close help"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
     <div class="dialog-body">
       <ol class="guide-list">
-        <li><strong>Choose a review set.</strong> Each set contains 100 illustrated cards. A new run shuffles their order.</li>
+        <li><strong>Choose a difficulty and review set.</strong> Each set contains 100 shuffled cards. Untimed lets you work straight through at your own pace.</li>
         <li><strong>Study the artwork.</strong> For small print or fine details, select <strong>Enlarge artwork</strong> and toggle <strong>Detail zoom</strong>. Scroll or pan to explore the enlarged image.</li>
         <li><strong>Pick the term it shows best.</strong> Swipe the artwork toward that term, tap its button, or press the matching arrow key.</li>
-        <li><strong>Read the feedback.</strong> Look for the clue in the artwork, then select <strong>Next card</strong>.</li>
-        <li><strong>Review your results.</strong> Each first-try match earns one point. You can practice missed cards after the last card.</li>
+        <li><strong>In Untimed, read the visual clue.</strong> Select <strong>Next card</strong> when you’re ready. At the end, you can retry missed cards.</li>
+        <li><strong>In timed play, beat the clock.</strong> Easy gives 30–20 seconds per card, Medium 15–10, and Hard 10–5 as you move through ten levels of ten cards. An answer or a timeout advances the card automatically. Take a break between levels.</li>
+        <li><strong>Finish a timed set to rank.</strong> Add a nickname to the leaderboard for that set and difficulty. Each correct answer earns one point. Faster answering time breaks a tie.</li>
       </ol>
-      <p class="muted">Your browser saves your place in each set when local storage is available.</p>
+      <p class="muted">This browser saves each set and difficulty separately when local storage is available. Menus and hidden tabs pause the clock. It keeps running in the artwork viewer, where you can also choose a term.</p>
       <div class="actions"><button type="button" class="primary" id="back">Got it</button></div>
     </div>
   </dialog>
   <dialog id="recap" aria-labelledby="recapTitle">
     <div class="dialog-head"><h2 id="recapTitle">Session recap</h2><form method="dialog"><button class="icon-only" aria-label="Close session recap"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
     <div class="dialog-body">
-      <p class="muted">Cards reviewed and first-try matches for your latest run in each set.</p>
+      <p class="muted" id="recapNote"></p>
       <div id="recapContent"></div>
+    </div>
+  </dialog>
+  <dialog id="leaderboard" aria-labelledby="boardTitle">
+    <div class="dialog-head"><h2 id="boardTitle">Leaderboard</h2><form method="dialog"><button class="icon-only" aria-label="Close leaderboard"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+    <div class="dialog-body"><p id="boardNote" class="muted"></p>
+      <div class="board-filters"><label>Review set<select id="boardSet"></select></label><label>Difficulty<select id="boardDifficulty"></select></label></div>
+      <p id="boardEmpty" class="board-empty"></p>
+      <div id="boardScroll" class="board-scroll" hidden><table class="rank-table"><caption class="sr-only" id="boardCaption"></caption><thead><tr><th scope="col">Rank</th><th scope="col">Nickname</th><th scope="col">Score</th><th scope="col">Time</th></tr></thead><tbody id="boardRows"></tbody></table></div>
     </div>
   </dialog>
   <dialog id="settings" aria-labelledby="settingsTitle">
@@ -537,7 +655,7 @@ dialog::backdrop { background: #101214bf; }
   <dialog id="confirm" aria-labelledby="confirmTitle">
     <div class="dialog-head"><h2 id="confirmTitle">Restart this set?</h2></div>
     <div class="dialog-body">
-      <p>Your progress and score for this set will reset, and the cards will shuffle again.</p>
+      <p>Your current run will restart with a new shuffle. Scores already added to the leaderboard stay on the board.</p>
       <div class="actions"><button type="button" id="keep">Keep playing</button><button type="button" class="primary" id="reset">Restart set</button></div>
     </div>
   </dialog>
@@ -3208,6 +3326,94 @@ window.mixed = (() => {
       image(p,22,53,676,298) + box(22,261,676,8,'#faf9f2') + label(20,404,'Follow the bend',41,{family:serif}) +
       label(463,393,'Across the forest floor.',18,{family:serif}));
 })();
+</script><script>'use strict';
+
+window.createEyeLeaderboard = function (groups, difficulties) {
+  const $ = id => document.getElementById(id);
+  const prefix = 'curioforge.eye-for-design.scores.v1.';
+  const sessionScores = new Map();
+  let canSave = true;
+  try {
+    localStorage.setItem(prefix + 'check', '1');
+    localStorage.removeItem(prefix + 'check');
+  } catch { canSave = false; }
+
+  for (const group of groups) $('boardSet').add(new Option(group.name, group.id));
+  for (const [id, level] of Object.entries(difficulties)) {
+    if (id !== 'untimed') $('boardDifficulty').add(new Option(level.name, id));
+  }
+
+  function allScores() {
+    const entries = new Map(sessionScores);
+    try {
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(prefix)) continue;
+        let item;
+        try { item = JSON.parse(localStorage.getItem(key)); } catch { continue; }
+        if (!item || typeof item.nickname !== 'string' || key !== prefix + item.id ||
+            !Number.isInteger(item.score) || item.score < 0 || item.score > 100 ||
+            !Number.isInteger(item.tenths) || item.tenths < 0) continue;
+        entries.set(item.id, item);
+      }
+    } catch { canSave = false; }
+    return entries;
+  }
+
+  function timeText(tenths) {
+    const seconds = Math.floor(tenths / 10);
+    return Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0') + '.' + tenths % 10;
+  }
+
+  function render() {
+    const set = $('boardSet'), difficulty = $('boardDifficulty');
+    const entries = [...allScores().values()].filter(e => e.set === set.value && e.difficulty === difficulty.value);
+    entries.sort((a, b) => b.score - a.score || a.tenths - b.tenths || a.nickname.localeCompare(b.nickname));
+    $('boardNote').textContent = (canSave ? 'Scores on this browser.' : 'Scores in this session. Browser storage is unavailable.') +
+      ' Most correct answers wins. Faster answering time breaks a tie.';
+    $('boardCaption').textContent = set.selectedOptions[0].text + ' · ' + difficulty.selectedOptions[0].text;
+    $('boardEmpty').hidden = entries.length > 0;
+    $('boardEmpty').textContent = 'No scores yet. Finish all ten levels and add your nickname to take the first spot.';
+    $('boardScroll').hidden = entries.length === 0;
+    const body = $('boardRows');
+    body.replaceChildren();
+    let rank = 0;
+    entries.forEach((entry, index) => {
+      const previous = entries[index - 1];
+      if (!previous || previous.score !== entry.score || previous.tenths !== entry.tenths) rank = index + 1;
+      const row = body.insertRow();
+      for (const value of [rank, entry.nickname, entry.score + '/100', timeText(entry.tenths)]) {
+        row.insertCell().textContent = value;
+      }
+    });
+  }
+
+  function open(set, difficulty) {
+    $('boardSet').value = set;
+    $('boardDifficulty').value = difficulty === 'untimed' ? 'easy' : difficulty;
+    render();
+    $('leaderboard').showModal();
+  }
+
+  function record(run, nickname) {
+    const saved = allScores().get(run.id);
+    if (saved) return saved;
+    const entry = { ...run, nickname };
+    sessionScores.set(run.id, entry);
+    try { localStorage.setItem(prefix + run.id, JSON.stringify(entry)); }
+    catch { canSave = false; }
+    return entry;
+  }
+
+  $('boardSet').onchange = $('boardDifficulty').onchange = render;
+  window.addEventListener('storage', event => {
+    if ($('leaderboard').open && (!event.key || event.key.startsWith(prefix))) render();
+  });
+  return {
+    open, record, timeText,
+    entry: id => allScores().get(id),
+    location: () => canSave ? 'this browser’s leaderboard' : 'the leaderboard for this session'
+  };
+};
 </script><script>(() => {
   'use strict';
   const groups = [
@@ -3219,8 +3425,22 @@ window.mixed = (() => {
   const $ = id => document.getElementById(id);
   const scoreOf = answers => answers.filter(x => x === true).length;
   const answered = answers => answers.filter(x => x !== null).length;
-  const key = id => 'curioforge.eye-for-design.decks.v2.' + id;
+  const difficulties = {
+    untimed: {name:'Untimed'},
+    easy: {name:'Easy', max:30, min:20},
+    medium: {name:'Medium', max:15, min:10},
+    hard: {name:'Hard', max:10, min:5}
+  };
+  const roundSize = 10;
+  const levelAt = index => Math.floor(index / roundSize) + 1;
+  function secondsPerCard(difficulty, index, length) {
+    const {max, min} = difficulties[difficulty];
+    return Math.round(max - (max - min) * (levelAt(index) - 1) / (Math.ceil(length / roundSize) - 1));
+  }
+  const key = (id, difficulty) => difficulty === 'untimed' ? 'curioforge.eye-for-design.decks.v2.' + id :
+    'curioforge.eye-for-design.timed.v1.' + id + '.' + difficulty;
   const runs = new Map();
+  const leaderboard = window.createEyeLeaderboard(groups, difficulties);
   function shuffled(items) {
     const result = [...items];
     for (let i = result.length - 1; i > 0; i--) {
@@ -3243,12 +3463,17 @@ window.mixed = (() => {
     opening.push(...queue.splice(0, 6 - opening.length));
     return [...shuffled(opening), ...queue];
   }
-  function fresh(deck) {
+  function fresh(deck, difficulty) {
     const ids = deck.cards.map((_, i) => i);
-    return {mode:'main', queue:newCardOrder(deck.cards), at:0, first:ids.map(() => null),
+    const run = {mode:'main', queue:newCardOrder(deck.cards), at:0, first:ids.map(() => null),
       answers:ids.map(() => null), left:makeSides(ids.length)};
+    if (difficulty !== 'untimed') {
+      run.timed = {id:window.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
+        between:false, elapsedMs:0, remainingMs:difficulties[difficulty].max * 1000};
+    }
+    return run;
   }
-  function valid(s, deck) {
+  function valid(s, deck, difficulty) {
     const length = deck.cards.length;
     if (!s || !['main','review'].includes(s.mode) || !Array.isArray(s.queue) || !s.queue.length ||
       !Array.isArray(s.answers) || !Array.isArray(s.first) || !Array.isArray(s.left)) return false;
@@ -3258,18 +3483,36 @@ window.mixed = (() => {
     if (!outcomes(s.answers) || !outcomes(s.first) || !s.left.every(v => typeof v === 'boolean')) return false;
     if (new Set(s.queue).size !== s.queue.length || !s.queue.every(i => Number.isInteger(i) && i >= 0 && i < length)) return false;
     if (!s.answers.every((v,i) => i < s.at ? v !== null : i === s.at || v === null)) return false;
+    if (difficulty !== 'untimed') {
+      const t = s.timed;
+      if (s.mode !== 'main' || !t || typeof t.id !== 'string' || !t.id || typeof t.between !== 'boolean' ||
+          !Number.isFinite(t.elapsedMs) || t.elapsedMs < 0 || !Number.isFinite(t.remainingMs) ||
+          t.remainingMs < 0 || t.remainingMs > secondsPerCard(difficulty, Math.min(s.at, length-1), length) * 1000 ||
+          (t.between && (s.at === 0 || s.at >= length || s.at % roundSize !== 0 || s.answers[s.at] !== null))) return false;
+    } else if (s.timed) return false;
     if (s.mode === 'main') return s.queue.length === length && s.queue.every((id,i) => s.first[id] === s.answers[i]);
     return s.first.every(v => v !== null) && s.queue.every(i => s.first[i] === false);
   }
-  function saved(deck) {
+  function saved(deck, difficulty) {
+    const storageKey = key(deck.id, difficulty);
     try {
-      const snapshot = JSON.parse(localStorage.getItem(key(deck.id)));
-      if (valid(snapshot, deck)) { runs.set(deck.id, snapshot); return snapshot; }
+      const snapshot = JSON.parse(localStorage.getItem(storageKey));
+      if (valid(snapshot, deck, difficulty)) { runs.set(storageKey, snapshot); return snapshot; }
     } catch {}
-    return runs.get(deck.id);
+    return runs.get(storageKey);
   }
   let selected = false;
   let deck = groups[0], state = null;
+  let difficulty = 'untimed', pickerDifficulty = 'untimed';
+  const difficultyKey = 'curioforge.eye-for-design.difficulty.v1';
+  try {
+    const last = localStorage.getItem(difficultyKey);
+    if (Object.hasOwn(difficulties, last)) pickerDifficulty = last;
+  } catch {}
+  function rememberDifficulty(id) {
+    pickerDifficulty = id;
+    try { localStorage.setItem(difficultyKey, id); } catch {}
+  }
   const preferencesKey = 'curioforge.eye-for-design.preferences.v1';
   const preferences = {gestureHints: true, reduceMotion: false};
   try {
@@ -3286,8 +3529,9 @@ window.mixed = (() => {
     if (selected && !done()) $('gestures').hidden = chosen() || !preferences.gestureHints;
   }
   function persist() {
-    runs.set(deck.id, state);
-    try { localStorage.setItem(key(deck.id), JSON.stringify(state)); } catch {}
+    const storageKey = key(deck.id, difficulty);
+    runs.set(storageKey, state);
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   }
   let gesture = null;
   const cardId = () => state.queue[state.at];
@@ -3295,6 +3539,9 @@ window.mixed = (() => {
   const done = () => state.at === state.queue.length;
   const chosen = () => !done() && state.answers[state.at] !== null;
   const review = () => state.mode === 'review';
+  const isTimed = () => Boolean(state?.timed);
+  const viewDifficulty = () => $('picker').hidden ? difficulty : pickerDifficulty;
+  const levelBudget = index => secondsPerCard(difficulty, index, deck.cards.length) * 1000;
   function drawArt(container, card) {
     // A card can also appear in the detail dialog. Keep each SVG's paint servers and clips local.
     const prefix = container.id + '-';
@@ -3323,7 +3570,90 @@ window.mixed = (() => {
     $('previewKind').textContent = sample.format || 'Illustration';
     credit($('previewCredit'), sample);
   }
+  // The deadline uses active card time. Readers, menus, and between-level breaks
+  // must never accidentally start a second timer for the same answer.
+  let deadline = null, ticking = 0, feedbackTimer = 0, cardReady = false, artRevision = 0;
+  const loadedPhotos = new Set();
+  function updateClock(ms) {
+    const seconds = Math.ceil(ms / 1000);
+    const label = '0:' + String(seconds).padStart(2, '0');
+    $('clockValue').textContent = $('viewerTime').textContent = label;
+    $('cardClock').classList.toggle('low', seconds <= 3);
+    $('viewerMatch').classList.toggle('low', seconds <= 3);
+  }
+  function stopClock() {
+    if (deadline !== null) state.timed.remainingMs = Math.max(0, deadline - performance.now());
+    deadline = null;
+    clearInterval(ticking); ticking = 0;
+    clearTimeout(feedbackTimer); feedbackTimer = 0;
+  }
+  function pausePlay() {
+    if (!isTimed() || $('workspace').hidden) return;
+    stopClock();
+    persist();
+  }
+  const blockingDialog = () => document.querySelector('dialog[open]:not(#artViewer)');
+  function canRun() {
+    return isTimed() && !$('workspace').hidden && !document.hidden && !blockingDialog() && !state.timed.between && !done();
+  }
+  function syncClock() {
+    if (!canRun()) return;
+    if (chosen()) {
+      if (!feedbackTimer) feedbackTimer = setTimeout(advanceCard, 550);
+      return;
+    }
+    if (!cardReady || deadline !== null) return;
+    deadline = performance.now() + state.timed.remainingMs;
+    let lastSave = performance.now();
+    function tick() {
+      const now = performance.now();
+      const remaining = Math.max(0, deadline - now);
+      updateClock(remaining);
+      if (remaining === 0) { choose(null); return; }
+      if (now - lastSave >= 1000) {
+        state.timed.remainingMs = remaining;
+        persist(); lastSave = now;
+      }
+    }
+    ticking = setInterval(tick, 100);
+    tick();
+  }
+  function showMenu(id) {
+    pausePlay();
+    if (isTimed()) $('workspace').classList.add('paused');
+    $(id).showModal();
+  }
+  function prepareTimedArt() {
+    const revision = ++artRevision;
+    const urls = [...new Set([...$('art').querySelectorAll('image')].map(el => el.getAttribute('href')))]
+      .filter(url => url && !loadedPhotos.has(url));
+    function ready() {
+      if (revision !== artRevision || !isTimed() || done() || state.timed.between || chosen()) return;
+      cardReady = true;
+      $('left').disabled = $('right').disabled = $('zoomArt').disabled = false;
+      updateClock(state.timed.remainingMs);
+      syncClock();
+    }
+    if (!urls.length) { ready(); return; }
+    $('left').disabled = $('right').disabled = $('zoomArt').disabled = true;
+    $('clockValue').textContent = 'Loading…';
+    Promise.all(urls.map(url => new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => { loadedPhotos.add(url); resolve(true); };
+      img.onerror = () => resolve(false);
+      img.src = url;
+    }))).then(loaded => {
+      if (revision !== artRevision) return;
+      if (loaded.includes(false)) {
+        $('artFallback').hidden = false;
+        $('artFallback').textContent = current().alt;
+      }
+      ready();
+      if (canRun() && document.activeElement === document.body) $('left').focus({preventScroll:true});
+    });
+  }
   function showGame() {
+    rememberDifficulty(difficulty);
     $('picker').hidden = true;
     $('workspace').hidden = false;
     $('chooseSet').hidden = false;
@@ -3333,37 +3663,50 @@ window.mixed = (() => {
     focusCard();
   }
   function openPicker(moveFocus = true) {
+    pausePlay();
+    if (selected) rememberDifficulty(difficulty);
     $('workspace').hidden = true;
     $('picker').hidden = false;
     $('chooseSet').hidden = true;
     $('closePicker').hidden = !selected;
+    $('restart').disabled = true;
     delete document.body.dataset.set;
+    $('difficulty-' + pickerDifficulty).checked = true;
+    showSetOptions();
+    if (moveFocus) $('pickerTitle').focus();
+  }
+  function showSetOptions() {
+    const config = difficulties[pickerDifficulty];
+    $('difficultyHint').textContent = pickerDifficulty === 'untimed' ? '100 cards at your pace, with feedback after each match.' :
+      '10 levels of 10 cards. Start at ' + config.max + ' seconds per card and finish at ' + config.min + '.';
     $('setOptions').replaceChildren();
     for (const group of groups) {
-      const previous = saved(group);
+      const previous = saved(group, pickerDifficulty);
       const option = document.createElement('button');
       option.type = 'button'; option.className = 'set-option'; option.dataset.set = group.id;
       let detail = group.cards.length + ' cards';
       if (previous) {
         const inPractice = previous.mode === 'review';
         detail = previous.at === previous.queue.length ? 'View ' + (inPractice ? 'practice results' : 'results') :
+          previous.timed ? 'Resume · Level ' + levelAt(previous.at) + ' · ' + (previous.at % roundSize + 1) + '/' + roundSize :
           (inPractice ? 'Resume retries' : 'Resume') + ' · Card ' + (previous.at + 1) + ' of ' + previous.queue.length;
       }
       option.innerHTML = '<span class="set-art" aria-hidden="true">' + setIcon(group) + '</span><span class="set-name">' + group.name + '</span><span class="set-detail">' + detail + '</span>';
       option.addEventListener('focus', () => preview(group));
       option.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') preview(group); });
       option.onclick = () => {
-        deck = group; state = saved(deck) || fresh(deck); selected = true;
+        difficulty = pickerDifficulty; deck = group; state = saved(deck, difficulty) || fresh(deck, difficulty); selected = true;
         persist(); showGame();
       };
       $('setOptions').append(option);
     }
     preview(deck);
-    if (moveFocus) $('pickerTitle').focus();
   }
   function showRecap() {
+    const id = viewDifficulty();
+    $('recapNote').textContent = difficulties[id].name + ' · Cards reviewed and first-try matches in each set.';
     const rows = groups.map(group => {
-      const run = saved(group);
+      const run = saved(group, id);
       const count = run ? answered(run.first) : 0;
       const row = document.createElement('div');
       row.className = 'recap-row';
@@ -3378,12 +3721,12 @@ window.mixed = (() => {
       return row;
     });
     $('recapContent').replaceChildren(...rows);
-    $('recap').showModal();
+    showMenu('recap');
   }
   function updateRail() {
     $('groups').innerHTML = '';
     for (const group of groups) {
-      const run = group.id === deck.id && selected ? state : runs.get(group.id);
+      const run = group.id === deck.id && selected ? state : runs.get(key(group.id, difficulty));
       const count = run ? answered(run.first) : 0;
       const li = document.createElement('li');
       if (selected && group === deck) li.className = 'active';
@@ -3392,6 +3735,41 @@ window.mixed = (() => {
     }
     const pct = Math.round(100 * answered(state.first) / deck.cards.length);
     $('pct').textContent = pct + '%'; $('fill').style.width = pct + '%';
+    $('roundRail').hidden = !isTimed();
+    if (isTimed() && !done() && !state.timed.between) {
+      const start = Math.floor(state.at / roundSize) * roundSize;
+      const round = state.answers.slice(start, start + roundSize);
+      $('roundLabel').textContent = 'Level ' + levelAt(state.at) + ' matches';
+      $('roundScore').textContent = scoreOf(round) + ' / ' + roundSize;
+      $('roundMarks').replaceChildren(...round.map((value, i) => {
+        const mark = document.createElement('span');
+        mark.className = value === null ? (start + i === state.at ? 'current' : '') : (value ? 'hit' : 'miss');
+        mark.textContent = value === null ? '' : (value ? '✓' : '×');
+        return mark;
+      }));
+    }
+  }
+  function showRoundBreak() {
+    const rounds = Math.ceil(deck.cards.length / roundSize);
+    const finished = state.at / roundSize;
+    $('level').textContent = difficulties[difficulty].name + ' · ' + finished + ' of ' + rounds + ' levels complete';
+    $('roundTitle').textContent = 'Level ' + finished + ' complete';
+    $('roundTotal').textContent = scoreOf(state.answers.slice(state.at - roundSize, state.at)) + ' / ' + roundSize;
+    $('roundSummary').textContent = scoreOf(state.first) + ' matches across ' + state.at + ' cards.';
+    $('levelMarks').replaceChildren(...Array.from({length:rounds}, (_, i) => {
+      const mark = document.createElement('span');
+      if (i < finished) mark.className = 'filled';
+      return mark;
+    }));
+    $('nextLevelInfo').textContent = 'Next up · ' + roundSize + ' cards · ' + levelBudget(state.at) / 1000 + ' seconds per card';
+    $('nextLevel').textContent = 'Start level ' + (finished + 1);
+  }
+  function scoreEntry() {
+    const entry = leaderboard.entry(state.timed.id);
+    $('scoreForm').hidden = Boolean(entry);
+    $('scoreReceipt').hidden = !entry;
+    $('scoreReceipt').textContent = entry ? entry.nickname + ' added this score to ' + leaderboard.location() + '.' : '';
+    if (!entry) { $('playerName').value = ''; $('playerName').setCustomValidity(''); }
   }
   function showResults() {
     const score = scoreOf(state.answers), total = state.queue.length;
@@ -3400,6 +3778,14 @@ window.mixed = (() => {
     $('bigscore').textContent = score + ' / ' + total;
     $('finishText').textContent = review() ? 'Practice matches. Your first-try score is ' + scoreOf(state.first) + ' / ' + deck.cards.length + '.' :
       (score === total ? 'You matched every artwork on your first try.' : 'First-try matches. Revisit the artwork behind your missed terms.');
+    $('rankEntry').hidden = !isTimed();
+    if (isTimed()) {
+      $('level').textContent = difficulties[difficulty].name + ' · 10 of 10 levels complete';
+      $('finishTitle').textContent = 'All 10 levels complete';
+      $('finishText').textContent = 'Answering time ' + leaderboard.timeText(Math.round(state.timed.elapsedMs / 100)) +
+        ' · ' + difficulties[difficulty].name + ' · ' + deck.name;
+      scoreEntry();
+    }
     $('breakdown').innerHTML = '';
     const byConcept = new Map();
     state.queue.forEach((id,i) => {
@@ -3415,28 +3801,52 @@ window.mixed = (() => {
       el.innerHTML = '<span>'+name+'</span><strong>'+counts.correct+' / '+counts.total+'</strong>';
       $('breakdown').append(el);
     }
-    $('retry').hidden = score === total;
+    $('retry').hidden = isTimed() || score === total;
   }
   function render() {
+    ++artRevision;
+    cardReady = false;
     gesture = null;
     $('card').style.transform = ''; $('card').classList.remove('dragging','return');
     updateRail();
     $('activeSet').textContent = deck.name;
-    $('play').hidden = done(); $('results').hidden = !done();
+    const atBreak = isTimed() && state.timed.between;
+    $('play').hidden = done() || atBreak; $('results').hidden = !done();
+    $('roundBreak').hidden = !atBreak;
     $('score').textContent = scoreOf(state.answers) + ' correct';
     if (done()) { showResults(); return; }
+    if (atBreak) { showRoundBreak(); return; }
     const c = current(), left = state.left[cardId()];
     $('level').textContent = (review() ? 'RETRY ' : 'CARD ') + String(state.at+1).padStart(2,'0') + ' / ' + state.queue.length;
+    if (isTimed()) $('level').textContent = difficulties[difficulty].name + ' · Level ' + levelAt(state.at) + '/10 · Card ' + (state.at % roundSize + 1) + '/10';
     $('leftTerm').textContent = left ? c.term : c.other; $('rightTerm').textContent = left ? c.other : c.term;
     drawArt($('art'), c);
+    $('artFallback').hidden = true;
     $('artTitle').textContent = c.title;
     $('artKind').textContent = c.format || 'Illustration';
     credit($('artCredit'), c);
     $('card').style.cursor = chosen() ? 'default' : '';
-    $('gestures').hidden = chosen() || !preferences.gestureHints; $('answer').hidden = !chosen();
+    $('gestures').hidden = chosen() || !preferences.gestureHints; $('answer').hidden = isTimed() || !chosen();
+    $('cardClock').hidden = !isTimed();
+    $('viewerMatch').hidden = !isTimed();
+    $('timedFeedback').hidden = !isTimed() || !chosen();
+    $('zoomArt').disabled = isTimed() && chosen();
     $('left').disabled = $('right').disabled = chosen();
-    $('left').classList.toggle('unchosen',chosen() && !left);
-    $('right').classList.toggle('unchosen',chosen() && left);
+    $('left').classList.toggle('unchosen',!isTimed() && chosen() && !left);
+    $('right').classList.toggle('unchosen',!isTimed() && chosen() && left);
+    if (isTimed()) {
+      updateClock(state.timed.remainingMs);
+      $('viewerLeft').textContent = $('leftTerm').textContent;
+      $('viewerRight').textContent = $('rightTerm').textContent;
+      if (chosen()) {
+        const correct = state.answers[state.at];
+        $('timedFeedback').textContent = correct ? 'Correct' : 'Incorrect';
+        $('timedFeedback').classList.toggle('missed', !correct);
+        $('announcer').textContent = $('timedFeedback').textContent;
+        syncClock();
+      } else prepareTimedArt();
+      return;
+    }
     if (chosen()) {
       const ok = state.answers[state.at];
       $('answer').classList.toggle('missed', !ok);
@@ -3447,11 +3857,19 @@ window.mixed = (() => {
     }
   }
   function choose(side) {
-    if (!$('picker').hidden || document.querySelector('dialog[open]') || done() || chosen()) return;
-    const ok = (side === 'left') === state.left[cardId()];
+    if (!$('picker').hidden || done() || chosen()) return;
+    if (isTimed()) {
+      if (!canRun() || !cardReady || deadline === null) return;
+      stopClock();
+      if (state.timed.remainingMs <= 0) side = null;
+      state.timed.elapsedMs += levelBudget(state.at) - state.timed.remainingMs;
+      if ($('artViewer').open) $('artViewer').close();
+    } else if (document.querySelector('dialog[open]')) return;
+    const ok = side !== null && (side === 'left') === state.left[cardId()];
     state.answers[state.at] = ok;
     if (!review()) state.first[cardId()] = ok;
     persist(); render();
+    if (isTimed()) return;
     $('announcer').textContent = $('outcome').textContent + '. ' + current().term + '. ' + $('explanation').textContent;
     $('advance').focus({preventScroll:true});
     if ($('answer').getBoundingClientRect().bottom > innerHeight) {
@@ -3459,16 +3877,35 @@ window.mixed = (() => {
     }
   }
   function focusCard() {
-    const el = done() ? ($('retry').hidden ? $('again') : $('retry')) : chosen() ? $('advance') : $('left');
+    const atBreak = state.timed?.between;
+    const el = done() ? (isTimed() ? ($('scoreForm').hidden ? $('resultBoard') : $('playerName')) : $('retry').hidden ? $('again') : $('retry')) :
+      atBreak ? $('nextLevel') : chosen() ? (isTimed() ? $('activeSet') : $('advance')) : $('left');
     el.focus({preventScroll:true});
-    if (!done() && chosen()) {
+    if (!done() && chosen() && !isTimed()) {
       el.scrollIntoView({block:'nearest',behavior:'instant'});
     } else if ($('console').getBoundingClientRect().top < 0) {
       $('console').scrollIntoView({block:'start',behavior:'instant'});
     }
-    $('announcer').textContent = done() ? $('finishTitle').textContent + '. ' + $('bigscore').textContent : $('level').textContent + '. ' + $('leftTerm').textContent + ' or ' + $('rightTerm').textContent + '.';
+    if (isTimed() && chosen()) return;
+    $('announcer').textContent = done() ? $('finishTitle').textContent + '. ' + $('bigscore').textContent :
+      atBreak ? $('roundTitle').textContent + '. ' + $('roundTotal').textContent + ' matches.' :
+      $('level').textContent + '. ' + $('leftTerm').textContent + ' or ' + $('rightTerm').textContent + '.';
   }
-  function reset() { state = fresh(deck); persist(); render(); focusCard(); }
+  function advanceCard() {
+    feedbackTimer = 0;
+    if (!chosen() || (isTimed() && !canRun())) return;
+    state.at++;
+    if (isTimed()) {
+      state.timed.between = !done() && state.at % roundSize === 0;
+      state.timed.remainingMs = done() ? 0 : levelBudget(state.at);
+    }
+    persist(); render(); focusCard();
+  }
+  function reset() {
+    stopClock();
+    state = fresh(deck, difficulty);
+    persist(); showGame();
+  }
   function setDetailZoom(enabled) {
     $('artViewer').classList.toggle('zoomed', enabled);
     $('detailZoom').setAttribute('aria-pressed', String(enabled));
@@ -3487,9 +3924,16 @@ window.mixed = (() => {
   $('detailZoom').onclick = () => setDetailZoom(!$('artViewer').classList.contains('zoomed'));
   $('artViewer').addEventListener('close', () => $('viewerArt').replaceChildren());
   $('left').onclick = () => choose('left'); $('right').onclick = () => choose('right');
-  $('advance').onclick = () => { if (!chosen()) return; state.at++; persist(); render(); focusCard(); };
+  $('viewerLeft').onclick = () => choose('left'); $('viewerRight').onclick = () => choose('right');
+  $('advance').onclick = () => { if (!isTimed()) advanceCard(); };
+  $('nextLevel').onclick = () => {
+    if (!state.timed?.between) return;
+    state.timed.between = false;
+    persist(); render(); focusCard();
+  };
   $('again').onclick = reset;
   $('retry').onclick = () => {
+    if (isTimed()) return;
     const missed = state.queue.filter((_,i) => state.answers[i] === false);
     if (!missed.length) return;
     state = {...state, mode:'review', queue:shuffled(missed), at:0, answers:missed.map(() => null), left:makeSides(deck.cards.length)};
@@ -3498,7 +3942,27 @@ window.mixed = (() => {
   $('chooseSet').onclick = () => openPicker();
   $('closePicker').onclick = showGame;
   $('recapButton').onclick = showRecap;
-  $('settingsButton').onclick = () => $('settings').showModal();
+  $('settingsButton').onclick = () => showMenu('settings');
+  function openBoard() {
+    pausePlay();
+    if (isTimed()) $('workspace').classList.add('paused');
+    leaderboard.open(deck.id, viewDifficulty());
+  }
+  $('boardButton').onclick = $('resultBoard').onclick = openBoard;
+  $('scoreForm').onsubmit = event => {
+    event.preventDefault();
+    if (!isTimed() || !done()) return;
+    const nickname = $('playerName').value.trim().replace(/\s+/g, ' ');
+    if (!nickname) {
+      $('playerName').setCustomValidity('Enter a nickname to add your score.');
+      $('playerName').reportValidity(); return;
+    }
+    leaderboard.record({id:state.timed.id, set:deck.id, difficulty, score:scoreOf(state.first),
+      tenths:Math.round(state.timed.elapsedMs / 100)}, nickname);
+    scoreEntry();
+    $('resultBoard').focus();
+  };
+  $('playerName').oninput = () => $('playerName').setCustomValidity('');
   for (const name of Object.keys(preferences)) {
     $(name).addEventListener('change', () => {
       preferences[name] = $(name).checked;
@@ -3506,14 +3970,14 @@ window.mixed = (() => {
       try { localStorage.setItem(preferencesKey, JSON.stringify(preferences)); } catch {}
     });
   }
-  $('help').onclick = () => $('guide').showModal();
+  $('help').onclick = () => showMenu('guide');
   $('back').onclick = () => $('guide').close();
   $('restart').disabled = true;
   $('restart').onclick = () => {
     if (!selected) return;
     $('settings').close();
-    $('confirmTitle').textContent = 'Restart ' + deck.name + '?';
-    $('confirm').showModal();
+    $('confirmTitle').textContent = 'Restart ' + deck.name + ' in ' + difficulties[difficulty].name + '?';
+    showMenu('confirm');
     $('keep').focus();
   };
   $('keep').onclick = () => $('confirm').close();
@@ -3522,10 +3986,18 @@ window.mixed = (() => {
   });
   $('reset').onclick = () => {
     $('confirm').close();
-    state = fresh(deck); persist(); showGame();
+    reset();
   };
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.addEventListener('close', () => {
+      if (!blockingDialog()) { $('workspace').classList.remove('paused'); syncClock(); }
+    });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pausePlay(); else syncClock(); });
+  window.addEventListener('pagehide', pausePlay);
+  window.addEventListener('pageshow', syncClock);
   document.addEventListener('keydown', e => {
-    if (document.querySelector('dialog[open]') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (blockingDialog() || ($('artViewer').open && !isTimed()) || e.altKey || e.metaKey || e.ctrlKey) return;
     if (!$('picker').hidden) {
       if (selected && e.key === 'Escape') { e.preventDefault(); showGame(); }
       return;
@@ -3558,6 +4030,17 @@ window.mixed = (() => {
     if (Math.abs(dx) >= Math.min(55,fig.clientWidth*.14) && Math.abs(dx) > Math.abs(dy)*1.2) choose(dx<0?'left':'right');
   });
   fig.addEventListener('pointercancel',clearGesture); fig.addEventListener('lostpointercapture',clearGesture);
+  for (const [id, config] of Object.entries(difficulties)) {
+    const label = document.createElement('label'), radio = document.createElement('input');
+    radio.type = 'radio'; radio.name = 'difficulty'; radio.id = 'difficulty-' + id; radio.value = id;
+    radio.addEventListener('change', () => {
+      if (radio.checked) { rememberDifficulty(id); showSetOptions(); }
+    });
+    const text = document.createElement('span');
+    text.textContent = config.name;
+    label.append(radio, text);
+    $('difficultyOptions').append(label);
+  }
   applyPreferences();
   openPicker(false);
 })();

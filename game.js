@@ -9,8 +9,22 @@
   const $ = id => document.getElementById(id);
   const scoreOf = answers => answers.filter(x => x === true).length;
   const answered = answers => answers.filter(x => x !== null).length;
-  const key = id => 'curioforge.eye-for-design.decks.v2.' + id;
+  const difficulties = {
+    untimed: {name:'Untimed'},
+    easy: {name:'Easy', max:30, min:20},
+    medium: {name:'Medium', max:15, min:10},
+    hard: {name:'Hard', max:10, min:5}
+  };
+  const roundSize = 10;
+  const levelAt = index => Math.floor(index / roundSize) + 1;
+  function secondsPerCard(difficulty, index, length) {
+    const {max, min} = difficulties[difficulty];
+    return Math.round(max - (max - min) * (levelAt(index) - 1) / (Math.ceil(length / roundSize) - 1));
+  }
+  const key = (id, difficulty) => difficulty === 'untimed' ? 'curioforge.eye-for-design.decks.v2.' + id :
+    'curioforge.eye-for-design.timed.v1.' + id + '.' + difficulty;
   const runs = new Map();
+  const leaderboard = window.createEyeLeaderboard(groups, difficulties);
   function shuffled(items) {
     const result = [...items];
     for (let i = result.length - 1; i > 0; i--) {
@@ -33,12 +47,17 @@
     opening.push(...queue.splice(0, 6 - opening.length));
     return [...shuffled(opening), ...queue];
   }
-  function fresh(deck) {
+  function fresh(deck, difficulty) {
     const ids = deck.cards.map((_, i) => i);
-    return {mode:'main', queue:newCardOrder(deck.cards), at:0, first:ids.map(() => null),
+    const run = {mode:'main', queue:newCardOrder(deck.cards), at:0, first:ids.map(() => null),
       answers:ids.map(() => null), left:makeSides(ids.length)};
+    if (difficulty !== 'untimed') {
+      run.timed = {id:window.crypto?.randomUUID?.() || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2),
+        between:false, elapsedMs:0, remainingMs:difficulties[difficulty].max * 1000};
+    }
+    return run;
   }
-  function valid(s, deck) {
+  function valid(s, deck, difficulty) {
     const length = deck.cards.length;
     if (!s || !['main','review'].includes(s.mode) || !Array.isArray(s.queue) || !s.queue.length ||
       !Array.isArray(s.answers) || !Array.isArray(s.first) || !Array.isArray(s.left)) return false;
@@ -48,18 +67,36 @@
     if (!outcomes(s.answers) || !outcomes(s.first) || !s.left.every(v => typeof v === 'boolean')) return false;
     if (new Set(s.queue).size !== s.queue.length || !s.queue.every(i => Number.isInteger(i) && i >= 0 && i < length)) return false;
     if (!s.answers.every((v,i) => i < s.at ? v !== null : i === s.at || v === null)) return false;
+    if (difficulty !== 'untimed') {
+      const t = s.timed;
+      if (s.mode !== 'main' || !t || typeof t.id !== 'string' || !t.id || typeof t.between !== 'boolean' ||
+          !Number.isFinite(t.elapsedMs) || t.elapsedMs < 0 || !Number.isFinite(t.remainingMs) ||
+          t.remainingMs < 0 || t.remainingMs > secondsPerCard(difficulty, Math.min(s.at, length-1), length) * 1000 ||
+          (t.between && (s.at === 0 || s.at >= length || s.at % roundSize !== 0 || s.answers[s.at] !== null))) return false;
+    } else if (s.timed) return false;
     if (s.mode === 'main') return s.queue.length === length && s.queue.every((id,i) => s.first[id] === s.answers[i]);
     return s.first.every(v => v !== null) && s.queue.every(i => s.first[i] === false);
   }
-  function saved(deck) {
+  function saved(deck, difficulty) {
+    const storageKey = key(deck.id, difficulty);
     try {
-      const snapshot = JSON.parse(localStorage.getItem(key(deck.id)));
-      if (valid(snapshot, deck)) { runs.set(deck.id, snapshot); return snapshot; }
+      const snapshot = JSON.parse(localStorage.getItem(storageKey));
+      if (valid(snapshot, deck, difficulty)) { runs.set(storageKey, snapshot); return snapshot; }
     } catch {}
-    return runs.get(deck.id);
+    return runs.get(storageKey);
   }
   let selected = false;
   let deck = groups[0], state = null;
+  let difficulty = 'untimed', pickerDifficulty = 'untimed';
+  const difficultyKey = 'curioforge.eye-for-design.difficulty.v1';
+  try {
+    const last = localStorage.getItem(difficultyKey);
+    if (Object.hasOwn(difficulties, last)) pickerDifficulty = last;
+  } catch {}
+  function rememberDifficulty(id) {
+    pickerDifficulty = id;
+    try { localStorage.setItem(difficultyKey, id); } catch {}
+  }
   const preferencesKey = 'curioforge.eye-for-design.preferences.v1';
   const preferences = {gestureHints: true, reduceMotion: false};
   try {
@@ -76,8 +113,9 @@
     if (selected && !done()) $('gestures').hidden = chosen() || !preferences.gestureHints;
   }
   function persist() {
-    runs.set(deck.id, state);
-    try { localStorage.setItem(key(deck.id), JSON.stringify(state)); } catch {}
+    const storageKey = key(deck.id, difficulty);
+    runs.set(storageKey, state);
+    try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
   }
   let gesture = null;
   const cardId = () => state.queue[state.at];
@@ -85,6 +123,9 @@
   const done = () => state.at === state.queue.length;
   const chosen = () => !done() && state.answers[state.at] !== null;
   const review = () => state.mode === 'review';
+  const isTimed = () => Boolean(state?.timed);
+  const viewDifficulty = () => $('picker').hidden ? difficulty : pickerDifficulty;
+  const levelBudget = index => secondsPerCard(difficulty, index, deck.cards.length) * 1000;
   function drawArt(container, card) {
     // A card can also appear in the detail dialog. Keep each SVG's paint servers and clips local.
     const prefix = container.id + '-';
@@ -113,7 +154,90 @@
     $('previewKind').textContent = sample.format || 'Illustration';
     credit($('previewCredit'), sample);
   }
+  // The deadline uses active card time. Readers, menus, and between-level breaks
+  // must never accidentally start a second timer for the same answer.
+  let deadline = null, ticking = 0, feedbackTimer = 0, cardReady = false, artRevision = 0;
+  const loadedPhotos = new Set();
+  function updateClock(ms) {
+    const seconds = Math.ceil(ms / 1000);
+    const label = '0:' + String(seconds).padStart(2, '0');
+    $('clockValue').textContent = $('viewerTime').textContent = label;
+    $('cardClock').classList.toggle('low', seconds <= 3);
+    $('viewerMatch').classList.toggle('low', seconds <= 3);
+  }
+  function stopClock() {
+    if (deadline !== null) state.timed.remainingMs = Math.max(0, deadline - performance.now());
+    deadline = null;
+    clearInterval(ticking); ticking = 0;
+    clearTimeout(feedbackTimer); feedbackTimer = 0;
+  }
+  function pausePlay() {
+    if (!isTimed() || $('workspace').hidden) return;
+    stopClock();
+    persist();
+  }
+  const blockingDialog = () => document.querySelector('dialog[open]:not(#artViewer)');
+  function canRun() {
+    return isTimed() && !$('workspace').hidden && !document.hidden && !blockingDialog() && !state.timed.between && !done();
+  }
+  function syncClock() {
+    if (!canRun()) return;
+    if (chosen()) {
+      if (!feedbackTimer) feedbackTimer = setTimeout(advanceCard, 550);
+      return;
+    }
+    if (!cardReady || deadline !== null) return;
+    deadline = performance.now() + state.timed.remainingMs;
+    let lastSave = performance.now();
+    function tick() {
+      const now = performance.now();
+      const remaining = Math.max(0, deadline - now);
+      updateClock(remaining);
+      if (remaining === 0) { choose(null); return; }
+      if (now - lastSave >= 1000) {
+        state.timed.remainingMs = remaining;
+        persist(); lastSave = now;
+      }
+    }
+    ticking = setInterval(tick, 100);
+    tick();
+  }
+  function showMenu(id) {
+    pausePlay();
+    if (isTimed()) $('workspace').classList.add('paused');
+    $(id).showModal();
+  }
+  function prepareTimedArt() {
+    const revision = ++artRevision;
+    const urls = [...new Set([...$('art').querySelectorAll('image')].map(el => el.getAttribute('href')))]
+      .filter(url => url && !loadedPhotos.has(url));
+    function ready() {
+      if (revision !== artRevision || !isTimed() || done() || state.timed.between || chosen()) return;
+      cardReady = true;
+      $('left').disabled = $('right').disabled = $('zoomArt').disabled = false;
+      updateClock(state.timed.remainingMs);
+      syncClock();
+    }
+    if (!urls.length) { ready(); return; }
+    $('left').disabled = $('right').disabled = $('zoomArt').disabled = true;
+    $('clockValue').textContent = 'Loading…';
+    Promise.all(urls.map(url => new Promise(resolve => {
+      const img = new Image();
+      img.onload = () => { loadedPhotos.add(url); resolve(true); };
+      img.onerror = () => resolve(false);
+      img.src = url;
+    }))).then(loaded => {
+      if (revision !== artRevision) return;
+      if (loaded.includes(false)) {
+        $('artFallback').hidden = false;
+        $('artFallback').textContent = current().alt;
+      }
+      ready();
+      if (canRun() && document.activeElement === document.body) $('left').focus({preventScroll:true});
+    });
+  }
   function showGame() {
+    rememberDifficulty(difficulty);
     $('picker').hidden = true;
     $('workspace').hidden = false;
     $('chooseSet').hidden = false;
@@ -123,37 +247,50 @@
     focusCard();
   }
   function openPicker(moveFocus = true) {
+    pausePlay();
+    if (selected) rememberDifficulty(difficulty);
     $('workspace').hidden = true;
     $('picker').hidden = false;
     $('chooseSet').hidden = true;
     $('closePicker').hidden = !selected;
+    $('restart').disabled = true;
     delete document.body.dataset.set;
+    $('difficulty-' + pickerDifficulty).checked = true;
+    showSetOptions();
+    if (moveFocus) $('pickerTitle').focus();
+  }
+  function showSetOptions() {
+    const config = difficulties[pickerDifficulty];
+    $('difficultyHint').textContent = pickerDifficulty === 'untimed' ? '100 cards at your pace, with feedback after each match.' :
+      '10 levels of 10 cards. Start at ' + config.max + ' seconds per card and finish at ' + config.min + '.';
     $('setOptions').replaceChildren();
     for (const group of groups) {
-      const previous = saved(group);
+      const previous = saved(group, pickerDifficulty);
       const option = document.createElement('button');
       option.type = 'button'; option.className = 'set-option'; option.dataset.set = group.id;
       let detail = group.cards.length + ' cards';
       if (previous) {
         const inPractice = previous.mode === 'review';
         detail = previous.at === previous.queue.length ? 'View ' + (inPractice ? 'practice results' : 'results') :
+          previous.timed ? 'Resume · Level ' + levelAt(previous.at) + ' · ' + (previous.at % roundSize + 1) + '/' + roundSize :
           (inPractice ? 'Resume retries' : 'Resume') + ' · Card ' + (previous.at + 1) + ' of ' + previous.queue.length;
       }
       option.innerHTML = '<span class="set-art" aria-hidden="true">' + setIcon(group) + '</span><span class="set-name">' + group.name + '</span><span class="set-detail">' + detail + '</span>';
       option.addEventListener('focus', () => preview(group));
       option.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') preview(group); });
       option.onclick = () => {
-        deck = group; state = saved(deck) || fresh(deck); selected = true;
+        difficulty = pickerDifficulty; deck = group; state = saved(deck, difficulty) || fresh(deck, difficulty); selected = true;
         persist(); showGame();
       };
       $('setOptions').append(option);
     }
     preview(deck);
-    if (moveFocus) $('pickerTitle').focus();
   }
   function showRecap() {
+    const id = viewDifficulty();
+    $('recapNote').textContent = difficulties[id].name + ' · Cards reviewed and first-try matches in each set.';
     const rows = groups.map(group => {
-      const run = saved(group);
+      const run = saved(group, id);
       const count = run ? answered(run.first) : 0;
       const row = document.createElement('div');
       row.className = 'recap-row';
@@ -168,12 +305,12 @@
       return row;
     });
     $('recapContent').replaceChildren(...rows);
-    $('recap').showModal();
+    showMenu('recap');
   }
   function updateRail() {
     $('groups').innerHTML = '';
     for (const group of groups) {
-      const run = group.id === deck.id && selected ? state : runs.get(group.id);
+      const run = group.id === deck.id && selected ? state : runs.get(key(group.id, difficulty));
       const count = run ? answered(run.first) : 0;
       const li = document.createElement('li');
       if (selected && group === deck) li.className = 'active';
@@ -182,6 +319,41 @@
     }
     const pct = Math.round(100 * answered(state.first) / deck.cards.length);
     $('pct').textContent = pct + '%'; $('fill').style.width = pct + '%';
+    $('roundRail').hidden = !isTimed();
+    if (isTimed() && !done() && !state.timed.between) {
+      const start = Math.floor(state.at / roundSize) * roundSize;
+      const round = state.answers.slice(start, start + roundSize);
+      $('roundLabel').textContent = 'Level ' + levelAt(state.at) + ' matches';
+      $('roundScore').textContent = scoreOf(round) + ' / ' + roundSize;
+      $('roundMarks').replaceChildren(...round.map((value, i) => {
+        const mark = document.createElement('span');
+        mark.className = value === null ? (start + i === state.at ? 'current' : '') : (value ? 'hit' : 'miss');
+        mark.textContent = value === null ? '' : (value ? '✓' : '×');
+        return mark;
+      }));
+    }
+  }
+  function showRoundBreak() {
+    const rounds = Math.ceil(deck.cards.length / roundSize);
+    const finished = state.at / roundSize;
+    $('level').textContent = difficulties[difficulty].name + ' · ' + finished + ' of ' + rounds + ' levels complete';
+    $('roundTitle').textContent = 'Level ' + finished + ' complete';
+    $('roundTotal').textContent = scoreOf(state.answers.slice(state.at - roundSize, state.at)) + ' / ' + roundSize;
+    $('roundSummary').textContent = scoreOf(state.first) + ' matches across ' + state.at + ' cards.';
+    $('levelMarks').replaceChildren(...Array.from({length:rounds}, (_, i) => {
+      const mark = document.createElement('span');
+      if (i < finished) mark.className = 'filled';
+      return mark;
+    }));
+    $('nextLevelInfo').textContent = 'Next up · ' + roundSize + ' cards · ' + levelBudget(state.at) / 1000 + ' seconds per card';
+    $('nextLevel').textContent = 'Start level ' + (finished + 1);
+  }
+  function scoreEntry() {
+    const entry = leaderboard.entry(state.timed.id);
+    $('scoreForm').hidden = Boolean(entry);
+    $('scoreReceipt').hidden = !entry;
+    $('scoreReceipt').textContent = entry ? entry.nickname + ' added this score to ' + leaderboard.location() + '.' : '';
+    if (!entry) { $('playerName').value = ''; $('playerName').setCustomValidity(''); }
   }
   function showResults() {
     const score = scoreOf(state.answers), total = state.queue.length;
@@ -190,6 +362,14 @@
     $('bigscore').textContent = score + ' / ' + total;
     $('finishText').textContent = review() ? 'Practice matches. Your first-try score is ' + scoreOf(state.first) + ' / ' + deck.cards.length + '.' :
       (score === total ? 'You matched every artwork on your first try.' : 'First-try matches. Revisit the artwork behind your missed terms.');
+    $('rankEntry').hidden = !isTimed();
+    if (isTimed()) {
+      $('level').textContent = difficulties[difficulty].name + ' · 10 of 10 levels complete';
+      $('finishTitle').textContent = 'All 10 levels complete';
+      $('finishText').textContent = 'Answering time ' + leaderboard.timeText(Math.round(state.timed.elapsedMs / 100)) +
+        ' · ' + difficulties[difficulty].name + ' · ' + deck.name;
+      scoreEntry();
+    }
     $('breakdown').innerHTML = '';
     const byConcept = new Map();
     state.queue.forEach((id,i) => {
@@ -205,28 +385,52 @@
       el.innerHTML = '<span>'+name+'</span><strong>'+counts.correct+' / '+counts.total+'</strong>';
       $('breakdown').append(el);
     }
-    $('retry').hidden = score === total;
+    $('retry').hidden = isTimed() || score === total;
   }
   function render() {
+    ++artRevision;
+    cardReady = false;
     gesture = null;
     $('card').style.transform = ''; $('card').classList.remove('dragging','return');
     updateRail();
     $('activeSet').textContent = deck.name;
-    $('play').hidden = done(); $('results').hidden = !done();
+    const atBreak = isTimed() && state.timed.between;
+    $('play').hidden = done() || atBreak; $('results').hidden = !done();
+    $('roundBreak').hidden = !atBreak;
     $('score').textContent = scoreOf(state.answers) + ' correct';
     if (done()) { showResults(); return; }
+    if (atBreak) { showRoundBreak(); return; }
     const c = current(), left = state.left[cardId()];
     $('level').textContent = (review() ? 'RETRY ' : 'CARD ') + String(state.at+1).padStart(2,'0') + ' / ' + state.queue.length;
+    if (isTimed()) $('level').textContent = difficulties[difficulty].name + ' · Level ' + levelAt(state.at) + '/10 · Card ' + (state.at % roundSize + 1) + '/10';
     $('leftTerm').textContent = left ? c.term : c.other; $('rightTerm').textContent = left ? c.other : c.term;
     drawArt($('art'), c);
+    $('artFallback').hidden = true;
     $('artTitle').textContent = c.title;
     $('artKind').textContent = c.format || 'Illustration';
     credit($('artCredit'), c);
     $('card').style.cursor = chosen() ? 'default' : '';
-    $('gestures').hidden = chosen() || !preferences.gestureHints; $('answer').hidden = !chosen();
+    $('gestures').hidden = chosen() || !preferences.gestureHints; $('answer').hidden = isTimed() || !chosen();
+    $('cardClock').hidden = !isTimed();
+    $('viewerMatch').hidden = !isTimed();
+    $('timedFeedback').hidden = !isTimed() || !chosen();
+    $('zoomArt').disabled = isTimed() && chosen();
     $('left').disabled = $('right').disabled = chosen();
-    $('left').classList.toggle('unchosen',chosen() && !left);
-    $('right').classList.toggle('unchosen',chosen() && left);
+    $('left').classList.toggle('unchosen',!isTimed() && chosen() && !left);
+    $('right').classList.toggle('unchosen',!isTimed() && chosen() && left);
+    if (isTimed()) {
+      updateClock(state.timed.remainingMs);
+      $('viewerLeft').textContent = $('leftTerm').textContent;
+      $('viewerRight').textContent = $('rightTerm').textContent;
+      if (chosen()) {
+        const correct = state.answers[state.at];
+        $('timedFeedback').textContent = correct ? 'Correct' : 'Incorrect';
+        $('timedFeedback').classList.toggle('missed', !correct);
+        $('announcer').textContent = $('timedFeedback').textContent;
+        syncClock();
+      } else prepareTimedArt();
+      return;
+    }
     if (chosen()) {
       const ok = state.answers[state.at];
       $('answer').classList.toggle('missed', !ok);
@@ -237,11 +441,19 @@
     }
   }
   function choose(side) {
-    if (!$('picker').hidden || document.querySelector('dialog[open]') || done() || chosen()) return;
-    const ok = (side === 'left') === state.left[cardId()];
+    if (!$('picker').hidden || done() || chosen()) return;
+    if (isTimed()) {
+      if (!canRun() || !cardReady || deadline === null) return;
+      stopClock();
+      if (state.timed.remainingMs <= 0) side = null;
+      state.timed.elapsedMs += levelBudget(state.at) - state.timed.remainingMs;
+      if ($('artViewer').open) $('artViewer').close();
+    } else if (document.querySelector('dialog[open]')) return;
+    const ok = side !== null && (side === 'left') === state.left[cardId()];
     state.answers[state.at] = ok;
     if (!review()) state.first[cardId()] = ok;
     persist(); render();
+    if (isTimed()) return;
     $('announcer').textContent = $('outcome').textContent + '. ' + current().term + '. ' + $('explanation').textContent;
     $('advance').focus({preventScroll:true});
     if ($('answer').getBoundingClientRect().bottom > innerHeight) {
@@ -249,16 +461,35 @@
     }
   }
   function focusCard() {
-    const el = done() ? ($('retry').hidden ? $('again') : $('retry')) : chosen() ? $('advance') : $('left');
+    const atBreak = state.timed?.between;
+    const el = done() ? (isTimed() ? ($('scoreForm').hidden ? $('resultBoard') : $('playerName')) : $('retry').hidden ? $('again') : $('retry')) :
+      atBreak ? $('nextLevel') : chosen() ? (isTimed() ? $('activeSet') : $('advance')) : $('left');
     el.focus({preventScroll:true});
-    if (!done() && chosen()) {
+    if (!done() && chosen() && !isTimed()) {
       el.scrollIntoView({block:'nearest',behavior:'instant'});
     } else if ($('console').getBoundingClientRect().top < 0) {
       $('console').scrollIntoView({block:'start',behavior:'instant'});
     }
-    $('announcer').textContent = done() ? $('finishTitle').textContent + '. ' + $('bigscore').textContent : $('level').textContent + '. ' + $('leftTerm').textContent + ' or ' + $('rightTerm').textContent + '.';
+    if (isTimed() && chosen()) return;
+    $('announcer').textContent = done() ? $('finishTitle').textContent + '. ' + $('bigscore').textContent :
+      atBreak ? $('roundTitle').textContent + '. ' + $('roundTotal').textContent + ' matches.' :
+      $('level').textContent + '. ' + $('leftTerm').textContent + ' or ' + $('rightTerm').textContent + '.';
   }
-  function reset() { state = fresh(deck); persist(); render(); focusCard(); }
+  function advanceCard() {
+    feedbackTimer = 0;
+    if (!chosen() || (isTimed() && !canRun())) return;
+    state.at++;
+    if (isTimed()) {
+      state.timed.between = !done() && state.at % roundSize === 0;
+      state.timed.remainingMs = done() ? 0 : levelBudget(state.at);
+    }
+    persist(); render(); focusCard();
+  }
+  function reset() {
+    stopClock();
+    state = fresh(deck, difficulty);
+    persist(); showGame();
+  }
   function setDetailZoom(enabled) {
     $('artViewer').classList.toggle('zoomed', enabled);
     $('detailZoom').setAttribute('aria-pressed', String(enabled));
@@ -277,9 +508,16 @@
   $('detailZoom').onclick = () => setDetailZoom(!$('artViewer').classList.contains('zoomed'));
   $('artViewer').addEventListener('close', () => $('viewerArt').replaceChildren());
   $('left').onclick = () => choose('left'); $('right').onclick = () => choose('right');
-  $('advance').onclick = () => { if (!chosen()) return; state.at++; persist(); render(); focusCard(); };
+  $('viewerLeft').onclick = () => choose('left'); $('viewerRight').onclick = () => choose('right');
+  $('advance').onclick = () => { if (!isTimed()) advanceCard(); };
+  $('nextLevel').onclick = () => {
+    if (!state.timed?.between) return;
+    state.timed.between = false;
+    persist(); render(); focusCard();
+  };
   $('again').onclick = reset;
   $('retry').onclick = () => {
+    if (isTimed()) return;
     const missed = state.queue.filter((_,i) => state.answers[i] === false);
     if (!missed.length) return;
     state = {...state, mode:'review', queue:shuffled(missed), at:0, answers:missed.map(() => null), left:makeSides(deck.cards.length)};
@@ -288,7 +526,27 @@
   $('chooseSet').onclick = () => openPicker();
   $('closePicker').onclick = showGame;
   $('recapButton').onclick = showRecap;
-  $('settingsButton').onclick = () => $('settings').showModal();
+  $('settingsButton').onclick = () => showMenu('settings');
+  function openBoard() {
+    pausePlay();
+    if (isTimed()) $('workspace').classList.add('paused');
+    leaderboard.open(deck.id, viewDifficulty());
+  }
+  $('boardButton').onclick = $('resultBoard').onclick = openBoard;
+  $('scoreForm').onsubmit = event => {
+    event.preventDefault();
+    if (!isTimed() || !done()) return;
+    const nickname = $('playerName').value.trim().replace(/\s+/g, ' ');
+    if (!nickname) {
+      $('playerName').setCustomValidity('Enter a nickname to add your score.');
+      $('playerName').reportValidity(); return;
+    }
+    leaderboard.record({id:state.timed.id, set:deck.id, difficulty, score:scoreOf(state.first),
+      tenths:Math.round(state.timed.elapsedMs / 100)}, nickname);
+    scoreEntry();
+    $('resultBoard').focus();
+  };
+  $('playerName').oninput = () => $('playerName').setCustomValidity('');
   for (const name of Object.keys(preferences)) {
     $(name).addEventListener('change', () => {
       preferences[name] = $(name).checked;
@@ -296,14 +554,14 @@
       try { localStorage.setItem(preferencesKey, JSON.stringify(preferences)); } catch {}
     });
   }
-  $('help').onclick = () => $('guide').showModal();
+  $('help').onclick = () => showMenu('guide');
   $('back').onclick = () => $('guide').close();
   $('restart').disabled = true;
   $('restart').onclick = () => {
     if (!selected) return;
     $('settings').close();
-    $('confirmTitle').textContent = 'Restart ' + deck.name + '?';
-    $('confirm').showModal();
+    $('confirmTitle').textContent = 'Restart ' + deck.name + ' in ' + difficulties[difficulty].name + '?';
+    showMenu('confirm');
     $('keep').focus();
   };
   $('keep').onclick = () => $('confirm').close();
@@ -312,10 +570,18 @@
   });
   $('reset').onclick = () => {
     $('confirm').close();
-    state = fresh(deck); persist(); showGame();
+    reset();
   };
+  for (const dialog of document.querySelectorAll('dialog')) {
+    dialog.addEventListener('close', () => {
+      if (!blockingDialog()) { $('workspace').classList.remove('paused'); syncClock(); }
+    });
+  }
+  document.addEventListener('visibilitychange', () => { if (document.hidden) pausePlay(); else syncClock(); });
+  window.addEventListener('pagehide', pausePlay);
+  window.addEventListener('pageshow', syncClock);
   document.addEventListener('keydown', e => {
-    if (document.querySelector('dialog[open]') || e.altKey || e.metaKey || e.ctrlKey) return;
+    if (blockingDialog() || ($('artViewer').open && !isTimed()) || e.altKey || e.metaKey || e.ctrlKey) return;
     if (!$('picker').hidden) {
       if (selected && e.key === 'Escape') { e.preventDefault(); showGame(); }
       return;
@@ -348,6 +614,17 @@
     if (Math.abs(dx) >= Math.min(55,fig.clientWidth*.14) && Math.abs(dx) > Math.abs(dy)*1.2) choose(dx<0?'left':'right');
   });
   fig.addEventListener('pointercancel',clearGesture); fig.addEventListener('lostpointercapture',clearGesture);
+  for (const [id, config] of Object.entries(difficulties)) {
+    const label = document.createElement('label'), radio = document.createElement('input');
+    radio.type = 'radio'; radio.name = 'difficulty'; radio.id = 'difficulty-' + id; radio.value = id;
+    radio.addEventListener('change', () => {
+      if (radio.checked) { rememberDifficulty(id); showSetOptions(); }
+    });
+    const text = document.createElement('span');
+    text.textContent = config.name;
+    label.append(radio, text);
+    $('difficultyOptions').append(label);
+  }
   applyPreferences();
   openPicker(false);
 })();
